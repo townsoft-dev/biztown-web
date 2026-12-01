@@ -21,7 +21,7 @@ export const NHALO: NhaloContent = {
   hero: {
     badge: "Miễn phí trọn đời",
     intro: {
-      headline: ["App quản lý nhà trọ", "ngay trên điện thoại"],
+      headline: ["Quản trọ không khó", "có app NhàLo"],
       points: [
         "Ghi số điện nước, app tự tính",
         "Gửi hoá đơn cả dãy qua Zalo",
@@ -44,12 +44,12 @@ export const NHALO: NhaloContent = {
       },
     ],
     qr: {
-      label: "Quét bằng điện thoại để tải miễn phí",
+      label: "Quét mã ngay, 0 đồng trọn đời!",
       alt: "Mã QR tải app NhàLo",
     },
     store: { prefix: "Tải trên", lang: "vi" },
     chat: { zalo: "Hỏi qua Zalo", messenger: "Nhắn Messenger" },
-    note: ["Không giới hạn số nhà, số phòng.", "Người thuê không cần cài app."],
+    note: ["Không giới hạn số nhà, số phòng.", "Không phụ phí, quản lý dễ dàng."],
     floats: { unpaid: "Còn phải thu", vacant: "Phòng trống" },
     toasts: [
       { title: "P.201 sắp hết hạn hợp đồng", sub: "Còn 7 ngày · Hết hạn 17/11" },
@@ -104,9 +104,9 @@ export const NHALO: NhaloContent = {
       price: "0đ",
       priceNote: "cho chủ nhà, mãi mãi",
       points: [
-        "Không giới hạn số nhà, số phòng",
-        "Ghi số, tính tiền, gửi hoá đơn đều miễn phí",
-        "Không quảng cáo",
+        "Quản lý dễ dàng, thao tác dễ hiểu",
+        "Tổng hợp một nút, gửi bill một chạm",
+        "Hỗ trợ trọn gói, miễn phí trọn đời",
       ],
       store: { prefix: "Tải trên", lang: "vi" },
       receipt: {
