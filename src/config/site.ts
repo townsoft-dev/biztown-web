@@ -7,6 +7,8 @@ function getSiteUrl() {
 export const siteConfig = {
   url: getSiteUrl(),
   email: "biztownofficial@townsoftvina.com",
+  /** Hotline chung của BizTown và các sản phẩm (chân trang mọi trang, trang Liên hệ, JSON-LD). */
+  hotline: { display: "024 7300 7889", tel: "+842473007889" },
   /**
    * Trang chủ Townsoft Vina — doanh nghiệp gốc của BizTown, chuyên outsourcing phần mềm. Mọi nút
    * "Xem dịch vụ" (web & app theo yêu cầu) dẫn ra đây.

@@ -9,6 +9,7 @@ export type ContactContent = {
   lead: string;
   info: {
     emailLabel: string;
+    hotlineLabel: string;
     addressLabel: string;
     companyLabel: string;
   };

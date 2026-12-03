@@ -97,6 +97,13 @@ export function NhaloFooter({
                 <MaskIcon src="/images/nhalo/icon-map-pin.svg" size={16.4} />
                 {content.address}
               </span>
+              <a
+                href={`tel:${siteConfig.hotline.tel}`}
+                className="flex items-center gap-[3px] whitespace-nowrap underline-offset-2 hover:text-ink hover:underline"
+              >
+                <MaskIcon src="/images/nhalo/icon-phone.svg" size={16.4} />
+                Hotline: {siteConfig.hotline.display}
+              </a>
             </address>
             <ul aria-label={content.social} className="flex items-center gap-2.5">
               {SOCIALS.map((item) => {
