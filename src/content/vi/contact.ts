@@ -6,6 +6,7 @@ export const CONTACT: ContactContent = {
   lead: "Cần tư vấn sản phẩm, làm website/app theo yêu cầu hay hợp tác — để lại vài dòng, đội BizTown sẽ liên hệ lại với bạn sớm.",
   info: {
     emailLabel: "Email",
+    hotlineLabel: "Hotline",
     addressLabel: "Địa chỉ",
     companyLabel: "Đơn vị vận hành",
   },

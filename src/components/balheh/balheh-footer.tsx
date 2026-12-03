@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 
 import { LocaleSwitcher } from "@/components/site/site-header";
+import { siteConfig } from "@/config/site";
 import type { BalhehContent, BalhehLink } from "@/content/balheh-types";
 import { BALHEH_SECTIONS, localizedPath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -54,6 +55,13 @@ export function BalhehFooter({
                 <MaskIcon src="/images/nhalo/icon-map-pin.svg" size={16.4} />
                 {content.address}
               </p>
+              <a
+                href={`tel:${siteConfig.hotline.tel}`}
+                className="flex items-center gap-[3px] whitespace-nowrap underline-offset-2 hover:text-ink hover:underline"
+              >
+                <MaskIcon src="/images/nhalo/icon-phone.svg" size={16.4} />
+                Hotline: {siteConfig.hotline.display}
+              </a>
             </div>
           </div>
 

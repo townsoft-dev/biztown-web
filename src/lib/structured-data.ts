@@ -34,6 +34,7 @@ function organization(locale: Locale): JsonLdObject {
     },
     image: `${siteConfig.url}/og/biztown.png`,
     email: siteConfig.email,
+    telephone: siteConfig.hotline.tel,
     taxID: company.taxId,
     vatID: company.taxId,
     address: {
@@ -47,6 +48,7 @@ function organization(locale: Locale): JsonLdObject {
       "@type": "ContactPoint",
       contactType: "customer support",
       email: siteConfig.email,
+      telephone: siteConfig.hotline.tel,
       availableLanguage: ["vi", "en"],
       url: absoluteUrl(locale, "contact"),
     },

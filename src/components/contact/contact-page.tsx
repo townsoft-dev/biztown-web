@@ -9,8 +9,10 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { ContactForm } from "./contact-form";
 
 /** Icon nét 24px tô theo màu chữ (cùng kiểu icon building / map-pin ở chân trang). */
-function InfoIcon({ name }: { name: "mail" | "map-pin" | "building" }) {
+function InfoIcon({ name }: { name: "mail" | "map-pin" | "building" | "phone" }) {
   const paths = {
+    phone:
+      "M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z",
     mail: "M3 7l9 6 9-6M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z",
     "map-pin":
       "M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
@@ -38,7 +40,7 @@ function InfoItem({
   label,
   children,
 }: {
-  icon: "mail" | "map-pin" | "building";
+  icon: "mail" | "map-pin" | "building" | "phone";
   label: string;
   children: ReactNode;
 }) {
@@ -88,6 +90,14 @@ export function ContactPage({ content, locale }: { content: ContactContent; loca
                 className="underline-offset-4 hover:text-accent-text hover:underline"
               >
                 {siteConfig.email}
+              </a>
+            </InfoItem>
+            <InfoItem icon="phone" label={content.info.hotlineLabel}>
+              <a
+                href={`tel:${siteConfig.hotline.tel}`}
+                className="underline-offset-4 hover:text-accent-text hover:underline"
+              >
+                {siteConfig.hotline.display}
               </a>
             </InfoItem>
             <InfoItem icon="map-pin" label={content.info.addressLabel}>

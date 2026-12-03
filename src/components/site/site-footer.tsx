@@ -23,7 +23,7 @@ const SOCIALS = [
 ] as const;
 
 /** Icon nét (Figma: building-07, map-pin) tô theo màu chữ để đổi theo Day/Night. */
-function FooterIcon({ name, size }: { name: "building" | "map-pin"; size: number }) {
+function FooterIcon({ name, size }: { name: "building" | "map-pin" | "phone"; size: number }) {
   return (
     <span
       aria-hidden="true"
@@ -77,6 +77,13 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 <FooterIcon name="map-pin" size={16.4} />
                 {footer.address}
               </span>
+              <a
+                href={`tel:${siteConfig.hotline.tel}`}
+                className="flex items-center gap-[3px] whitespace-nowrap underline-offset-2 hover:text-ink hover:underline"
+              >
+                <FooterIcon name="phone" size={16.4} />
+                Hotline: {siteConfig.hotline.display}
+              </a>
             </address>
             <ul aria-label={footer.socialLabel} className="flex items-center gap-2.5">
               {SOCIALS.map((item) => (
