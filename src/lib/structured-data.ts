@@ -145,6 +145,7 @@ const BREADCRUMB_PARENTS: Partial<Record<PageKey, PageKey>> = {
   nhaloDeleteAccount: "nhalo",
   nhaloGuide: "nhalo",
   nhaloHelp: "nhalo",
+  nhaloReleases: "nhalo",
 };
 
 /**

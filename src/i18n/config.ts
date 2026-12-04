@@ -20,6 +20,7 @@ export const PAGES = {
   nhaloDeleteAccount: "/nhalo/delete-account",
   nhaloGuide: "/nhalo/huong-dan",
   nhaloHelp: "/nhalo/ho-tro",
+  nhaloReleases: "/nhalo/cap-nhat",
   balheh: "/balheh",
   contact: "/lien-he",
 } as const;

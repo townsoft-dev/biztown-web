@@ -49,6 +49,7 @@ const FLOATING = new Set<PageKey>([
   "nhalo",
   "nhaloGuide",
   "nhaloHelp",
+  "nhaloReleases",
   "nhaloPrivacy",
   "nhaloDeleteAccount",
 ]);

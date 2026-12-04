@@ -23,6 +23,7 @@ const PRIORITIES: Record<PageKey, number> = {
   nhaloDeleteAccount: 0.3,
   nhaloGuide: 0.7,
   nhaloHelp: 0.6,
+  nhaloReleases: 0.5,
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
