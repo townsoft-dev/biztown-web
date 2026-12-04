@@ -1,0 +1,48 @@
+import type { NhaloReleasesContent } from "../nhalo-releases-types";
+
+export const NHALO_RELEASES: NhaloReleasesContent = {
+  tag: "What's new",
+  title: { lead: "NhàLo keeps getting", mark: "free updates" },
+  lead: "Every release makes running your rentals a little easier. Update the app on your phone to get the new features.",
+  store: { prefix: "Get it on", lang: "en" },
+  versionLabel: "Version",
+  latest: "Latest",
+  upcoming: "Coming soon",
+  releases: [
+    {
+      version: "0.1.2",
+      date: null,
+      title: "More flexible billing, Excel / PDF reports",
+      points: [
+        "Tenant moves in or out mid-month: charge the full month or split by days stayed.",
+        "Add extra charges or deductions when creating an invoice or at move-out, and edit each item later.",
+        "Export your data to Excel and a PDF summary report, sent to your email or shared via Zalo.",
+        "Advance notice of system maintenance.",
+      ],
+    },
+    {
+      version: "0.1.1",
+      date: "2026-11-20",
+      title: "Snap the meter, NhàLo reads it for you",
+      points: [
+        "Take a photo or pick one your tenant sent on Zalo. AI reads the number and fills it in for you to check.",
+        "No signal? Keep recording readings, NhàLo sends them when you're back online.",
+        "Monthly reminders: time to record readings, a property is ready for invoicing, a contract has just expired.",
+        "A warning when your electricity price is above the household tier 2 rate in the new tariff.",
+        "Contact NhàLo on Zalo right from the app.",
+      ],
+    },
+    {
+      version: "0.1.0",
+      date: "2026-11-03",
+      title: "NhàLo launches: rental management on your phone",
+      points: [
+        "Manage properties, rooms, tenants and contracts in one place.",
+        "Record meter readings, NhàLo calculates and creates invoices.",
+        "Send invoices to tenants via Zalo and email, with a bank-transfer QR code.",
+        "Move-out: NhàLo works out the deposit refund or the balance due.",
+        "Add managers to look after your properties together.",
+      ],
+    },
+  ],
+};

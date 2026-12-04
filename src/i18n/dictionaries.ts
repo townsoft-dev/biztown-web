@@ -150,6 +150,11 @@ const vi = {
       description:
         "Câu hỏi thường gặp về app quản lý nhà trọ NhàLo và form gửi câu hỏi, báo lỗi nhanh cho đội NhàLo.",
     },
+    nhaloReleases: {
+      title: "Có gì mới trên NhàLo — lịch sử cập nhật",
+      description:
+        "Các bản cập nhật của app quản lý nhà trọ NhàLo: tính năng mới, cải tiến theo từng phiên bản, mới nhất ở trên.",
+    },
   } satisfies Record<PageKey, { title: string; description: string }>,
   footer: {
     tagline:
@@ -307,6 +312,11 @@ const en: Dictionary = {
       title: "NhàLo FAQ and bug reports",
       description:
         "Frequently asked questions about the NhàLo rental management app, plus a quick form to ask a question or report a bug.",
+    },
+    nhaloReleases: {
+      title: "What's new in NhàLo — release notes",
+      description:
+        "Every NhàLo release: new features and improvements to the rental management app, newest first.",
     },
   },
   footer: {

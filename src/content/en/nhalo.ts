@@ -486,6 +486,7 @@ export const NHALO: NhaloContent = {
         links: [
           { label: "User guide", to: { page: "nhaloGuide" } },
           { label: "FAQ & bug reports", to: { page: "nhaloHelp" } },
+          { label: "What's new", to: { page: "nhaloReleases" } },
           { label: "Business contact", to: { page: "contact" } },
         ],
       },

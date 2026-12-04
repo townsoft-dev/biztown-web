@@ -8,6 +8,7 @@ import { BALHEH as BALHEH_EN } from "@/content/en/balheh";
 import { HOME as HOME_EN } from "@/content/en/home";
 import { NHALO as NHALO_EN } from "@/content/en/nhalo";
 import { NHALO_GUIDE as GUIDE_EN } from "@/content/en/nhalo-guide";
+import { NHALO_RELEASES as RELEASES_EN } from "@/content/en/nhalo-releases";
 import {
   SUPPORT as SUPPORT_EN,
   SUPPORT_PRODUCTS as SUPPORT_PRODUCTS_EN,
@@ -18,6 +19,7 @@ import { CONTACT as CONTACT_VI } from "@/content/vi/contact";
 import { HOME as HOME_VI } from "@/content/vi/home";
 import { NHALO as NHALO_VI } from "@/content/vi/nhalo";
 import { NHALO_GUIDE as GUIDE_VI } from "@/content/vi/nhalo-guide";
+import { NHALO_RELEASES as RELEASES_VI } from "@/content/vi/nhalo-releases";
 import {
   SUPPORT as SUPPORT_VI,
   SUPPORT_PRODUCTS as SUPPORT_PRODUCTS_VI,
@@ -38,6 +40,7 @@ import { NhaloGuidePage } from "./nhalo/guide-page";
 import { NhaloHelpPage } from "./nhalo/help-page";
 import { NhaloHeader } from "./nhalo/nhalo-header";
 import { NhaloPage } from "./nhalo/nhalo-page";
+import { NhaloReleasesPage } from "./nhalo/releases-page";
 import { SiteShell } from "./site-shell";
 
 /**
@@ -89,6 +92,10 @@ const CONTENT: Record<PageKey, Record<Locale, () => ReactNode>> = {
     vi: () => <NhaloHelpPage content={NHALO_VI.help} faq={NHALO_VI.faq} locale="vi" />,
     en: () => <NhaloHelpPage content={NHALO_EN.help} faq={NHALO_EN.faq} locale="en" />,
   },
+  nhaloReleases: {
+    vi: () => <NhaloReleasesPage content={RELEASES_VI} locale="vi" />,
+    en: () => <NhaloReleasesPage content={RELEASES_EN} locale="en" />,
+  },
   nhalo: {
     vi: () => <NhaloPage content={NHALO_VI} locale="vi" />,
     en: () => <NhaloPage content={NHALO_EN} locale="en" />,
@@ -109,6 +116,7 @@ const NHALO_PAGES = new Set<PageKey>([
   "nhaloDeleteAccount",
   "nhaloGuide",
   "nhaloHelp",
+  "nhaloReleases",
 ]);
 
 /** Một trang hoàn chỉnh (khung + nội dung) theo ngôn ngữ. File page.tsx chỉ gọi component này. */

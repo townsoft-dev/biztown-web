@@ -490,6 +490,7 @@ export const NHALO: NhaloContent = {
         links: [
           { label: "Hướng dẫn sử dụng", to: { page: "nhaloGuide" } },
           { label: "Hỏi đáp, báo lỗi", to: { page: "nhaloHelp" } },
+          { label: "Có gì mới", to: { page: "nhaloReleases" } },
           { label: "Liên hệ doanh nghiệp", to: { page: "contact" } },
         ],
       },
