@@ -11,7 +11,7 @@ export const NHALO_RELEASES: NhaloReleasesContent = {
   releases: [
     {
       version: "0.1.2",
-      date: null,
+      date: "2026-12-04",
       title: "Tính tiền linh hoạt hơn, xuất báo cáo Excel / PDF",
       points: [
         "Người thuê vào hoặc trả phòng giữa tháng: chọn tính đủ tháng hoặc chia theo số ngày ở.",
