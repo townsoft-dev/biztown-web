@@ -11,7 +11,7 @@ export const NHALO_RELEASES: NhaloReleasesContent = {
   releases: [
     {
       version: "0.1.2",
-      date: "2026-12-04",
+      date: "2026-12-05",
       title: "More flexible billing, Excel / PDF reports",
       points: [
         "Tenant moves in or out mid-month: charge the full month or split by days stayed.",
