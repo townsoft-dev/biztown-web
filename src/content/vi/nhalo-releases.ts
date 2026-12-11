@@ -10,6 +10,19 @@ export const NHALO_RELEASES: NhaloReleasesContent = {
   upcoming: "Sắp ra mắt",
   releases: [
     {
+      version: "0.1.3",
+      date: null,
+      title: "Ghi bù chỉ số một lượt, hoá đơn rõ số cũ → số mới",
+      points: [
+        "Thiếu chỉ số nhiều tháng: ghi bù tất cả trên một màn, rõ từng tháng.",
+        "Hợp đồng có từ trước khi dùng NhàLo: các tháng cũ không bị tính là còn thiếu.",
+        "Hoá đơn ghi rõ số cũ → số mới để người thuê tự kiểm.",
+        "Tự gửi hoá đơn: tải ảnh hoặc chép link, gửi qua kênh quen dùng.",
+        "Trả phòng gọn hơn, tiền điện nước khớp hoá đơn.",
+        "Nhắc kiểm số điện thoại trước khi gửi Zalo, tránh gửi nhầm người.",
+      ],
+    },
+    {
       version: "0.1.2",
       date: "2026-12-05",
       title: "Tính tiền linh hoạt hơn, xuất báo cáo Excel / PDF",

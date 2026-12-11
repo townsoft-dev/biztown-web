@@ -10,6 +10,19 @@ export const NHALO_RELEASES: NhaloReleasesContent = {
   upcoming: "Coming soon",
   releases: [
     {
+      version: "0.1.3",
+      date: null,
+      title: "Catch up on readings at once, invoices show old → new readings",
+      points: [
+        "Missing readings for several months? Fill them all in on one screen, month by month.",
+        "Contracts from before NhàLo: earlier months are not counted as unpaid.",
+        "Invoices show old → new readings so tenants can check for themselves.",
+        "Send invoices yourself: save the image or copy the link.",
+        "Smoother move-out, with utilities matching the invoice.",
+        "Phone number check before sending on Zalo, so invoices reach the right person.",
+      ],
+    },
+    {
       version: "0.1.2",
       date: "2026-12-05",
       title: "More flexible billing, Excel / PDF reports",
