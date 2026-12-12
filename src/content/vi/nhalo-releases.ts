@@ -11,7 +11,7 @@ export const NHALO_RELEASES: NhaloReleasesContent = {
   releases: [
     {
       version: "0.1.3",
-      date: null,
+      date: "2026-12-12",
       title: "Ghi bù chỉ số một lượt, hoá đơn rõ số cũ → số mới",
       points: [
         "Thiếu chỉ số nhiều tháng: ghi bù tất cả trên một màn, rõ từng tháng.",
