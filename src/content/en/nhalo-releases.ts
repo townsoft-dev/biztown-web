@@ -11,7 +11,7 @@ export const NHALO_RELEASES: NhaloReleasesContent = {
   releases: [
     {
       version: "0.1.3",
-      date: null,
+      date: "2026-12-12",
       title: "Catch up on readings at once, invoices show old → new readings",
       points: [
         "Missing readings for several months? Fill them all in on one screen, month by month.",
