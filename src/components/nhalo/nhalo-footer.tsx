@@ -177,6 +177,7 @@ export function NhaloFooter({
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
           <div className="flex max-w-[720px] flex-col gap-1">
             <p className="text-[13px] leading-[20.8px] text-ink-muted">{content.copyright}</p>
+            <p className="text-[11.5px] leading-[1.5] text-ink-muted/80">{dict.trademarks}</p>
             <p className="text-[11.5px] leading-[1.5] text-ink-muted/80">{content.trademarks}</p>
           </div>
           <LocaleSwitcher locale={locale} page={page} label={dict.localeSwitcherLabel} />

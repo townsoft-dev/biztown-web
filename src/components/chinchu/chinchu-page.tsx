@@ -7,7 +7,7 @@ import { Icon } from "@/components/ui/icon";
 import { TagChip } from "@/components/ui/tag-chip";
 import { siteConfig } from "@/config/site";
 import type { ChinchuContent, ChinchuSectionHead } from "@/content/chinchu-types";
-import { localizedPath, type Locale } from "@/i18n/config";
+import { CHINCHU_SECTIONS, localizedPath, type Locale } from "@/i18n/config";
 import { cn } from "@/lib/utils";
 
 import { ZaloQr } from "./zalo-qr";
@@ -175,7 +175,7 @@ function Hero({ content, locale }: { content: ChinchuContent["hero"]; locale: Lo
 
 function Why({ content }: { content: ChinchuContent["why"] }) {
   return (
-    <Section>
+    <Section id={CHINCHU_SECTIONS.why}>
       <Head head={content} />
       <ul className="mt-12 grid grid-cols-4 gap-6 max-xl:grid-cols-2 max-sm:grid-cols-1">
         {content.items.map((item) => (
@@ -197,7 +197,7 @@ function Why({ content }: { content: ChinchuContent["why"] }) {
 function Price({ content }: { content: ChinchuContent["price"] }) {
   const example = content.example;
   return (
-    <Section className="bg-cc-tint">
+    <Section id={CHINCHU_SECTIONS.price} className="bg-cc-tint">
       <Head head={content} />
       <div className="mt-12 grid grid-cols-[1fr_520px] items-center gap-12 max-lg:grid-cols-1">
         <Reveal className="flex flex-col gap-4">
@@ -270,7 +270,7 @@ function Price({ content }: { content: ChinchuContent["price"] }) {
 
 function Steps({ content }: { content: ChinchuContent["steps"] }) {
   return (
-    <Section>
+    <Section id={CHINCHU_SECTIONS.steps}>
       <Head head={content} />
       <ol className="mt-12 grid grid-cols-3 gap-6 max-lg:grid-cols-1">
         {content.items.map((item, index) => (
@@ -381,7 +381,7 @@ const ICON_CLOSE = { "--icon": "url(/images/balheh/icon-close.svg)" } as CSSProp
 /** Hỏi đáp: <details> như trang NhàLo/Balheh — mở/đóng không cần JS, câu đầu mở sẵn. */
 function Faq({ content }: { content: ChinchuContent["faq"] }) {
   return (
-    <Section id="hoi-dap" className="bg-cc-tint">
+    <Section id={CHINCHU_SECTIONS.faq} className="bg-cc-tint">
       <div className="grid grid-cols-[1fr_712px] gap-20 max-xl:grid-cols-1 max-xl:gap-10">
         <Head head={content} align="left" />
         <Reveal className="flex flex-col gap-3">
@@ -419,7 +419,7 @@ function Faq({ content }: { content: ChinchuContent["faq"] }) {
 
 function Zalo({ content, locale }: { content: ChinchuContent["zalo"]; locale: Locale }) {
   return (
-    <Section id="zalo">
+    <Section id={CHINCHU_SECTIONS.zalo}>
       <Reveal className="flex items-center gap-14 rounded-[32px] bg-(image:--cc-band-bg) px-16 py-14 text-white max-lg:flex-col max-lg:items-start max-md:px-6 max-md:py-10">
         <div className="flex flex-1 flex-col gap-3.5">
           <span className="flex items-center gap-2.5">
@@ -466,7 +466,7 @@ function Zalo({ content, locale }: { content: ChinchuContent["zalo"]; locale: Lo
   );
 }
 
-/** Trang Chinchu (/chinchu) — dùng khung chung BizTown (header/footer của SiteShell). */
+/** Trang Chinchu (/chinchu) — header chung BizTown, chân trang riêng (ChinchuFooter). */
 export function ChinchuPage({ content, locale }: { content: ChinchuContent; locale: Locale }) {
   return (
     <>

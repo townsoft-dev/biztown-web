@@ -71,6 +71,16 @@ export const BALHEH_SECTIONS = {
 } as const;
 export type BalhehSection = keyof typeof BALHEH_SECTIONS;
 
+/** Các section của trang Chinchu có thể trỏ tới (id dùng chung cho mọi ngôn ngữ). */
+export const CHINCHU_SECTIONS = {
+  why: "vi-sao",
+  price: "gia",
+  steps: "cach-dung",
+  faq: "hoi-dap",
+  zalo: "zalo",
+} as const;
+export type ChinchuSection = keyof typeof CHINCHU_SECTIONS;
+
 /** Link tới một section của trang chủ, ví dụ ("en", "contact") → /en/#lien-he */
 export function sectionPath(locale: Locale, section: HomeSection) {
   return `${localizedPath(locale, "home")}#${HOME_SECTIONS[section]}`;
