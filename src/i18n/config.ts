@@ -22,6 +22,7 @@ export const PAGES = {
   nhaloHelp: "/nhalo/ho-tro",
   nhaloReleases: "/nhalo/cap-nhat",
   balheh: "/balheh",
+  chinchu: "/chinchu",
   contact: "/lien-he",
 } as const;
 export type PageKey = keyof typeof PAGES;

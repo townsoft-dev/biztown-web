@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import type { BalhehContent } from "@/content/balheh-types";
 import { CONTACT as CONTACT_EN } from "@/content/en/contact";
 import { BALHEH as BALHEH_EN } from "@/content/en/balheh";
+import { CHINCHU as CHINCHU_EN } from "@/content/en/chinchu";
 import { HOME as HOME_EN } from "@/content/en/home";
 import { NHALO as NHALO_EN } from "@/content/en/nhalo";
 import { NHALO_GUIDE as GUIDE_EN } from "@/content/en/nhalo-guide";
@@ -15,6 +16,7 @@ import {
 } from "@/content/en/support";
 import type { NhaloContent } from "@/content/nhalo-types";
 import { BALHEH as BALHEH_VI } from "@/content/vi/balheh";
+import { CHINCHU as CHINCHU_VI } from "@/content/vi/chinchu";
 import { CONTACT as CONTACT_VI } from "@/content/vi/contact";
 import { HOME as HOME_VI } from "@/content/vi/home";
 import { NHALO as NHALO_VI } from "@/content/vi/nhalo";
@@ -32,6 +34,7 @@ import { JsonLd } from "./site/json-ld";
 import { BalhehFooter } from "./balheh/balheh-footer";
 import { BalhehHeader } from "./balheh/balheh-header";
 import { BalhehPage } from "./balheh/balheh-page";
+import { ChinchuPage } from "./chinchu/chinchu-page";
 import { ContactPage } from "./contact/contact-page";
 import { HomePage } from "./home/home-page";
 import { NHALO_FAQ_ON_HOME } from "./nhalo/faq";
@@ -104,6 +107,10 @@ const CONTENT: Record<PageKey, Record<Locale, () => ReactNode>> = {
     vi: () => <BalhehPage content={BALHEH_VI} />,
     en: () => <BalhehPage content={BALHEH_EN} />,
   },
+  chinchu: {
+    vi: () => <ChinchuPage content={CHINCHU_VI} locale="vi" />,
+    en: () => <ChinchuPage content={CHINCHU_EN} locale="en" />,
+  },
   contact: {
     vi: () => <ContactPage content={CONTACT_VI} locale="vi" />,
     en: () => <ContactPage content={CONTACT_EN} locale="en" />,
@@ -132,7 +139,9 @@ export function LocalePage({ locale, page }: { locale: Locale; page: PageKey }) 
       ? nhalo?.faq.items.slice(0, NHALO_FAQ_ON_HOME)
       : page === "nhaloHelp"
         ? nhalo?.faq.items
-        : undefined) ?? balheh?.faq.items;
+        : page === "chinchu"
+          ? (locale === "vi" ? CHINCHU_VI : CHINCHU_EN).faq.items
+          : undefined) ?? balheh?.faq.items;
 
   return (
     <SiteShell

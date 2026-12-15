@@ -159,9 +159,8 @@ export const HOME: HomeContent = {
           verified: "Owner-listed · verified via NhàLo",
           perMonth: "đ/month",
         },
-        primary: "Get updates",
-        primaryTarget: "contact",
-        need: "product",
+        primary: "View details",
+        detail: "chinchu",
       },
       {
         key: "balheh",
@@ -218,6 +217,7 @@ export const HOME: HomeContent = {
         desc: "Trusted owner-listed rentals",
         mark: { logo: "chinchu" },
         status: "soon",
+        detail: "chinchu",
       },
       {
         name: "Balheh",
@@ -282,6 +282,7 @@ export const HOME: HomeContent = {
           desc: "Find verified rentals from owners",
           mark: { logo: "chinchu" },
           status: "soon",
+          detail: "chinchu",
         },
       ],
       more: "More products coming soon…",

@@ -155,6 +155,7 @@ const BREADCRUMB_PARENTS: Partial<Record<PageKey, PageKey>> = {
 const BREADCRUMB_NAMES: Partial<Record<PageKey, string>> = {
   nhalo: "NhàLo",
   balheh: "Balheh",
+  chinchu: "Chinchu",
 };
 
 function breadcrumbName(locale: Locale, page: PageKey) {
@@ -198,7 +199,7 @@ export function buildStructuredData({
 }: {
   locale: Locale;
   page: PageKey;
-  /** Câu hỏi thường gặp của trang, nếu có (NhàLo, Balheh). */
+  /** Câu hỏi thường gặp của trang, nếu có (NhàLo, Balheh, Chinchu). */
   faq?: FaqItem[];
 }): JsonLdObject {
   const graph: JsonLdObject[] = [organization(locale)];

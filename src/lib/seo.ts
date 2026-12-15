@@ -10,7 +10,7 @@ const OG_LOCALES: Record<Locale, string> = {
 };
 
 /** Trang chủ và các trang sản phẩm: dùng nguyên tiêu đề riêng, không ghép title template. */
-const PRODUCT_PAGES = new Set<PageKey>(["home", "nhalo", "balheh"]);
+const PRODUCT_PAGES = new Set<PageKey>(["home", "nhalo", "balheh", "chinchu"]);
 
 /**
  * Trang pháp lý ở gốc site chỉ còn sống vì đã khai với App Store và Google Play (CLAUDE.md
