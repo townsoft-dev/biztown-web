@@ -1,4 +1,6 @@
+import { siteConfig } from "@/config/site";
 import type { ChinchuContent } from "@/content/chinchu-types";
+import { NHALO_SECTIONS } from "@/i18n/config";
 
 export const CHINCHU: ChinchuContent = {
   hero: {
@@ -200,5 +202,41 @@ export const CHINCHU: ChinchuContent = {
     qrTitle: "Scan to message",
     qrSub: "Chinchu Zalo OA",
     qrAlt: "QR code to open the Chinchu Zalo OA",
+  },
+  footer: {
+    tagline:
+      "Owner-listed rooms, mini apartments and serviced apartments. Prices include fixed fees, zero brokerage fee for renters.",
+    maker: "A BizTown product, built by Townsoft Vina.",
+    taxCode: "Tax code: 0109151007",
+    address: "6, Lane 7 Le Duc Tho, Tu Liem, Hanoi",
+    social: "Chinchu on social media",
+    zaloLabel: "Chinchu Zalo OA",
+    columns: [
+      {
+        title: "Chinchu",
+        links: [
+          { label: "Why Chinchu", to: { section: "why" } },
+          { label: "Transparent pricing", to: { section: "price" } },
+          { label: "How to find a room", to: { section: "steps" } },
+          { label: "FAQ", to: { section: "faq" } },
+        ],
+      },
+      {
+        title: "Landlords",
+        links: [
+          { label: "List rooms via NhàLo", to: { page: "nhalo" } },
+          { label: "Get the NhàLo app", to: { page: "nhalo", hash: NHALO_SECTIONS.download } },
+        ],
+      },
+      {
+        title: "Support",
+        links: [
+          { label: "Message Chinchu on Zalo", to: { external: siteConfig.chinchuZalo } },
+          { label: "Contact BizTown", to: { page: "contact" } },
+          { label: "Help center", to: { page: "support" } },
+        ],
+      },
+    ],
+    copyright: "© 2026 Chinchu, Townsoft Vina",
   },
 };

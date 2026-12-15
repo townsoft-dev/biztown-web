@@ -3,7 +3,13 @@
  * Bố cục theo Figma "BizTown Brandsite" › 🧩 Homepage v7 › "Chinchu · VI · 1440 · bản tạm".
  * Icon là tên Material Symbol ở /images/nhalo/ms/.
  */
+import type { ChinchuSection, PageKey } from "@/i18n/config";
+
 export type ChinchuCard = { icon: string; title: string; desc: string };
+
+/** Đích của link chân trang: section trên trang Chinchu, trang khác của site, hoặc link ngoài. */
+export type ChinchuLink =
+  { section: ChinchuSection } | { page: PageKey; hash?: string } | { external: string };
 
 export type ChinchuSectionHead = { tag: string; title: string; lead?: string };
 
@@ -55,5 +61,16 @@ export type ChinchuContent = {
     qrTitle: string;
     qrSub: string;
     qrAlt: string;
+  };
+  /** Chân trang riêng (Figma: Footer · Chinchu). */
+  footer: {
+    tagline: string;
+    maker: string;
+    taxCode: string;
+    address: string;
+    social: string;
+    zaloLabel: string;
+    columns: { title: string; links: { label: string; to: ChinchuLink }[] }[];
+    copyright: string;
   };
 };

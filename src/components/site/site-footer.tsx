@@ -141,7 +141,10 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </div>
 
         <div className="mt-8 flex flex-wrap justify-between gap-4 border-t border-line pt-6 text-[13px] leading-[20.8px] text-ink-muted">
-          <p>{footer.copyright}</p>
+          <div className="flex max-w-[720px] flex-col gap-1">
+            <p>{footer.copyright}</p>
+            <p className="text-[11.5px] leading-[1.5] text-ink-muted/80">{dict.trademarks}</p>
+          </div>
           <p>
             {LOCALES.map((target, index) => (
               <span key={target}>

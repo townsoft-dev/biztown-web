@@ -1,4 +1,6 @@
+import { siteConfig } from "@/config/site";
 import type { ChinchuContent } from "@/content/chinchu-types";
+import { NHALO_SECTIONS } from "@/i18n/config";
 
 export const CHINCHU: ChinchuContent = {
   hero: {
@@ -193,5 +195,41 @@ export const CHINCHU: ChinchuContent = {
     qrTitle: "Quét mã để nhắn",
     qrSub: "Zalo OA Chinchu",
     qrAlt: "Mã QR mở Zalo OA Chinchu",
+  },
+  footer: {
+    tagline:
+      "Tìm phòng trọ, chung cư mini, căn hộ dịch vụ chính chủ. Giá đã gồm phí cố định, 0đ môi giới cho người thuê.",
+    maker: "Một sản phẩm của BizTown, phát triển bởi Townsoft Vina.",
+    taxCode: "MST: 0109151007",
+    address: "6, Ngõ 7 Lê Đức Thọ, Từ Liêm, Hà Nội",
+    social: "Chinchu trên mạng xã hội",
+    zaloLabel: "Zalo OA Chinchu",
+    columns: [
+      {
+        title: "Chinchu",
+        links: [
+          { label: "Vì sao chọn Chinchu", to: { section: "why" } },
+          { label: "Giá minh bạch", to: { section: "price" } },
+          { label: "Cách tìm phòng", to: { section: "steps" } },
+          { label: "Câu hỏi thường gặp", to: { section: "faq" } },
+        ],
+      },
+      {
+        title: "Chủ nhà",
+        links: [
+          { label: "Đăng phòng qua NhàLo", to: { page: "nhalo" } },
+          { label: "Tải app NhàLo", to: { page: "nhalo", hash: NHALO_SECTIONS.download } },
+        ],
+      },
+      {
+        title: "Hỗ trợ",
+        links: [
+          { label: "Nhắn Zalo Chinchu", to: { external: siteConfig.chinchuZalo } },
+          { label: "Liên hệ BizTown", to: { page: "contact" } },
+          { label: "Trung tâm hỗ trợ", to: { page: "support" } },
+        ],
+      },
+    ],
+    copyright: "© 2026 Chinchu, Townsoft Vina",
   },
 };

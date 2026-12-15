@@ -34,6 +34,7 @@ import { JsonLd } from "./site/json-ld";
 import { BalhehFooter } from "./balheh/balheh-footer";
 import { BalhehHeader } from "./balheh/balheh-header";
 import { BalhehPage } from "./balheh/balheh-page";
+import { ChinchuFooter } from "./chinchu/chinchu-footer";
 import { ChinchuPage } from "./chinchu/chinchu-page";
 import { ContactPage } from "./contact/contact-page";
 import { HomePage } from "./home/home-page";
@@ -128,7 +129,8 @@ const NHALO_PAGES = new Set<PageKey>([
 
 /** Một trang hoàn chỉnh (khung + nội dung) theo ngôn ngữ. File page.tsx chỉ gọi component này. */
 export function LocalePage({ locale, page }: { locale: Locale; page: PageKey }) {
-  // Trang sản phẩm NhàLo, Balheh có thanh điều hướng và chân trang riêng theo design; các trang
+  // Trang sản phẩm NhàLo, Balheh có thanh điều hướng và chân trang riêng theo design (Chinchu chỉ
+  // có chân trang riêng); các trang
   // con của NhàLo (chính sách, xoá tài khoản) dùng chung header/footer với trang NhàLo.
   const nhalo = NHALO_PAGES.has(page) ? NHALO[locale] : null;
   const balheh = page === "balheh" ? BALHEH[locale] : null;
@@ -153,7 +155,15 @@ export function LocalePage({ locale, page }: { locale: Locale; page: PageKey }) 
       }
       footer={
         (nhalo && <NhaloFooter locale={locale} content={nhalo.footer} page={page} />) ||
-        (balheh && <BalhehFooter locale={locale} content={balheh.footer} />)
+        (balheh && <BalhehFooter locale={locale} content={balheh.footer} />) ||
+        // Phải ra null (không phải false) khi không khớp: SiteShell dùng `??` để rơi về
+        // chân trang BizTown.
+        (page === "chinchu" ? (
+          <ChinchuFooter
+            locale={locale}
+            content={(locale === "vi" ? CHINCHU_VI : CHINCHU_EN).footer}
+          />
+        ) : null)
       }
     >
       {CONTENT[page][locale]()}

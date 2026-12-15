@@ -195,6 +195,12 @@ const vi = {
     copyright: "© 2026 BizTown · Townsoft Vina",
   },
   companyName: "Công ty TNHH Townsoft Vina",
+  /**
+   * Dòng nhãn hiệu cuối chân trang BizTown, NhàLo, Chinchu. Đơn đăng ký đã nộp nhưng chưa có văn
+   * bằng nên chỉ dùng ™ — đổi sang ® và "đã được bảo hộ" khi có văn bằng.
+   */
+  trademarks:
+    "BizTown™, NhàLo™ và Chinchu™ là nhãn hiệu của Công ty TNHH Townsoft Vina, đã nộp đơn đăng ký tại Cục Sở hữu trí tuệ.",
 };
 
 export type Dictionary = typeof vi;
@@ -363,6 +369,8 @@ const en: Dictionary = {
     copyright: "© 2026 BizTown · Townsoft Vina",
   },
   companyName: "Townsoft Vina Co., Ltd.",
+  trademarks:
+    "BizTown™, NhàLo™ and Chinchu™ are trademarks of Townsoft Vina Co., Ltd., with applications for registration filed at the Intellectual Property Office of Viet Nam.",
 };
 
 const DICTIONARIES: Record<Locale, Dictionary> = { vi, en };
