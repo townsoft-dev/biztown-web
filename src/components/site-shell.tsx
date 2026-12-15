@@ -17,6 +17,7 @@ const FULL_PAGES = new Set<PageKey>([
   "nhaloHelp",
   "nhaloReleases",
   "balheh",
+  "chinchu",
   "contact",
   "support",
 ]);

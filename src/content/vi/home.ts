@@ -159,9 +159,8 @@ export const HOME: HomeContent = {
           verified: "Chính chủ · xác minh qua NhàLo",
           perMonth: "đ/tháng",
         },
-        primary: "Đăng ký nhận tin",
-        primaryTarget: "contact",
-        need: "product",
+        primary: "Xem chi tiết",
+        detail: "chinchu",
       },
       {
         key: "balheh",
@@ -218,6 +217,7 @@ export const HOME: HomeContent = {
         desc: "Tìm nhà cho thuê chính chủ, uy tín",
         mark: { logo: "chinchu" },
         status: "soon",
+        detail: "chinchu",
       },
       {
         name: "Balheh",
@@ -282,6 +282,7 @@ export const HOME: HomeContent = {
           desc: "Tìm nhà cho thuê chính chủ",
           mark: { logo: "chinchu" },
           status: "soon",
+          detail: "chinchu",
         },
       ],
       more: "Các sản phẩm khác sắp ra mắt…",

@@ -15,6 +15,7 @@ const PRIORITIES: Record<PageKey, number> = {
   home: 1,
   nhalo: 0.9,
   balheh: 0.9,
+  chinchu: 0.7,
   contact: 0.8,
   support: 0.6,
   privacy: 0.3,

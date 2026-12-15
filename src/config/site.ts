@@ -48,6 +48,8 @@ export const siteConfig = {
     zalo: "https://zalo.me/3480068870203980748",
     messenger: "https://m.me/1381148068417930",
   },
+  /** Zalo OA Chinchu — nút "Nhắn Zalo Chinchu" và mã QR ở trang /chinchu/. */
+  chinchuZalo: "https://zalo.me/2800846254705143299",
   /**
    * Mạng xã hội NhàLo (icon ở chân trang). Để trống thì icon vẫn hiện nhưng không bấm được —
    * điền link kênh thật khi có.

@@ -63,7 +63,7 @@ const vi = {
         desc: "Tìm nhà cho thuê chính chủ, uy tín",
         mark: { logo: "chinchu" },
         status: "soon",
-        to: null,
+        to: { page: "chinchu" },
       },
       {
         name: "Balheh",
@@ -109,6 +109,11 @@ const vi = {
       title: "Balheh — Công cụ quản lý dự án, chat nhóm và wiki",
       description:
         "Giao việc trên bảng Kanban, trao đổi theo kênh và lưu tài liệu wiki trong cùng một dự án. Đăng nhập bằng Google hoặc Microsoft, không cần cài.",
+    },
+    chinchu: {
+      title: "Chinchu — Tìm phòng cho thuê chính chủ, 0đ môi giới",
+      description:
+        "Tìm phòng trọ, chung cư mini, căn hộ dịch vụ, nhà nguyên căn do chủ nhà đăng trực tiếp. Giá đã gồm phí cố định, người thuê không mất phí môi giới.",
     },
     contact: {
       title: "Liên hệ tư vấn phần mềm và thiết kế web, app",
@@ -169,7 +174,7 @@ const vi = {
         links: [
           { label: "NhàLo", to: { page: "nhalo" } },
           { label: "Balheh", to: { page: "balheh" } },
-          { label: "Chinchu (sắp ra mắt)", to: { section: "products" } },
+          { label: "Chinchu (sắp ra mắt)", to: { page: "chinchu" } },
         ],
       },
       {
@@ -222,7 +227,7 @@ const en: Dictionary = {
         desc: "Trusted owner-listed rentals",
         mark: { logo: "chinchu" },
         status: "soon",
-        to: null,
+        to: { page: "chinchu" },
       },
       {
         name: "Balheh",
@@ -272,6 +277,11 @@ const en: Dictionary = {
       title: "Balheh — Project boards, team chat and a document wiki",
       description:
         "Assign work on Kanban boards, talk in channels and keep documents in a wiki, all in one project. Free to use, sign in with Google or Microsoft, no install.",
+    },
+    chinchu: {
+      title: "Chinchu — Find owner-listed rentals, zero brokerage fee",
+      description:
+        "Find rooms, mini apartments, serviced apartments and whole houses listed directly by landlords. Prices include fixed fees and renters pay no brokerage fee.",
     },
     contact: {
       title: "Contact us — software advice and custom builds",
@@ -332,7 +342,7 @@ const en: Dictionary = {
         links: [
           { label: "NhàLo", to: { page: "nhalo" } },
           { label: "Balheh", to: { page: "balheh" } },
-          { label: "Chinchu (coming soon)", to: { section: "products" } },
+          { label: "Chinchu (coming soon)", to: { page: "chinchu" } },
         ],
       },
       {

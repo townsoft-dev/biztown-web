@@ -100,6 +100,15 @@
   --bh-kw-to: #2a78dd;
   --bh-tile: #e8eefc;
   --bh-window-shadow: 0 40px 80px rgba(16, 87, 191, 0.16);
+  /* Trang Chinchu (/chinchu): xanh lục và đỏ gạch lấy từ logo Chinchu. */
+  --cc-teal: #12645f;
+  --cc-rust: #bb4e1a;
+  --cc-tint: #f5faf9;
+  --cc-soft: rgba(18, 100, 95, 0.08);
+  --cc-line: #e2ece9;
+  --cc-hero-bg: linear-gradient(90deg, #e8f3f1, #ffffff);
+  --cc-photo: linear-gradient(135deg, #cfe5e1, #f6dccd);
+  --cc-band-bg: linear-gradient(90deg, #0e4f4b, #12645f);
 
   /* Thẻ kính trong minh hoạ hero (file mẫu v6: v6-glass, tile). */
   --hs-glass-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.72));
@@ -192,6 +201,14 @@
     --bh-kw-to: #a9d3ff;
     --bh-tile: #1b2f5c;
     --bh-window-shadow: 0 40px 80px rgba(5, 10, 30, 0.5);
+    --cc-teal: #5cc2b5;
+    --cc-rust: #f2a477;
+    --cc-tint: rgba(255, 255, 255, 0.03);
+    --cc-soft: rgba(92, 194, 181, 0.14);
+    --cc-line: rgba(255, 255, 255, 0.12);
+    --cc-hero-bg: linear-gradient(90deg, #12303a, #141c38);
+    --cc-photo: linear-gradient(135deg, #1d4a48, #4a3328);
+    --cc-band-bg: linear-gradient(90deg, #0b3d3a, #105a55);
     --hs-glass-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
     --hs-glass-ring: rgba(255, 255, 255, 0.14);
     --hs-glass-shadow: rgba(5, 10, 30, 0.35);
@@ -278,6 +295,14 @@
   --bh-kw-to: #a9d3ff;
   --bh-tile: #1b2f5c;
   --bh-window-shadow: 0 40px 80px rgba(5, 10, 30, 0.5);
+  --cc-teal: #5cc2b5;
+  --cc-rust: #f2a477;
+  --cc-tint: rgba(255, 255, 255, 0.03);
+  --cc-soft: rgba(92, 194, 181, 0.14);
+  --cc-line: rgba(255, 255, 255, 0.12);
+  --cc-hero-bg: linear-gradient(90deg, #12303a, #141c38);
+  --cc-photo: linear-gradient(135deg, #1d4a48, #4a3328);
+  --cc-band-bg: linear-gradient(90deg, #0b3d3a, #105a55);
   --hs-glass-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
   --hs-glass-ring: rgba(255, 255, 255, 0.14);
   --hs-glass-shadow: rgba(5, 10, 30, 0.35);
@@ -307,6 +332,11 @@
   --color-positive: var(--positive);
   --color-positive-bg: var(--positive-bg);
   --color-card: var(--card);
+  --color-cc-teal: var(--cc-teal);
+  --color-cc-rust: var(--cc-rust);
+  --color-cc-tint: var(--cc-tint);
+  --color-cc-soft: var(--cc-soft);
+  --color-cc-line: var(--cc-line);
   --color-card-soft: var(--card-soft);
   --color-card-warm: var(--card-warm);
   --color-card-gray: var(--card-gray);
