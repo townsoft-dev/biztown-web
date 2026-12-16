@@ -456,6 +456,15 @@ export const NHALO: NhaloContent = {
       },
     },
   },
+  popup: {
+    label: "Download NhàLo for free",
+    title: "Free forever.",
+    sub: "No ads. No hidden fees.",
+    tap: "Download now",
+    store: { prefix: "Download on", lang: "en" },
+    dontShowToday: "Don't show again today",
+    close: "Close",
+  },
   band: {
     title: ["This month, let NhàLo", "do the maths."],
     store: { prefix: "Download on", lang: "en" },

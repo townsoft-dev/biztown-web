@@ -1080,3 +1080,44 @@
 [data-nl-v]:not([data-nl-v="default"]) {
   display: none;
 }
+
+/*
+ * Pop-up tải app /nhalo/ (download-popup.tsx): nền tối mờ dần, hộp nảy nhẹ từ 0,9, mascot nhún
+ * một nhịp. Máy bật "giảm chuyển động" thì luật chung ở trên rút các hiệu ứng về tức thì.
+ */
+.nl-popup::backdrop {
+  background: rgba(24, 33, 63, 0.55);
+  animation: nl-popup-fade 0.25s ease-out;
+}
+.nl-popup[open] .nl-popup-card {
+  animation: nl-popup-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.nl-popup[open] .nl-popup-mascot {
+  animation: nl-popup-bob 0.7s 0.25s ease-in-out;
+}
+
+@keyframes nl-popup-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes nl-popup-pop {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes nl-popup-bob {
+  0%,
+  100% {
+    translate: -50% 0;
+  }
+  40% {
+    translate: -50% -12px;
+  }
+  70% {
+    translate: -50% 2px;
+  }
+}

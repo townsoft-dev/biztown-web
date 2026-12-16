@@ -80,6 +80,7 @@ export function StoreBadges({
   store,
   links,
   equal,
+  androidFirst,
   height = 52,
   className,
 }: {
@@ -91,13 +92,15 @@ export function StoreBadges({
   links?: { ios: string; android: string; onClick?: (platform: "ios" | "android") => void };
   /** Hai nút giãn lấp đầy hàng (vẫn cao bằng nhau), thay cho chiều cao cố định. */
   equal?: boolean;
+  /** Google Play đứng trước App Store (pop-up tải app: người dùng Android đông hơn). */
+  androidFirst?: boolean;
   /** Chiều cao nút (px) khi không `equal`. */
   height?: number;
   className?: string;
 }) {
   return (
     <ul className={cn("flex flex-wrap items-center gap-3", className)}>
-      {STORES.map((item) => (
+      {(androidFirst ? [...STORES].reverse() : STORES).map((item) => (
         <li
           key={item.name}
           className={cn("relative", equal ? "min-w-0" : "shrink-0")}
@@ -145,7 +148,16 @@ const MASCOT_ART = {
 export type MascotArtName = keyof typeof MASCOT_ART;
 
 /** Một dáng mascot (SVG trang trí, không mang nội dung — alt rỗng). Cỡ hiển thị đặt bằng className. */
-export function MascotArt({ name, className }: { name: MascotArtName; className?: string }) {
+export function MascotArt({
+  name,
+  className,
+  eager,
+}: {
+  name: MascotArtName;
+  className?: string;
+  /** Tải ngay (vd. mascot trong pop-up — ảnh lazy trong <dialog> đang ẩn sẽ hiện trễ). */
+  eager?: boolean;
+}) {
   const [width, height] = MASCOT_ART[name];
   return (
     // eslint-disable-next-line @next/next/no-img-element -- SVG minh hoạ, không cần tối ưu ảnh
@@ -155,7 +167,7 @@ export function MascotArt({ name, className }: { name: MascotArtName; className?
       aria-hidden="true"
       width={width}
       height={height}
-      loading="lazy"
+      loading={eager ? "eager" : "lazy"}
       className={cn("pointer-events-none h-auto select-none", className)}
     />
   );

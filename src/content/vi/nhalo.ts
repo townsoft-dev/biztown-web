@@ -460,6 +460,15 @@ export const NHALO: NhaloContent = {
       },
     },
   },
+  popup: {
+    label: "Tải app NhàLo miễn phí",
+    title: "Miễn phí trọn đời,",
+    sub: "không quảng cáo, không phụ phí.",
+    tap: "Bấm tải ngay",
+    store: { prefix: "Tải trên", lang: "vi" },
+    dontShowToday: "Không hiện lại hôm nay",
+    close: "Đóng",
+  },
   band: {
     title: ["Tháng này, để NhàLo", "tính tiền giúp chủ nhà."],
     store: { prefix: "Tải về trên", lang: "vi" },

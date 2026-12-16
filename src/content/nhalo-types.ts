@@ -151,6 +151,20 @@ export type NhaloContent = {
   faq: { title: string; seeAll: string; items: { q: string; a: string }[] };
   /** Trang /nhalo/ho-tro/. */
   help: NhaloHelpContent;
+  /**
+   * Pop-up mời tải app hiện khi vào trang (download-popup.tsx). `title` + `sub` là một câu
+   * tách hai dòng; nút Google Play đứng trên App Store.
+   */
+  popup: {
+    /** Tên hộp thoại cho trình đọc màn hình. */
+    label: string;
+    title: string;
+    sub: string;
+    tap: string;
+    store: StoreBadge;
+    dontShowToday: string;
+    close: string;
+  };
   band: {
     title: [string, string];
     store: StoreBadge;
