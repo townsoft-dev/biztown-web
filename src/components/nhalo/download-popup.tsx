@@ -113,7 +113,7 @@ export function NhaloDownloadPopup({ content }: { content: NhaloContent["popup"]
           // Focus vào hộp (không vào nút) để khỏi hiện viền focus lúc mở; Tab vẫn đi tiếp được.
           tabIndex={-1}
           autoFocus
-          className="nl-popup-card relative outline-none w-full max-w-[420px] rounded-[28px] text-center shadow-[0_24px_64px_rgba(5,10,30,0.28)]"
+          className="nl-popup-card relative w-full max-w-[420px] rounded-[28px] text-center shadow-[0_24px_64px_rgba(5,10,30,0.28)] outline-none"
           style={{
             background:
               "linear-gradient(180deg, var(--card-warm) 0%, transparent 62%), var(--card)",
