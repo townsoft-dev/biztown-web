@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/config";
 
 import { NhaloAudience } from "./audience";
 import { NhaloDownloadBand } from "./download-band";
+import { NhaloDownloadPopup } from "./download-popup";
 import { NhaloFeatures } from "./features";
 import { NhaloHero } from "./hero";
 import { DEFAULT_VARIANT } from "./hero-variant";
@@ -35,6 +36,7 @@ export function NhaloPage({ content, locale }: { content: NhaloContent; locale: 
       <NhaloAudience content={content.audience} roles={content.roles} app={content.app} />
       <NhaloStart content={content.start} faq={content.faq} locale={locale} />
       <NhaloDownloadBand content={content.band} locale={locale} />
+      <NhaloDownloadPopup content={content.popup} />
     </>
   );
 }
