@@ -1,7 +1,10 @@
+import Image from "next/image";
+
 import { LOCALES, localizedPath, sectionPath, type Locale, type PageKey } from "@/i18n/config";
 import { LOCALE_NAMES, getDictionary } from "@/i18n/dictionaries";
 import { cn } from "@/lib/utils";
 
+import { BizTownMark } from "./biztown-mark";
 import { BrandLogo } from "./brand-logo";
 import { resolveHref } from "./link-target";
 import { MobileMenu } from "./mobile-menu";
@@ -36,15 +39,54 @@ export function SiteHeader({ locale, page }: SiteHeaderProps) {
           aria-label={dict.navLabel}
           className="relative flex h-16 items-center gap-4 rounded-full border border-[var(--nav-ring)] bg-[var(--glass-bg)] pr-2 pl-5 shadow-[0_12px_32px_var(--nav-shadow)] backdrop-blur-[14px]"
         >
-          <TopLink
-            href={localizedPath(locale, "home")}
-            aria-label={dict.homeLabel}
-            className="shrink-0"
-          >
-            <BrandLogo />
-          </TopLink>
+          {page === "chinchu" ? (
+            // Trang Chinchu: logo kiểu trang sản phẩm như NhàLo — dấu BizTown nhỏ (về trang chủ),
+            // vạch ngăn, logo Chinchu (lên đầu trang).
+            <div className="flex shrink-0 items-center gap-[15px]">
+              <TopLink
+                href={localizedPath(locale, "home")}
+                aria-label={dict.homeLabel}
+                className="flex"
+              >
+                <BizTownMark />
+              </TopLink>
+              <span aria-hidden="true" className="h-6 w-px bg-line" />
+              <TopLink href={localizedPath(locale, "chinchu")} className="flex">
+                <Image
+                  src="/images/home/chinchu-logo.svg"
+                  alt="Chinchu"
+                  width={160}
+                  height={35}
+                  loading="eager"
+                  className="theme-light-only"
+                />
+                <Image
+                  src="/images/home/chinchu-logo-alt.svg"
+                  alt="Chinchu"
+                  width={160}
+                  height={35}
+                  loading="eager"
+                  className="theme-dark-only"
+                />
+              </TopLink>
+            </div>
+          ) : (
+            <TopLink
+              href={localizedPath(locale, "home")}
+              aria-label={dict.homeLabel}
+              className="shrink-0"
+            >
+              <BrandLogo />
+            </TopLink>
+          )}
 
-          <ul className="ml-[99px] hidden flex-1 items-center gap-6 xl:flex">
+          {/* Menu bắt đầu cùng một chỗ: logo BizTown 172 + 99 = cụm Chinchu 231 + 40. */}
+          <ul
+            className={cn(
+              "hidden flex-1 items-center gap-6 xl:flex",
+              page === "chinchu" ? "ml-10" : "ml-[99px]",
+            )}
+          >
             {dict.nav.map((item, index) => {
               const href = resolveHref(locale, item.to);
               // Mục đầu ("Sản phẩm & Dịch vụ") mở bảng hai cột thay vì nhảy thẳng tới section.
