@@ -21,6 +21,7 @@ import {
   GALLERY_H,
   GALLERY_W,
   LinksShot,
+  MeetingShot,
   NotificationShot,
   SettingsShot,
   type ShotMode,
@@ -37,6 +38,7 @@ const SHOTS: Record<BalhehMoreScreen, ComponentType<ShotProps>> = {
   act: ActivityShot,
   set: SettingsShot,
   links: LinksShot,
+  meet: MeetingShot,
 };
 
 /** Icon tab và ô vuông xanh trên thẻ chú thích (file mẫu: GICO). */
@@ -59,6 +61,26 @@ function ScreenIcon({ screen, size }: { screen: BalhehMoreScreen; size: number }
         <path d="M3 3v5h5" />
         <path d="M3.05 13A9 9 0 1 0 6 5.3L3 8" />
         <path d="M12 7v5l4 2" />
+      </svg>
+    );
+  }
+  if (screen === "meet") {
+    // Icon camera (họp video) chưa có trong BxIcon.
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        width={size}
+        height={size}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className="block shrink-0"
+      >
+        <rect x="2" y="6" width="14" height="12" rx="2" />
+        <path d="M16 10l6-3v10l-6-3z" />
       </svg>
     );
   }
@@ -121,7 +143,7 @@ function ScaledShot({ children }: { children: ReactNode }) {
 }
 
 /**
- * "Khám phá thêm": 5 tab màn hình phụ của Balheh (Figma: Section · Khám phá thêm + Explore more /
+ * "Khám phá thêm": 6 tab màn hình phụ của Balheh (Figma: Section · Khám phá thêm + Explore more /
  * Gallery). Tự chuyển tab sau 7,5 giây (thanh mảnh dưới tab đang chọn chạy theo), dừng khi rê
  * chuột lên khung hoặc cuộn khỏi màn hình; bấm tab, mũi tên hay phím ←/→ thì tắt tự chạy.
  */

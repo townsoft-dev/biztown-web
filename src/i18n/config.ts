@@ -1,5 +1,6 @@
 /**
- * Định tuyến song ngữ: tiếng Việt ở gốc (/support), tiếng Anh dưới /en (/en/support).
+ * Định tuyến song ngữ: tiếng Việt ở gốc (/support), tiếng Anh dưới /en (/en/support). Riêng
+ * trang Balheh có thêm tiếng Hàn dưới /ko (BALHEH_LOCALES).
  *
  * Không dùng next-intl hay proxy vì site xuất tĩnh (output: "export") — không có server để
  * chuyển hướng theo ngôn ngữ. Mỗi ngôn ngữ là một route group có root layout riêng:
@@ -8,6 +9,24 @@
 export const LOCALES = ["vi", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "vi";
+
+/**
+ * Riêng trang Balheh có thêm tiếng Hàn (/ko/balheh/). `ko` không nằm trong LOCALES vì các trang
+ * khác chưa có bản tiếng Hàn: link từ trang tiếng Hàn sang trang khác rơi về bản tiếng Anh
+ * (xem localizedPath).
+ */
+export const BALHEH_LOCALES = [...LOCALES, "ko"] as const;
+export type BalhehLocale = (typeof BALHEH_LOCALES)[number];
+
+/** Ngôn ngữ dùng cho phần chung của site khi đang ở tiếng Hàn: tiếng Anh. */
+export function siteLocale(locale: BalhehLocale): Locale {
+  return locale === "ko" ? "en" : locale;
+}
+
+/** Các ngôn ngữ một trang có: Balheh có thêm tiếng Hàn, các trang khác chỉ Việt và Anh. */
+export function pageLocales(page: PageKey): readonly BalhehLocale[] {
+  return page === "balheh" ? BALHEH_LOCALES : LOCALES;
+}
 
 /** Các trang của site (đường dẫn không gồm tiền tố ngôn ngữ). Key khớp với Dictionary.nav. */
 export const PAGES = {
@@ -28,8 +47,10 @@ export const PAGES = {
 export type PageKey = keyof typeof PAGES;
 
 /** Đường dẫn của một trang theo ngôn ngữ, có "/" cuối khớp trailingSlash: true. */
-export function localizedPath(locale: Locale, page: PageKey) {
-  const prefix = locale === DEFAULT_LOCALE ? "" : `/${locale}`;
+export function localizedPath(locale: BalhehLocale, page: PageKey) {
+  // Trang chưa có bản tiếng Hàn → bản tiếng Anh.
+  const target = pageLocales(page).includes(locale) ? locale : siteLocale(locale);
+  const prefix = target === DEFAULT_LOCALE ? "" : `/${target}`;
   return `${prefix}${PAGES[page]}/`;
 }
 
@@ -66,6 +87,7 @@ export const BALHEH_SECTIONS = {
   manage: "quan-ly",
   roles: "phan-quyen",
   start: "huong-dan",
+  download: "tai-ung-dung",
   faq: "hoi-dap",
   contact: "bat-dau",
 } as const;
@@ -82,6 +104,6 @@ export const CHINCHU_SECTIONS = {
 export type ChinchuSection = keyof typeof CHINCHU_SECTIONS;
 
 /** Link tới một section của trang chủ, ví dụ ("en", "contact") → /en/#lien-he */
-export function sectionPath(locale: Locale, section: HomeSection) {
+export function sectionPath(locale: BalhehLocale, section: HomeSection) {
   return `${localizedPath(locale, "home")}#${HOME_SECTIONS[section]}`;
 }

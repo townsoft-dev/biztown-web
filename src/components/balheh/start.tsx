@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 import { Reveal } from "@/components/home/reveal";
 import type { Avatar, BalhehStartContent } from "@/content/balheh-types";
-import { BALHEH_SECTIONS } from "@/i18n/config";
+import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 import { Av } from "./app/app-ui";
@@ -53,7 +53,12 @@ export function BalhehStart({ content }: { content: BalhehStartContent }) {
             );
           })}
         </ol>
-        <a href={`#${BALHEH_SECTIONS.contact}`} className="bt-btn bt-btn-primary">
+        <a
+          href={siteConfig.balhehAppUrl}
+          target="_blank"
+          rel="noopener"
+          className="bt-btn bt-btn-primary"
+        >
           {content.cta}
         </a>
       </Reveal>

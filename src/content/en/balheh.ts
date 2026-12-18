@@ -9,6 +9,7 @@ export const BALHEH: BalhehContent = {
       { label: "Management", to: "manage" },
       { label: "Permissions", to: "roles" },
       { label: "Get started", to: "start" },
+      { label: "Get the app", to: "download" },
       { label: "FAQ", to: "faq" },
     ],
     menuLabel: "Balheh navigation",
@@ -22,7 +23,7 @@ export const BALHEH: BalhehContent = {
     lead: "Assign work on Boards, talk in Channels and keep docs in the Wiki. All three live in one place and link to each other.",
     cta: "Get it free",
     consult: "Get advice",
-    note: "Nothing to install · Sign in with email, Google or Microsoft",
+    note: "Use it on the web or the iOS and Android apps · Sign in with email, Google or Microsoft",
     chaptersLabel: "Balheh demo",
     pauseLabel: "Pause",
     playLabel: "Play",
@@ -68,16 +69,16 @@ export const BALHEH: BalhehContent = {
         callouts: [
           "Search the whole wiki",
           "Matches highlighted",
-          "Results grouped by folder",
+          "Results grouped by page",
           "Open several docs at once",
           "Block editor: headings, checklists",
-          "Link to a task",
+          "Link to a card",
           "Tags with colors",
         ],
       },
     ],
     card: {
-      title: "[320] Build the product page",
+      title: "Build the product page",
       checklist1: "Checklist 001",
       tasks1: [
         { text: "Page frame and menu", done: true },
@@ -88,7 +89,7 @@ export const BALHEH: BalhehContent = {
       checklist2: "Checklist 002",
       tasks2: [
         { text: "Write hero copy", done: true },
-        { text: "Translate to Korean", done: true },
+        { text: "Translate to Vietnamese", done: true },
       ],
       task: "Mobile layout",
       desc: "Finish the mobile layout for the product page and test on iPhone and Android.",
@@ -146,12 +147,11 @@ export const BALHEH: BalhehContent = {
       ],
       reset: "Start over",
       msg: "We need to add the permission table to the Balheh page before Friday.",
-      taskId: "TASK-415",
       newTask: "Add the permission table",
       from: "from #mobile board",
       docs: "Docs",
       page: "Permission table",
-      rel: "See related task:",
+      rel: "Related card:",
       replies: "2 replies",
       map: {
         title: "Links Balheh supports",
@@ -161,21 +161,21 @@ export const BALHEH: BalhehContent = {
           ["Card, channel, thread", "Wiki page"],
           ["Block in a wiki page", "Task"],
         ],
-        note: "If someone doesn’t have access to the linked content, the link still shows but is locked. Nobody sees anything outside their permissions.",
+        note: "Links follow project permissions: each person can only open what their role allows.",
       },
     },
   },
   more: {
     tag: "Explore more",
     title: { lead: "The screens ", kw: "nobody talks about", tail: ", used every day" },
-    lead: "Analysis, notifications, the activity log, project settings and linked docs.",
+    lead: "Analysis, notifications, recent activity, project settings, linked docs and video meetings.",
     prevLabel: "Previous screen",
     nextLabel: "Next screen",
     tabs: [
       {
         screen: "ana",
         label: "Analysis",
-        title: "Every project at a glance",
+        title: "The projects you manage, at a glance",
         points: [
           "Project health and tasks by priority",
           "Created, completed and overdue trends",
@@ -185,7 +185,7 @@ export const BALHEH: BalhehContent = {
       {
         screen: "noti",
         label: "Notifications",
-        title: "Updates grouped by Board, Wiki, Chat and Calendar",
+        title: "Updates grouped by project, Board, Chat, Wiki, Calendar and Meeting",
         points: [
           "Show unread only",
           "Mark a group or everything as read",
@@ -194,12 +194,12 @@ export const BALHEH: BalhehContent = {
       },
       {
         screen: "act",
-        label: "Activity log",
-        title: "Who did what, where and when",
+        label: "Recent activity",
+        title: "Catch up on what just happened",
         points: [
-          "Search by name or email, filter by type",
-          "Jump straight to the card, thread or doc",
-          "Download as CSV for reports",
+          "Board and Wiki activity in separate tabs",
+          "Search by project or board name, filter by project",
+          "Click a row to reopen the card or wiki page",
         ],
       },
       {
@@ -207,9 +207,9 @@ export const BALHEH: BalhehContent = {
         label: "Project settings",
         title: "Each project, set up its own way",
         points: [
-          "Status, start date and due date",
+          "Project status and due date",
           "Private, collaborative or public",
-          "People per role at a glance",
+          "Public projects get a view-only link, no sign-in needed",
         ],
       },
       {
@@ -222,11 +222,22 @@ export const BALHEH: BalhehContent = {
           "Keep attachments and external links",
         ],
       },
+      {
+        screen: "meet",
+        label: "Video meetings",
+        title: "Video meetings from a channel, thread or calendar event",
+        points: [
+          "Start now or schedule; only the people you pick can join",
+          "Share your screen, raise your hand, blur or change your background",
+          "Hosts can mute, remove people or end the meeting for all",
+        ],
+      },
     ],
     shots: {
       projectDesc:
         "Brandsite is the company’s product website: the homepage, the Balheh page and the careers page. Design, Dev and Content build it together and release it in phases.",
       newReply: "Lan, please confirm — I’ll send the final version by 5 PM",
+      meeting: "Sprint review",
     },
   },
   mission: {
@@ -268,11 +279,11 @@ export const BALHEH: BalhehContent = {
       {
         title: "Track progress",
         desc: "A personal dashboard for your work today, a project dashboard for progress by board, and analysis for managers.",
-        link: { label: "Start for free", to: "contact" },
+        link: { label: "Start for free", to: "download" },
       },
       {
         title: "Calendar and notifications",
-        desc: "Personal, company and project events. Notifications in the app, in the browser and by email — you choose how.",
+        desc: "Personal, company and project events, with an optional video meeting. Notifications in the app, in the browser and by email; you choose whether email comes instantly, in batches or not at all.",
         link: { label: "See how to start", to: "start" },
       },
       {
@@ -353,7 +364,7 @@ export const BALHEH: BalhehContent = {
   start: {
     tag: "Get started",
     title: { lead: "Up and running ", kw: "in minutes" },
-    lead: "Nothing to install. Balheh runs right in your browser.",
+    lead: "Nothing to install: Balheh runs right in your browser. On your phone, get the iOS or Android app.",
     steps: [
       {
         title: "Sign up with email",
@@ -374,6 +385,32 @@ export const BALHEH: BalhehContent = {
     ],
     cta: "Create your first project",
   },
+  download: {
+    tag: "Try it",
+    title: { lead: "Use Balheh ", kw: "on the web and on your phone" },
+    lead: "Open balheh.com to start right in your browser, or get the Balheh app for iPhone and Android. One account works in both.",
+    web: {
+      title: "Try it on the web",
+      desc: "Nothing to install. Sign up with email, Google or Microsoft and create your first project.",
+      points: [
+        "Boards, chat, wiki, calendar and dashboards",
+        "Invite your team by email or link",
+        "Free to use",
+      ],
+      cta: "Try it at balheh.com",
+      host: "balheh.com",
+    },
+    mobile: {
+      title: "Get the mobile app",
+      desc: "Keep up with work and reply to your team wherever you are. Pick up on your phone right where you left off on your computer.",
+      points: [
+        "See what’s due and update cards on the go",
+        "Chat, reply in threads, turn messages into tasks",
+        "Get push notifications for new work",
+      ],
+      store: { prefix: "Get Balheh on", lang: "en" },
+    },
+  },
   faq: {
     tag: "FAQ",
     title: { lead: "Frequently asked ", kw: "questions" },
@@ -384,7 +421,7 @@ export const BALHEH: BalhehContent = {
       },
       {
         q: "Which devices can I use Balheh on?",
-        a: "Balheh runs in your web browser with nothing to install. A dedicated mobile app is on the roadmap.",
+        a: "Balheh runs in your web browser at balheh.com with nothing to install. On your phone, get the Balheh app from the App Store (iPhone) or Google Play (Android) and sign in with the same account.",
       },
       {
         q: "Can I invite outside partners to a project?",
@@ -399,8 +436,16 @@ export const BALHEH: BalhehContent = {
         a: "Every account can turn on two-factor authentication with an authenticator app, sign in with Google or Microsoft, and review sessions to sign out unknown devices. Changing your password signs out other sessions. Inside a project, each person sees only what their role allows.",
       },
       {
-        q: "Does Balheh have a dark mode?",
-        a: "Yes. Choose light, dark or follow your device’s setting.",
+        q: "Can we hold video meetings in Balheh?",
+        a: "Yes. Start a meeting right in a channel or thread, or add one to a calendar event. Only the people you pick can join, and the room has screen sharing, raise hand, chat and backgrounds.",
+      },
+      {
+        q: "Can people outside the project view it without an account?",
+        a: "Yes, for public projects. Turn on the public link in the project’s share dialog: anyone with the link can view the project’s boards and wiki, read-only, without signing in.",
+      },
+      {
+        q: "What happens when an employee leaves?",
+        a: "The project owner or a Manager removes them from the project, and they lose access to every board, chat channel and wiki page in it right away. If the person leaving owns the project, transfer ownership to someone else before they go.",
       },
     ],
   },
@@ -425,6 +470,7 @@ export const BALHEH: BalhehContent = {
           { label: "Management", to: { section: "manage" } },
           { label: "Permissions", to: { section: "roles" } },
           { label: "Get started", to: { section: "start" } },
+          { label: "Get the app", to: { section: "download" } },
           { label: "NhàLo — rental management", to: { page: "nhalo" } },
           { label: "All BizTown products", to: { page: "home" } },
         ],
@@ -441,18 +487,23 @@ export const BALHEH: BalhehContent = {
       },
       {
         title: "Account",
-        links: [{ label: "Sign up free", to: { section: "contact" } }],
+        links: [
+          { label: "Sign up free", to: { app: true } },
+          { label: "Sign in", to: { app: true } },
+        ],
       },
       {
         title: "Policies",
         links: [
           { label: "Terms of use", to: null },
-          { label: "Privacy policy", to: null },
+          { label: "Privacy policy", to: { app: "privacy" } },
           { label: "Data protection", to: null },
         ],
       },
     ],
     copyright: "© 2026 Balheh, Townsoft Vina",
+    trademarks:
+      "Apple, the Apple logo and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.",
   },
   app: {
     board: {
@@ -501,7 +552,7 @@ export const BALHEH: BalhehContent = {
         {
           col: 1,
           labels: [{ text: "Content", tone: "purple" }],
-          title: "Korean translation",
+          title: "Vietnamese translation",
           progress: 50,
           status: "Active",
           checks: "2/4",
@@ -514,7 +565,7 @@ export const BALHEH: BalhehContent = {
           labels: [{ text: "Brand", tone: "green" }],
           title: "Balheh brand kit",
           progress: 100,
-          status: "Completed",
+          status: "Complete",
           checks: "8/8",
           comments: 6,
           files: 9,
@@ -548,7 +599,7 @@ export const BALHEH: BalhehContent = {
           avatar: "blue",
           time: "09:52",
           text: "Dashboard API is updated — please give it a check.",
-          task: "TASK-402: Dashboard API",
+          task: "Dashboard API",
           reactions: [
             ["👍", 4],
             ["🚀", 2],
@@ -573,7 +624,7 @@ export const BALHEH: BalhehContent = {
       people: [
         { name: "Huong", role: "Designer", avatar: "orange" },
         { name: "A Ram", role: "CEO", avatar: "navy" },
-        { name: "Dung", role: "Tech Lead", avatar: "blue" },
+        { name: "Quan", role: "Frontend", avatar: "blue" },
         { name: "Tinh", role: "Backend", avatar: "green", away: true },
       ],
       hover: [
@@ -581,16 +632,18 @@ export const BALHEH: BalhehContent = {
         "Create a Task",
         "Pin message",
         "Copy message link",
-        "Delete message",
+        "Delete Message",
       ],
       demo: {
         msg: "Let’s lock the launch for Friday @Lan",
-        task: "TASK-416: Lock the launch date",
+        task: "Lock the launch date",
         taskToast: "Task created",
         thread: "Launch date",
         threadToast: "Thread created",
         started: "started a thread:",
         oneMessage: "1 Message",
+        meeting: "Launch date sync",
+        meetingToast: "Meeting created",
       },
     },
     wiki: {
@@ -606,9 +659,9 @@ export const BALHEH: BalhehContent = {
       h1: "Agenda",
       todo1: ["Team introductions", "Review project scope"],
       h2: "Action items",
-      todo2: ["@Dream – Design onboarding screen", "@DungTV – Set up repo + CI/CD"],
-      rel: "See related task:",
-      task: "BAL-41: Implement rich text editor",
+      todo2: ["@Dream – Design onboarding screen", "@Quan – Build the homepage UI shell"],
+      rel: "Related card:",
+      task: "Implement rich text editor",
       owner: "Nguyen Thuy Huong",
       role: "QA Team Lead",
       created: "May 08, 2026",
@@ -617,7 +670,10 @@ export const BALHEH: BalhehContent = {
         page: "Meeting notes 10/15",
         attend: "Attendees: Huong, Minh, Lan, Duong",
         dec: "Decisions",
-        todos: ["@Minh – Finish the mobile layout by 10/18", "@Lan – Send the Korean translation"],
+        todos: [
+          "@Minh – Finish the mobile layout by 10/18",
+          "@Lan – Send the Vietnamese translation",
+        ],
         saved: "Saved",
         just: "Just now",
       },
@@ -635,14 +691,14 @@ export const BALHEH: BalhehContent = {
         {
           tone: "green",
           title: "Meeting: Online with Mr. Han",
-          text: "Participants: @Dung Tran, @Dream · Oct 16 14:00 · EAM connection",
-          meta: "Oct 13 · Tran Van Dung",
+          text: "Participants: @Kieu Duy Quan, @Dream · Oct 16 14:00 · EAM connection",
+          meta: "Oct 13 · Kieu Duy Quan",
         },
       ],
       upcoming: [
         { left: "1 day left", title: "Product screenshots" },
         { left: "2 days left", title: "Balheh page copy" },
-        { left: "3 days left", title: "Korean translation" },
+        { left: "3 days left", title: "Vietnamese translation" },
       ],
       overdue: [
         { left: "3 days overdue", title: "Build the product page" },

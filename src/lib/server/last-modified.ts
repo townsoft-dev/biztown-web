@@ -30,7 +30,12 @@ const SOURCES: Record<PageKey, string[]> = {
     "src/content/en/nhalo-releases.ts",
     "src/components/nhalo/releases-page.tsx",
   ],
-  balheh: ["src/content/vi/balheh.ts", "src/content/en/balheh.ts", "src/components/balheh"],
+  balheh: [
+    "src/content/vi/balheh.ts",
+    "src/content/en/balheh.ts",
+    "src/content/ko/balheh.ts",
+    "src/components/balheh",
+  ],
   chinchu: ["src/content/vi/chinchu.ts", "src/content/en/chinchu.ts", "src/components/chinchu"],
   contact: ["src/content/vi/contact.ts", "src/content/en/contact.ts", "src/components/contact"],
 };

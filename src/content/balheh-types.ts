@@ -1,12 +1,19 @@
 import type { BalhehSection, PageKey } from "@/i18n/config";
 
+import type { StoreBadge } from "./nhalo-types";
+
 /**
  * Nội dung trang Balheh theo ngôn ngữ (src/content/<locale>/balheh.ts). Cấu trúc bám các section
  * trong Figma "Balheh · Homepage · VI · 1440"; component ở src/components/balheh/ chỉ lo hiển thị.
  */
 
-/** Đích liên kết: một section trong trang, một trang khác của site, hoặc chưa có (chữ thường). */
-export type BalhehLink = { section: BalhehSection } | { page: PageKey } | null;
+/**
+ * Đích liên kết: một section trong trang, một trang khác của site, ứng dụng Balheh
+ * (`{ app: true }` → siteConfig.balhehAppUrl), một trang của ứng dụng (`{ app: "privacy" }` →
+ * balheh.com/privacy) — hai loại sau mở tab mới — hoặc chưa có (chữ thường).
+ */
+export type BalhehLink =
+  { section: BalhehSection } | { page: PageKey } | { app: true | "privacy" } | null;
 
 /** Tiêu đề có một cụm chữ tô màu: lead + kw + tail (Figma: Highlighted phrase). */
 export type KwTitle = { lead: string; kw: string; tail?: string };
@@ -38,6 +45,7 @@ export type BalhehContent = {
   manage: BalhehManageContent;
   roles: BalhehRolesContent;
   start: BalhehStartContent;
+  download: BalhehDownloadContent;
   faq: BalhehFaqContent;
   band: BalhehBandContent;
   footer: {
@@ -46,6 +54,8 @@ export type BalhehContent = {
     address: string;
     columns: { title: string; links: { label: string; to: BalhehLink }[] }[];
     copyright: string;
+    /** Ghi nhận nhãn hiệu cho nút store chính hãng (theo hướng dẫn của Apple / Google). */
+    trademarks: string;
   };
   app: BalhehAppCopy;
 };
@@ -66,7 +76,8 @@ export type BoardCard = {
 };
 
 export type LabelTone = "purple" | "yellow" | "red" | "green";
-export type CardStatus = "Active" | "Pending" | "Completed";
+/** Trạng thái thẻ như trong app (dropdown: Active, Complete, Pending). */
+export type CardStatus = "Active" | "Pending" | "Complete";
 /** Màu avatar trong ứng dụng (file mẫu: c1…c5). */
 export type Avatar = "blue" | "orange" | "green" | "purple" | "navy";
 
@@ -96,7 +107,7 @@ export type BalhehAppCopy = {
     }[];
     people: { name: string; role: string; avatar: Avatar; away?: boolean }[];
     hover: [string, string, string, string, string];
-    /** Demo: tin nhắn gửi đi, task và thread tạo từ tin nhắn đó. */
+    /** Demo: tin nhắn gửi đi, task và thread tạo từ tin nhắn đó, rồi mở họp video trong kênh. */
     demo: {
       msg: string;
       task: string;
@@ -105,6 +116,9 @@ export type BalhehAppCopy = {
       threadToast: string;
       started: string;
       oneMessage: string;
+      /** Tên cuộc họp gõ trong hộp New meeting. */
+      meeting: string;
+      meetingToast: string;
     };
   };
   wiki: {
@@ -192,7 +206,6 @@ export type BalhehFeaturesContent = {
     reset: string;
     /** Tin nhắn của Minh được biến thành việc. */
     msg: string;
-    taskId: string;
     newTask: string;
     from: string;
     docs: string;
@@ -212,7 +225,7 @@ export type BalhehCheckItem = { text: string; done: boolean; mark?: "selected" |
 export type BalhehLinkStep = { title: string; desc: string; action: string; done: string };
 
 /** Màn hình trong thư viện "Khám phá thêm" (file mẫu: GSHOT). */
-export type BalhehMoreScreen = "ana" | "noti" | "act" | "set" | "links";
+export type BalhehMoreScreen = "ana" | "noti" | "act" | "set" | "links" | "meet";
 
 /**
  * Section "Khám phá thêm" (Figma: Section · Khám phá thêm + Explore more / Gallery): 5 tab, mỗi tab
@@ -238,6 +251,8 @@ export type BalhehMoreContent = {
     projectDesc: string;
     /** Tin trả lời mới hiện trong bảng thông báo. */
     newReply: string;
+    /** Tên cuộc họp video ở màn Họp. */
+    meeting: string;
   };
 };
 
@@ -321,6 +336,18 @@ export type BalhehStartContent = {
 
 export type BalhehStartStep = { title: string; desc: string };
 
+/**
+ * Section "Dùng thử / Tải ứng dụng": thẻ bản web (nút mở balheh.com) và thẻ app di động (nút
+ * App Store, Google Play). Link nằm ở siteConfig.balhehAppUrl / balhehStores.
+ */
+export type BalhehDownloadContent = {
+  tag: string;
+  title: KwTitle;
+  lead: string;
+  web: { title: string; desc: string; points: string[]; cta: string; host: string };
+  mobile: { title: string; desc: string; points: string[]; store: StoreBadge };
+};
+
 /** Section Hỏi đáp của trang Balheh (Figma: Section · Hỏi đáp). Câu đầu tiên mở sẵn. */
 export type BalhehFaqContent = {
   tag: string;
@@ -329,8 +356,9 @@ export type BalhehFaqContent = {
 };
 
 /**
- * Khối kêu gọi cuối trang Balheh (Figma: Section · Bắt đầu với Balheh) — mọi nút CTA trên trang
- * cuộn tới đây. `cta` đưa con trỏ vào ô nhập; `inputLabel` vừa là nhãn ẩn vừa là placeholder.
+ * Khối kêu gọi cuối trang Balheh (Figma: Section · Bắt đầu với Balheh). `cta` mở ứng dụng Balheh
+ * (balheh.com) ở tab mới; nút "Nhận tư vấn" trên trang cuộn tới đây. `inputLabel` vừa là nhãn ẩn
+ * vừa là placeholder.
  */
 export type BalhehBandContent = {
   tag: string;

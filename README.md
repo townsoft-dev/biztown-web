@@ -58,6 +58,7 @@ src/
 ├─ app/
 │  ├─ (vi)/                  # Root layout + trang tiếng Việt: /, /support, /privacy, /delete-account
 │  ├─ (en)/en/               # Root layout ở (en)/ + trang tiếng Anh dưới /en
+│  ├─ (ko)/ko/balheh/        # Root layout ở (ko)/ + bản tiếng Hàn, CHỈ có trang Balheh
 │  ├─ api/contact/route.ts   # POST /api/contact/: kiểm tra form liên hệ, gửi mail (src/lib/server/mail.ts)
 │  ├─ global-not-found.tsx   # Trang 404
 │  ├─ sitemap.ts  robots.ts
@@ -68,6 +69,7 @@ src/
 │  └─ locale-page.tsx        # Ghép khung + nội dung theo (ngôn ngữ, trang)
 ├─ content/
 │  ├─ vi/  en/               # Nội dung trang chủ, hỗ trợ, xoá tài khoản (TSX viết tay)
+│  ├─ ko/balheh.ts           # Bản tiếng Hàn của trang Balheh (sửa Balheh thì sửa cả 3 ngôn ngữ)
 │  ├─ privacy/               # vi.html, en.html — SINH RA, đừng sửa tay
 │  ├─ nhalo-privacy/         # /nhalo/privacy — SINH RA, đừng sửa tay
 │  └─ nhalo-delete-account/  # /nhalo/delete-account — SINH RA, đừng sửa tay

@@ -1,5 +1,5 @@
 import { siteConfig } from "@/config/site";
-import { localizedPath, type Locale, type PageKey } from "@/i18n/config";
+import { localizedPath, siteLocale, type BalhehLocale, type PageKey } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -16,7 +16,7 @@ const ORG_ID = `${siteConfig.url}/#organization`;
 const SITE_ID = `${siteConfig.url}/#website`;
 
 /** Pháp nhân vận hành site. Xuất hiện trên mọi trang. */
-function organization(locale: Locale): JsonLdObject {
+function organization(locale: BalhehLocale): JsonLdObject {
   const dict = getDictionary(locale);
   const { company } = siteConfig;
 
@@ -24,7 +24,8 @@ function organization(locale: Locale): JsonLdObject {
     "@type": "Organization",
     "@id": ORG_ID,
     name: dict.siteName,
-    legalName: company.legalName[locale],
+    // Tên pháp nhân chỉ khai tiếng Việt và tiếng Anh; trang tiếng Hàn dùng tên tiếng Anh.
+    legalName: company.legalName[siteLocale(locale)],
     url: `${siteConfig.url}/`,
     logo: {
       "@type": "ImageObject",
@@ -57,7 +58,7 @@ function organization(locale: Locale): JsonLdObject {
 }
 
 /** Website (chỉ khai ở trang chủ). Không khai SearchAction vì site chưa có tìm kiếm nội bộ. */
-function website(locale: Locale): JsonLdObject {
+function website(locale: BalhehLocale): JsonLdObject {
   const dict = getDictionary(locale);
   return {
     "@type": "WebSite",
@@ -72,7 +73,7 @@ function website(locale: Locale): JsonLdObject {
 /** Ứng dụng NhàLo / Balheh. Cả hai đang miễn phí nên khai Offer giá 0. */
 const storeUrls = [siteConfig.nhaloStores.ios.url, siteConfig.nhaloStores.android.url];
 
-function softwareApplication(locale: Locale, page: "nhalo" | "balheh"): JsonLdObject {
+function softwareApplication(locale: BalhehLocale, page: "nhalo" | "balheh"): JsonLdObject {
   const dict = getDictionary(locale);
   const { title, description } = dict.meta[page];
   const name = page === "nhalo" ? "NhàLo" : "Balheh";
@@ -113,7 +114,7 @@ function softwareApplication(locale: Locale, page: "nhalo" | "balheh"): JsonLdOb
  * nước và y tế, nên khối này không làm SERP đẹp hơn — giá trị của nó là giúp Google và các
  * công cụ trả lời bằng AI hiểu đúng nội dung trang.
  */
-function faqPage(locale: Locale, page: PageKey, items: FaqItem[]): JsonLdObject {
+function faqPage(locale: BalhehLocale, page: PageKey, items: FaqItem[]): JsonLdObject {
   return {
     "@type": "FAQPage",
     "@id": `${absoluteUrl(locale, page)}#faq`,
@@ -126,7 +127,7 @@ function faqPage(locale: Locale, page: PageKey, items: FaqItem[]): JsonLdObject 
   };
 }
 
-function contactPage(locale: Locale): JsonLdObject {
+function contactPage(locale: BalhehLocale): JsonLdObject {
   const dict = getDictionary(locale);
   return {
     "@type": "ContactPage",
@@ -158,14 +159,14 @@ const BREADCRUMB_NAMES: Partial<Record<PageKey, string>> = {
   chinchu: "Chinchu",
 };
 
-function breadcrumbName(locale: Locale, page: PageKey) {
+function breadcrumbName(locale: BalhehLocale, page: PageKey) {
   const custom = BREADCRUMB_NAMES[page];
   if (custom) return custom;
   // Title của trang con có thể kèm phần mô tả sau dấu "—"; breadcrumb chỉ lấy vế đầu.
   return getDictionary(locale).meta[page].title.split(" — ")[0]!;
 }
 
-function breadcrumb(locale: Locale, page: PageKey): JsonLdObject | null {
+function breadcrumb(locale: BalhehLocale, page: PageKey): JsonLdObject | null {
   const parent = BREADCRUMB_PARENTS[page];
   if (!parent) return null;
   const dict = getDictionary(locale);
@@ -197,7 +198,7 @@ export function buildStructuredData({
   page,
   faq,
 }: {
-  locale: Locale;
+  locale: BalhehLocale;
   page: PageKey;
   /** Câu hỏi thường gặp của trang, nếu có (NhàLo, Balheh, Chinchu). */
   faq?: FaqItem[];

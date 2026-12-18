@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { LOCALES, PAGES, type PageKey } from "@/i18n/config";
+import { PAGES, pageLocales, type PageKey } from "@/i18n/config";
 import { lastModified } from "@/lib/server/last-modified";
 import { absoluteUrl, canonicalTarget, languageAlternates } from "@/lib/seo";
 
@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // URL canonical, liệt kê cả bản sao là tự gửi tín hiệu mâu thuẫn.
     if (canonicalTarget(page)) return [];
     const modified = lastModified(page);
-    return LOCALES.map((locale) => ({
+    return pageLocales(page).map((locale) => ({
       url: absoluteUrl(locale, page),
       lastModified: modified,
       changeFrequency: "monthly" as const,

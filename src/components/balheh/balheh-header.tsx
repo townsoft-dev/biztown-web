@@ -6,8 +6,9 @@ import { BizTownMark } from "@/components/site/biztown-mark";
 import { LocaleSwitcher } from "@/components/site/site-header";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { TopLink } from "@/components/site/top-link";
+import { siteConfig } from "@/config/site";
 import type { BalhehContent } from "@/content/balheh-types";
-import { BALHEH_SECTIONS, localizedPath, type Locale } from "@/i18n/config";
+import { BALHEH_SECTIONS, localizedPath, type BalhehLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 /** Lockup Balheh: bản chữ đen cho Day, chữ trắng cho Night (khối góc dưới trái, dấu check). */
@@ -43,14 +44,15 @@ export function BalhehLockup({
 
 /**
  * Thanh điều hướng của trang Balheh (Figma: Nav · Balheh): biểu tượng BizTown về trang chủ,
- * lockup Balheh, menu nhảy tới các section, nút sáng/tối, ngôn ngữ, "Dùng miễn phí".
+ * lockup Balheh, menu nhảy tới các section, nút sáng/tối, ngôn ngữ, "Dùng miễn phí" (mở
+ * balheh.com ở tab mới).
  * Màn hẹp gom menu vào nút ☰.
  */
 export function BalhehHeader({
   locale,
   content,
 }: {
-  locale: Locale;
+  locale: BalhehLocale;
   content: BalhehContent["header"];
 }) {
   const dict = getDictionary(locale);
@@ -58,8 +60,6 @@ export function BalhehHeader({
     label: item.label,
     href: `#${BALHEH_SECTIONS[item.to]}`,
   }));
-  const contact = `#${BALHEH_SECTIONS.contact}`;
-
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-page/95 backdrop-blur-[14px]">
       <div className="bt-wrap relative flex h-20 items-center gap-4">
@@ -77,7 +77,7 @@ export function BalhehHeader({
           </TopLink>
         </div>
 
-        <nav aria-label={content.menuLabel} className="hidden xl:block">
+        <nav aria-label={content.menuLabel} className="hidden min-[1400px]:block">
           <ul className="flex gap-0.5">
             {links.map((link) => (
               <li key={link.href}>
@@ -97,19 +97,29 @@ export function BalhehHeader({
           <div className="hidden sm:block">
             <LocaleSwitcher locale={locale} page="balheh" label={dict.localeSwitcherLabel} />
           </div>
-          <a href={contact} className="bt-btn bt-btn-primary hidden sm:inline-flex">
+          <a
+            href={siteConfig.balhehAppUrl}
+            target="_blank"
+            rel="noopener"
+            className="bt-btn bt-btn-primary hidden sm:inline-flex"
+          >
             {content.cta}
           </a>
-          {/* Menu 6 mục chỉ vừa một hàng từ 1280px, dưới đó gom vào nút ☰. */}
+          {/* Menu 7 mục (có "Tải ứng dụng") chỉ vừa một hàng từ 1400px, dưới đó gom vào nút ☰. */}
           <NhaloMobileMenu
             links={links}
             openLabel={content.openMenu}
             closeLabel={content.closeMenu}
             menuLabel={content.menuLabel}
-            className="xl:hidden"
+            className="min-[1400px]:hidden"
           >
             <LocaleSwitcher locale={locale} page="balheh" label={dict.localeSwitcherLabel} />
-            <a href={contact} className="bt-btn bt-btn-primary">
+            <a
+              href={siteConfig.balhehAppUrl}
+              target="_blank"
+              rel="noopener"
+              className="bt-btn bt-btn-primary"
+            >
               {content.cta}
             </a>
           </NhaloMobileMenu>

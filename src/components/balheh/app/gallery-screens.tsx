@@ -5,11 +5,11 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import type { Avatar, BalhehAppCopy, BalhehMoreContent } from "@/content/balheh-types";
 import { cn } from "@/lib/utils";
 
-import { AppWindow, Av, BxHead, BxIcon, type SideView } from "./app-ui";
+import { AppWindow, Av, BxHead, BxIcon, bxInter, type SideView } from "./app-ui";
 
 /*
  * Các màn hình trong thư viện "Khám phá thêm" (Figma: Explore more / Gallery, file mẫu: gAna,
- * gNoti, gAct, gSet, gLinks). Cửa sổ ở khổ 956 × 541 như Figma; section tự thu nhỏ khi màn hẹp.
+ * gNoti, gAct, gSet, gLinks; màn Họp video thêm sau, bám giao diện /meeting của app). Cửa sổ ở khổ 956 × 541 như Figma; section tự thu nhỏ khi màn hẹp.
  * Mỗi màn có một đoạn chuyển động ngắn chạy lại mỗi lần tab được mở.
  */
 
@@ -57,6 +57,14 @@ const G_ICONS = {
   list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
   code: '<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>',
   at: '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9"/>',
+  mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/>',
+  micoff:
+    '<path d="M2 2l20 20M9 9v1a3 3 0 0 0 5.1 2.1M15 9.3V5a3 3 0 0 0-5.9-.7M19 10a7 7 0 0 1-1.1 3.8M5 10a7 7 0 0 0 10.6 6M12 17v5"/>',
+  cam: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/>',
+  screen:
+    '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M9 10l3-3 3 3M12 7v6"/>',
+  hand: '<path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-5.9-2.3l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/>',
+  leave: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
 } as const;
 
 type GIconName = keyof typeof G_ICONS;
@@ -696,117 +704,110 @@ function NotiLine({
   );
 }
 
-/* ------------------------------------------------------------------ Nhật ký */
+/* ------------------------------------------------------------------ Hoạt động gần đây */
 
-const ACT_STEPS = [1700, 2600, 3100] as const;
-const ACT_FILTER = "Nguyễn";
-const ACT_COLS = "grid grid-cols-[14px_1.2fr_0.6fr_0.6fr_2.2fr_1.2fr] items-center gap-2 px-1.5";
+const ACT_STEPS = [1300, 2500, 3400] as const;
+const ACT_FILTER = "Brandsite";
+const ACT_COLS = "grid grid-cols-[0.9fr_2.6fr_1.1fr] items-center gap-3 px-2";
 
-/** Hộp nhật ký hoạt động (Figma: activity 0140): chọn một dòng, gõ tìm "Nguyễn", lọc dòng. */
+/**
+ * Hộp "Recent activity" mở từ Dashboard (app: RecentlyAccessedDialog): tab Board / Wiki, ô tìm,
+ * lọc theo dự án, sắp theo dự án / thời gian. Gõ tìm "Brandsite" thì các dòng khác mờ đi, rồi
+ * chuyển sang tab Wiki.
+ */
 export function ActivityShot({ app, mode }: ShotProps) {
   const step = useSteps(ACT_STEPS, mode);
   const cards = app.board.cards;
-  const rows: [string, string, string, string, string, string][] = [
-    [
-      "Nguyễn Văn A",
-      "Board",
-      "PJT001",
-      "Moved ",
-      cards[2]?.title ?? "",
-      " from In Progress to Complete",
-    ],
-    ["Nguyễn Văn A", "Chat", "PJT001", "Pinned a message in ", "#mobile board", ""],
-    ["Nguyễn Văn A", "Board", "PJT003", "Added Debug to ", cards[0]?.title ?? "", ""],
-    ["Trần Văn B", "Board", "PJT001", "Completed ", cards[4]?.title ?? "", ""],
-    ["Nguyễn Văn A", "Chat", "PJT003", "Mentioned you in ", app.chat.thread, ""],
-    ["Lê Thị C", "Wiki", "PJT002", "Edited ", app.wiki.title, ""],
-    ["Nguyễn Văn A", "Wiki", "PJT002", "Create ", app.wiki.tabs[1], ""],
+  const wiki = step >= 3;
+  const boardRows: [string, string, string, string][] = [
+    ["Brandsite", "Moved ", cards[2]?.title ?? "", " to Done"],
+    ["Mobile App", "Commented on ", cards[3]?.title ?? "", ""],
+    ["Brandsite", "Added a checklist to ", cards[0]?.title ?? "", ""],
+    ["CRM", "Changed the due date of ", cards[1]?.title ?? "", ""],
+    ["Brandsite", "Marked ", cards[4]?.title ?? "", " as Complete"],
+    ["Mobile App", "Attached a file to ", cards[3]?.title ?? "", ""],
   ];
+  const wikiRows: [string, string, string, string][] = [
+    ["Brandsite", "Edited ", app.wiki.title, ""],
+    ["Brandsite", "Created ", app.wiki.tabs[1], ""],
+    ["Brandsite", "Commented on ", app.wiki.tree[0]?.pages[0] ?? "", ""],
+  ];
+  const rows = wiki ? wikiRows : boardRows;
 
   return (
     <GalleryWindow>
-      <PlainHead />
+      <PlainHead title="Dashboard" />
       <div className="grid flex-1 place-items-center bg-[#f6f7f9] p-4">
         <div className="bh-pop relative w-full rounded-lg bg-white p-3 shadow-[0_12px_30px_rgba(0,0,0,0.12),0_0_0_1px_#e5e7eb]">
           <span className="absolute top-3 right-3 text-[#6b7280]">
             <BxIcon name="x" size={13} />
           </span>
-          <b className="mb-2 block text-center text-[15px]">Activity</b>
-          <div className="rounded-lg p-2 shadow-[inset_0_0_0_1px_#e5e7eb]">
-            <div className="mb-1.5 flex items-center gap-2 text-[9.5px]">
+          <b className="mb-2 block text-[15px]">Recent activity</b>
+          <div className="mb-2 flex gap-1 border-b border-[#e5e7eb] text-[10.5px]">
+            {(["Board", "Wiki"] as const).map((tab, index) => (
               <span
+                key={tab}
                 className={cn(
-                  "inline-flex w-[180px] items-center gap-[5px] rounded-[6px] px-2 py-[5px]",
-                  step >= 2
-                    ? "text-[#1d1f24] shadow-[inset_0_0_0_1.5px_#2556c5]"
-                    : "text-[#9ca3af] shadow-[inset_0_0_0_1px_#d1d5db]",
+                  "px-2.5 py-1.5 transition-colors duration-300",
+                  (index === 1) === wiki
+                    ? "font-semibold text-[#1d1f24] shadow-[inset_0_-2px_0_#2556c5]"
+                    : "text-[#6b7280]",
                 )}
               >
-                <BxIcon name="search" size={11} />
-                {step >= 2 ? <b className="bh-caret">{ACT_FILTER}</b> : "Search by name or email"}
+                {tab}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-[6px] px-[9px] py-[5px] shadow-[inset_0_0_0_1px_#d1d5db]">
-                <BxIcon name="filter" size={11} />
-                Filters
-              </span>
-              <span className="ml-auto inline-flex items-center gap-1 rounded-[6px] px-[9px] py-[5px] shadow-[inset_0_0_0_1px_#d1d5db]">
-                <GIcon name="dl" size={11} />
-                Download CSV
-              </span>
-            </div>
-            <div
+            ))}
+          </div>
+          <div className="mb-1.5 flex items-center gap-2 text-[9.5px]">
+            <span
               className={cn(
-                ACT_COLS,
-                "bg-[#f6f7f9] py-[5px] text-[9.5px] font-semibold text-[#4b5563]",
+                "inline-flex w-[230px] items-center gap-[5px] rounded-[6px] px-2 py-[5px]",
+                step >= 1
+                  ? "text-[#1d1f24] shadow-[inset_0_0_0_1.5px_#2556c5]"
+                  : "text-[#9ca3af] shadow-[inset_0_0_0_1px_#d1d5db]",
               )}
             >
-              <Cbx muted />
-              <span>Users ⇅</span>
-              <span>Type ⇅</span>
-              <span>Project ⇅</span>
-              <span>Activity</span>
-              <span>Last updated ⇅</span>
-            </div>
-            {rows.map(([user, type, project, before, target, after], index) => (
-              <div
-                key={index}
-                className={cn(
-                  ACT_COLS,
-                  "bh-pop border-t border-[#f1f2f4] py-[5px] text-[9.5px] transition-[opacity,background-color] duration-[400ms]",
-                  step >= 1 && index === 4 && "bg-[#e5e7eb]",
-                  step >= 3 && !user.includes(ACT_FILTER) && "opacity-25",
-                )}
-                style={{ animationDelay: `${index * 90}ms` } as CSSProperties}
-              >
-                <Cbx muted={!(step >= 1 && index === 4)} on={step >= 1 && index === 4} />
-                <span className="flex items-center gap-[5px] whitespace-nowrap">
-                  <em className="grid size-[18px] shrink-0 place-items-center rounded-full bg-[#eef0f4] text-[7.5px] font-bold not-italic">
-                    CN
-                  </em>
-                  {user}
-                </span>
-                <span>{type}</span>
-                <span>{project}</span>
-                <span className="truncate">
-                  {before}
-                  <u className="text-[#2556c5]">{target}</u>
-                  {after}
-                </span>
-                <span className="whitespace-nowrap">2026-10-10 15:15:00</span>
-              </div>
-            ))}
-            <div className="mt-1.5 flex items-center justify-between text-[9.5px]">
-              <span className="inline-flex items-center gap-1.5 rounded-[5px] px-2 py-1 shadow-[inset_0_0_0_1px_#d1d5db]">
-                10 per pages
-                <BxIcon name="down" size={10} />
-              </span>
-              <span>
-                ‹ Previous
-                <b className="mx-1 rounded px-[7px] py-0.5 shadow-[inset_0_0_0_1px_#d1d5db]">1</b>2
-                3 4 … 10 Next ›
-              </span>
-            </div>
+              <BxIcon name="search" size={11} />
+              {step >= 1 ? (
+                <b className="bh-caret">{ACT_FILTER}</b>
+              ) : (
+                "Search by project name, board name ..."
+              )}
+            </span>
+            <span className="ml-auto inline-flex items-center gap-1 rounded-[6px] px-[9px] py-[5px] shadow-[inset_0_0_0_1px_#d1d5db]">
+              All Projects
+              <BxIcon name="down" size={10} />
+            </span>
           </div>
+          <div
+            className={cn(
+              ACT_COLS,
+              "bg-[#f6f7f9] py-[5px] text-[9.5px] font-semibold text-[#4b5563]",
+            )}
+          >
+            <span>Project ⇅</span>
+            <span>Activity</span>
+            <span>Last updated ⇅</span>
+          </div>
+          {rows.map(([project, before, target, after], index) => (
+            <div
+              key={`${wiki ? "w" : "b"}-${index}`}
+              className={cn(
+                ACT_COLS,
+                "bh-pop border-t border-[#f1f2f4] py-[6px] text-[9.5px] transition-opacity duration-[400ms]",
+                step === 2 && project !== ACT_FILTER && "opacity-25",
+              )}
+              style={{ animationDelay: `${index * 90}ms` } as CSSProperties}
+            >
+              <span>{project}</span>
+              <span className="truncate">
+                {before}
+                <u className="text-[#2556c5]">{target}</u>
+                {after}
+              </span>
+              <span className="whitespace-nowrap">2026-10-10 15:15:00</span>
+            </div>
+          ))}
         </div>
       </div>
     </GalleryWindow>
@@ -830,7 +831,7 @@ const VISIBILITY = [
 ] as const;
 const ROLES = [
   ["Project Owners", 2],
-  ["Admins", 1],
+  ["Managers", 1],
   ["Members", 6],
   ["Guests", 12],
 ] as const;
@@ -901,17 +902,12 @@ export function SettingsShot({ shots, mode }: ShotProps) {
               <Field label="Description">
                 <Input className="leading-[1.4]">{shots.projectDesc}</Input>
               </Field>
-              <div className="grid grid-cols-3 gap-2">
+              {/* App: ngày bắt đầu = ngày tạo dự án, không sửa được nên không vẽ ô nhập. */}
+              <div className="grid grid-cols-2 gap-2">
                 <Field label="Project Status">
                   <Input>
                     Active
                     <BxIcon name="down" size={10} />
-                  </Input>
-                </Field>
-                <Field label="Start Date">
-                  <Input>
-                    04/06/2026
-                    <BxIcon name="cal" size={11} />
                   </Input>
                 </Field>
                 <Field label="Due Date">
@@ -1147,7 +1143,7 @@ export function LinksShot({ app, shots, mode }: ShotProps) {
                 {t.rel}
                 <span className="inline-flex items-center gap-[5px] rounded bg-[#f1f2f4] px-2 py-1 text-[10.5px]">
                   <BxIcon name="check" size={12} className="text-[#2556c5]" />
-                  [030] {cards[2]?.title}
+                  {cards[2]?.title}
                 </span>
               </div>
               <div className="mt-6 flex items-center gap-1.5 text-[11px] text-[#9ca3af]">
@@ -1180,7 +1176,7 @@ export function LinksShot({ app, shots, mode }: ShotProps) {
               <LinkLabel icon={<GIcon name="list" size={11} />}>RELATED CARD</LinkLabel>
               <div className="flex items-center gap-1.5 py-[3px]">
                 <GIcon name="list" size={12} />
-                <span className="truncate">[030/031] {cards[2]?.title}</span>
+                <span className="truncate">{cards[2]?.title}</span>
               </div>
               <div
                 className={cn(
@@ -1189,7 +1185,7 @@ export function LinksShot({ app, shots, mode }: ShotProps) {
                 )}
               >
                 <GIcon name="list" size={12} />
-                <span className="truncate">[041] {cards[0]?.title}</span>
+                <span className="truncate">{cards[0]?.title}</span>
               </div>
               <span
                 className={cn(
@@ -1253,6 +1249,206 @@ function FileRow({
       <i className={cn("grid size-4 place-items-center rounded-[3px] not-italic", tone)}>{icon}</i>
       <span className="truncate">{name}</span>
       <em className="ml-auto text-[8.5px] whitespace-nowrap text-[#9ca3af] not-italic">{size}</em>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ Họp video */
+
+const MEET_STEPS = [1100, 2300, 3500] as const;
+const MEET_TILES: { bg: string }[] = [
+  { bg: "bg-[linear-gradient(160deg,#3a4a6b,#1f2a40)]" },
+  { bg: "bg-[linear-gradient(160deg,#4b3b5e,#241c33)]" },
+  { bg: "bg-[linear-gradient(160deg,#2f5a4c,#16302a)]" },
+  { bg: "bg-[linear-gradient(160deg,#5b4632,#2b2118)]" },
+];
+
+/**
+ * Phòng họp video (app: /meeting/:code, LiveKit): mở trong tab riêng nên không có thanh bên dự
+ * án. Một người giơ tay, mở bảng Participants, rồi chia sẻ màn hình (bảng Board của dự án).
+ */
+export function MeetingShot({ app, shots, mode }: ShotProps) {
+  const step = useSteps(MEET_STEPS, mode);
+  const people = app.chat.people;
+  const sharing = step >= 3;
+  const panel = step >= 2;
+  const initials = (name: string) =>
+    name
+      .split(" ")
+      .map((part) => part[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase();
+
+  return (
+    <div
+      data-nosnippet
+      className={cn(
+        bxInter.className,
+        "relative w-[956px] overflow-hidden rounded-[14px] bg-[#111318] text-left text-white shadow-[0_0_0_1px_rgba(35,48,94,0.08),0_40px_80px_rgba(16,90,190,0.18)]",
+      )}
+    >
+      <div className="flex items-center gap-3 bg-[#e9ebef] px-3 py-2">
+        <span className="inline-flex items-center gap-1.5 rounded-t-lg bg-white py-[5px] pr-3.5 pl-2 text-[10.5px] font-semibold text-[#1d1f24]">
+          Meeting - Balheh
+        </span>
+        <span className="max-w-[420px] flex-1 rounded-full bg-white px-3 py-1 text-[11px] text-[#6b7280]">
+          balheh.com/meeting/k7f2q9xw3m1d
+        </span>
+      </div>
+      <div className="flex h-[500px] flex-col">
+        <div className="flex h-10 shrink-0 items-center justify-between px-4 text-[11.5px]">
+          <b>{shots.meeting}</b>
+          <span className="inline-flex items-center gap-1.5 text-[10px] text-[#c7cbd3]">
+            <i className="size-1.5 rounded-full bg-[#ef4444]" />
+            12:48
+          </span>
+        </div>
+
+        <div className="flex min-h-0 flex-1 gap-2 px-3">
+          <div
+            className={cn(
+              "grid min-w-0 flex-1 gap-2 transition-all duration-500",
+              sharing ? "grid-cols-[1fr_150px] grid-rows-4" : "grid-cols-2 grid-rows-2",
+            )}
+          >
+            {sharing && (
+              <div className="bh-pop row-span-4 flex flex-col overflow-hidden rounded-lg bg-[#f4f5f8] text-[#1d1f24]">
+                <div className="flex items-center gap-1.5 bg-[#2556c5] px-2.5 py-1 text-[9.5px] text-white">
+                  <GIcon name="screen" size={11} />
+                  {people[0]?.name} · Share screen
+                </div>
+                <div className="grid flex-1 grid-cols-3 gap-2 p-3">
+                  {app.board.cols.map((col, c) => (
+                    <div key={col} className="rounded-md bg-[#e9ebef] p-1.5 text-[9.5px]">
+                      <b className="mb-1.5 block">{col}</b>
+                      {app.board.cards
+                        .filter((card) => card.col === c)
+                        .map((card) => (
+                          <span
+                            key={card.title}
+                            className="mb-1.5 block rounded bg-white px-1.5 py-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
+                          >
+                            {card.title}
+                          </span>
+                        ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            {people.slice(0, 4).map((person, index) => {
+              const hand = index === 2 && step >= 1;
+              return (
+                <div
+                  key={person.name}
+                  className={cn(
+                    "relative grid min-h-0 place-items-center overflow-hidden rounded-lg",
+                    MEET_TILES[index]?.bg,
+                    index === 0 && !sharing && "shadow-[inset_0_0_0_2px_#34c97e]",
+                  )}
+                >
+                  <Av
+                    tone={person.avatar}
+                    text={initials(person.name)}
+                    size={sharing ? 30 : 64}
+                    ring={false}
+                    className={sharing ? "" : "text-[20px]"}
+                  />
+                  <span className="absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 rounded bg-black/45 px-1.5 py-0.5 text-[9px]">
+                    {index === 3 ? <GIcon name="micoff" size={9} /> : <GIcon name="mic" size={9} />}
+                    {person.name}
+                    {index === 0 && <em className="text-[#c7cbd3] not-italic">(host)</em>}
+                  </span>
+                  {hand && (
+                    <span className="bh-pop absolute top-1.5 right-1.5 inline-flex items-center gap-1 rounded bg-[#f5b81c] px-1.5 py-0.5 text-[9px] font-semibold text-[#1d1f24]">
+                      <GIcon name="hand" size={10} />
+                      {!sharing && "Hand raised"}
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          <div
+            className={cn(
+              "shrink-0 overflow-hidden rounded-lg bg-[#1c1f26] text-[10px] transition-all duration-500",
+              panel ? "w-[200px] p-2.5 opacity-100" : "w-0 p-0 opacity-0",
+            )}
+          >
+            <div className="mb-2 flex items-center justify-between">
+              <b className="text-[11.5px]">Participants</b>
+              <BxIcon name="x" size={12} />
+            </div>
+            <small className="mb-1 block text-[9px] font-semibold text-[#9ca3af] uppercase">
+              Raised hands
+            </small>
+            <div className="mb-2 flex items-center gap-1.5 rounded bg-[#2a2e37] px-1.5 py-1">
+              <Av
+                tone={people[2]?.avatar ?? "blue"}
+                text={initials(people[2]?.name ?? "")}
+                size={18}
+                ring={false}
+              />
+              {people[2]?.name}
+              <GIcon name="hand" size={10} className="ml-auto text-[#f5b81c]" />
+            </div>
+            <small className="mb-1 block text-[9px] font-semibold text-[#9ca3af] uppercase">
+              In the room
+            </small>
+            {people.slice(0, 4).map((person, index) => (
+              <div key={person.name} className="flex items-center gap-1.5 py-1">
+                <Av tone={person.avatar} text={initials(person.name)} size={18} ring={false} />
+                <span className="truncate">
+                  {person.name}
+                  {index === 0 && <em className="ml-1 text-[#9ca3af] not-italic">host</em>}
+                </span>
+                <BxIcon name="dots" size={11} className="ml-auto text-[#9ca3af]" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex h-14 shrink-0 items-center justify-center gap-2 text-[9px]">
+          {(
+            [
+              ["mic", "Microphone", false],
+              ["cam", "Camera", false],
+              ["screen", "Share screen", sharing],
+              ["hand", "Raise hand", false],
+            ] as const
+          ).map(([icon, label, on]) => (
+            <span
+              key={label}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full px-3 py-2 transition-colors duration-300",
+                on ? "bg-[#2556c5]" : "bg-[#2a2e37]",
+              )}
+            >
+              <GIcon name={icon} size={13} />
+              {label}
+            </span>
+          ))}
+          <span
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-full px-3 py-2 transition-colors duration-300",
+              panel ? "bg-[#2556c5]" : "bg-[#2a2e37]",
+            )}
+          >
+            <BxIcon name="users" size={13} />
+            Participants
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2a2e37] px-3 py-2">
+            <BxIcon name="chat" size={13} />
+            Chat
+          </span>
+          <span className="ml-3 inline-flex items-center gap-1.5 rounded-full bg-[#dc2626] px-3 py-2 font-semibold">
+            <GIcon name="leave" size={13} />
+            Leave
+          </span>
+        </div>
+      </div>
     </div>
   );
 }

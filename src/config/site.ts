@@ -40,6 +40,22 @@ export const siteConfig = {
     },
   },
   /**
+   * Ứng dụng Balheh: bản web (mọi nút "Dùng miễn phí" / "Dùng thử" trên trang /balheh/ mở ở tab
+   * mới) và app di động trên store. Link store lấy từ tài liệu sản phẩm
+   * (apps/FrontEnd/docs/02-features/15-apps-platform.md).
+   */
+  balhehAppUrl: "https://balheh.com",
+  balhehStores: {
+    ios: {
+      url: "https://apps.apple.com/us/app/balheh/id6833755581",
+      appId: "6833755581",
+    },
+    android: {
+      url: "https://play.google.com/store/apps/details?id=com.balheh.app",
+      packageName: "com.balheh.app",
+    },
+  },
+  /**
    * Nút "Hỏi qua Zalo" / "Nhắn Messenger" ở đầu trang /nhalo/. Để trống thì nút tạm dẫn tới
    * trang Liên hệ.
    * zalo: link OA dạng https://zalo.me/<id OA>; messenger: https://m.me/<tên fanpage NhàLo>.

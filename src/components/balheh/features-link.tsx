@@ -34,7 +34,7 @@ export function LinkStage({
   const chat = app.chat;
   // Tin của Lan (@Minh @Hà …) trong dữ liệu chat mẫu của hero.
   const lan = chat.messages[1];
-  const taskLabel = `${content.taskId}: ${content.newTask}`;
+  const taskLabel = content.newTask;
   const wikiBase = app.wiki.crumb.split(" / ")[0];
 
   function act(index: number) {

@@ -12,12 +12,13 @@ import {
   type ReactNode,
 } from "react";
 
+import { siteConfig } from "@/config/site";
 import type { BalhehAppCopy, BalhehContent } from "@/content/balheh-types";
 import { BALHEH_SECTIONS } from "@/i18n/config";
 import { cn } from "@/lib/utils";
 
 import { AppWindow, BxToast } from "./app/app-ui";
-import { ChatView, type ChatDialog, type ChatMenu } from "./app/chat-view";
+import { ChatView, type ChatDialog, type ChatMenu, type MeetDialog } from "./app/chat-view";
 import { DashView, type MemoDraft } from "./app/dash-view";
 import { BoardView } from "./app/views";
 import { WikiView, type WikiDraft } from "./app/wiki-view";
@@ -27,7 +28,7 @@ const WINDOW_W = 1120;
 const WINDOW_H = 601;
 
 /** Thời lượng mỗi chương (file mẫu: SCENE_MS) — phần demo chạy hết thì con trỏ bấm sang màn sau. */
-const CHAPTER_MS = [12500, 20000, 15500, 12500];
+const CHAPTER_MS = [12500, 26000, 15500, 12500];
 
 /** Trạng thái các màn hình trong demo; INITIAL là màn hình tĩnh như Figma. */
 type Demo = {
@@ -41,6 +42,8 @@ type Demo = {
   task: boolean;
   dialog: ChatDialog;
   thread: boolean;
+  meetDialog: MeetDialog;
+  meeting: boolean;
   newHover: boolean;
   draft: WikiDraft | null;
   form: MemoDraft | null;
@@ -62,6 +65,8 @@ const INITIAL: Demo = {
   task: false,
   dialog: null,
   thread: false,
+  meetDialog: null,
+  meeting: false,
   newHover: false,
   draft: null,
   form: null,
@@ -183,6 +188,16 @@ function buildScript(chapter: number, app: BalhehAppCopy): Script {
     s.type(d.thread, 60, (value) => ({ dialog: { title: value, ready: false } }));
     s.set({ dialog: { title: d.thread, ready: true } });
     s.move("dlg-create", 500).tap().set({ dialog: null, thread: true }).toast(d.threadToast);
+    // Họp video: bấm nút camera trên header kênh, đặt tên rồi họp ngay.
+    s.wait(1500)
+      .move("chat-meet", 900)
+      .tap()
+      .set({ meetDialog: { title: null, ready: false } });
+    s.wait(450).move("meet-title", 600, 0.25).tap();
+    s.set({ meetDialog: { title: "", ready: false } });
+    s.type(d.meeting, 60, (value) => ({ meetDialog: { title: value, ready: false } }));
+    s.set({ meetDialog: { title: d.meeting, ready: true } });
+    s.move("meet-create", 500).tap().set({ meetDialog: null, meeting: true }).toast(d.meetingToast);
     return s.finish(CHAPTER_MS[1], "nav-wiki", "wiki");
   }
 
@@ -319,7 +334,12 @@ export function BalhehHero({
           {content.lead}
         </p>
         <div className="mt-[22px] flex flex-wrap justify-center gap-3">
-          <a href={contact} className="bt-btn bt-btn-primary">
+          <a
+            href={siteConfig.balhehAppUrl}
+            target="_blank"
+            rel="noopener"
+            className="bt-btn bt-btn-primary"
+          >
             {content.cta}
           </a>
           <a href={contact} className="bt-btn bt-btn-outline">
@@ -526,6 +546,8 @@ function ChapterDemo({
               task={demo.task}
               dialog={demo.dialog}
               thread={demo.thread}
+              meetDialog={demo.meetDialog}
+              meeting={demo.meeting}
             />
           )}
           {chapter === 2 && <WikiView t={app.wiki} draft={demo.draft} newHover={demo.newHover} />}

@@ -1,6 +1,13 @@
 import Image from "next/image";
 
-import { LOCALES, localizedPath, sectionPath, type Locale, type PageKey } from "@/i18n/config";
+import {
+  localizedPath,
+  pageLocales,
+  sectionPath,
+  type BalhehLocale,
+  type Locale,
+  type PageKey,
+} from "@/i18n/config";
 import { LOCALE_NAMES, getDictionary } from "@/i18n/dictionaries";
 import { cn } from "@/lib/utils";
 
@@ -157,16 +164,19 @@ export function SiteHeader({ locale, page }: SiteHeaderProps) {
 }
 
 type LocaleSwitcherProps = {
-  locale: Locale;
+  locale: BalhehLocale;
   page: PageKey;
   label: string;
 };
 
-/** Chuyển ngôn ngữ bằng link sang cùng trang ở ngôn ngữ kia — không cần JS, crawl được. */
+/**
+ * Chuyển ngôn ngữ bằng link sang cùng trang ở ngôn ngữ kia — không cần JS, crawl được. Chỉ
+ * hiện các ngôn ngữ trang có (trang Balheh có thêm tiếng Hàn).
+ */
 export function LocaleSwitcher({ locale, page, label }: LocaleSwitcherProps) {
   return (
     <ul aria-label={label} className="flex shrink-0 gap-0.5 rounded-full bg-card-soft p-[3px]">
-      {LOCALES.map((target) => {
+      {pageLocales(page).map((target) => {
         const active = target === locale;
         return (
           <li key={target}>

@@ -63,6 +63,7 @@ const ICONS: Record<string, string> = {
   x: '<path d="M18 6L6 18M6 6l12 12"/>',
   bookmark: '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
   fwd: '<path d="M15 17l5-5-5-5"/><path d="M4 18v-2a4 4 0 0 1 4-4h12"/>',
+  video: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/>',
   font: '<path d="M4 20l6-16 6 16M6.5 14h7"/><path d="M15 20c3-1 4-3 5-6"/>',
 };
 
@@ -168,14 +169,18 @@ export function Mentions({ text }: { text: string }) {
   );
 }
 
-const STATUS_STYLE: Record<CardStatus, string> = {
+/** Trạng thái của bảng (board) trong app: Active, Completed, Pending, Cancelled. */
+export type BoardStatus = "Active" | "Completed" | "Pending";
+
+const STATUS_STYLE: Record<CardStatus | BoardStatus, string> = {
   Active: "bg-[#fdeeb5] text-[#b8860b]",
+  Complete: "bg-[#b7ebcf] text-[#11663b]",
   Completed: "bg-[#b7ebcf] text-[#11663b]",
   Pending: "bg-[#e5e7eb] text-[#4b5563]",
 };
 
-/** Nhãn trạng thái thẻ (file mẫu: .bx-st). */
-export function Status({ status }: { status: CardStatus }) {
+/** Nhãn trạng thái thẻ hoặc bảng (file mẫu: .bx-st). */
+export function Status({ status }: { status: CardStatus | BoardStatus }) {
   return (
     <em
       className={cn(

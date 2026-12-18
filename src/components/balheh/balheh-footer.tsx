@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { LocaleSwitcher } from "@/components/site/site-header";
 import { siteConfig } from "@/config/site";
 import type { BalhehContent, BalhehLink } from "@/content/balheh-types";
-import { BALHEH_SECTIONS, localizedPath, type Locale } from "@/i18n/config";
+import { BALHEH_SECTIONS, localizedPath, type BalhehLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 import { BalhehLockup } from "./balheh-header";
@@ -19,18 +19,24 @@ function MaskIcon({ src, size }: { src: string; size: number }) {
   );
 }
 
-function resolveBalhehHref(locale: Locale, to: BalhehLink) {
+function resolveBalhehHref(locale: BalhehLocale, to: BalhehLink) {
   if (!to) return null;
   if ("section" in to) return `#${BALHEH_SECTIONS[to.section]}`;
+  if ("app" in to) {
+    return to.app === true ? siteConfig.balhehAppUrl : `${siteConfig.balhehAppUrl}/${to.app}`;
+  }
   return localizedPath(locale, to.page);
 }
 
-/** Chân trang Balheh (Figma: Footer · Balheh): logo, mô tả, MST, địa chỉ, 4 cột link, bản quyền. */
+/**
+ * Chân trang Balheh (Figma: Footer · Balheh): logo, mô tả, MST, địa chỉ, 4 cột link, bản quyền,
+ * ghi nhận nhãn hiệu App Store / Google Play (trang có nút tải app).
+ */
 export function BalhehFooter({
   locale,
   content,
 }: {
-  locale: Locale;
+  locale: BalhehLocale;
   content: BalhehContent["footer"];
 }) {
   const dict = getDictionary(locale);
@@ -74,11 +80,14 @@ export function BalhehFooter({
               <ul aria-label={column.title} className="flex flex-col gap-1.5">
                 {column.links.map((link) => {
                   const href = resolveBalhehHref(locale, link.to);
+                  const external = !!link.to && "app" in link.to;
                   return (
                     <li key={link.label} className="text-[15px] leading-6 text-ink-muted">
                       {href ? (
                         <a
                           href={href}
+                          target={external ? "_blank" : undefined}
+                          rel={external ? "noopener" : undefined}
                           className="underline-offset-2 hover:text-ink hover:underline"
                         >
                           {link.label}
@@ -95,7 +104,10 @@ export function BalhehFooter({
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-          <p className="text-[13px] leading-[20.8px] text-ink-muted">{content.copyright}</p>
+          <div className="flex flex-col gap-1">
+            <p className="text-[13px] leading-[20.8px] text-ink-muted">{content.copyright}</p>
+            <p className="text-[11.5px] leading-[1.5] text-ink-muted/80">{content.trademarks}</p>
+          </div>
           <LocaleSwitcher locale={locale} page="balheh" label={dict.localeSwitcherLabel} />
         </div>
       </div>

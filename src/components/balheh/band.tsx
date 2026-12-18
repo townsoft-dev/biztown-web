@@ -1,21 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useRef } from "react";
+import { useId } from "react";
 
 import { Reveal } from "@/components/home/reveal";
+import { siteConfig } from "@/config/site";
 import type { BalhehBandContent } from "@/content/balheh-types";
 
 import { BalhehSection } from "./parts";
 
 /**
- * Khối kêu gọi cuối trang (Figma: Section · Bắt đầu với Balheh · Closing band) — mọi CTA trên trang
- * cuộn tới đây. Thẻ luôn tối (navy) ở cả Day và Night như Figma. Nút "Dùng miễn phí" đưa con trỏ
- * vào ô nhập. Ô nhập chỉ là giao diện như trang chủ — chưa nối API /api/leads, bấm gửi không làm gì.
+ * Khối kêu gọi cuối trang (Figma: Section · Bắt đầu với Balheh · Closing band) — nút "Nhận tư
+ * vấn" trên trang cuộn tới đây. Thẻ luôn tối (navy) ở cả Day và Night như Figma. Nút "Dùng miễn
+ * phí" mở balheh.com ở tab mới. Ô nhập chỉ là giao diện như trang chủ — chưa nối API /api/leads,
+ * bấm gửi không làm gì.
  */
 export function BalhehBand({ content }: { content: BalhehBandContent }) {
   const inputId = useId();
-  const inputRef = useRef<HTMLInputElement>(null);
 
   return (
     <BalhehSection id="contact">
@@ -49,13 +50,14 @@ export function BalhehBand({ content }: { content: BalhehBandContent }) {
             {content.title.tail}
           </h2>
 
-          <button
-            type="button"
-            onClick={() => inputRef.current?.focus()}
+          <a
+            href={siteConfig.balhehAppUrl}
+            target="_blank"
+            rel="noopener"
             className="bt-btn bt-btn-primary mt-4"
           >
             {content.cta}
-          </button>
+          </a>
 
           <p className="mt-6 text-[15px] leading-6 text-slate-200">{content.consult}</p>
           <form
@@ -66,7 +68,6 @@ export function BalhehBand({ content }: { content: BalhehBandContent }) {
               {content.inputLabel}
             </label>
             <input
-              ref={inputRef}
               id={inputId}
               type="text"
               inputMode="email"

@@ -1,6 +1,7 @@
 import type { BalhehContent } from "@/content/balheh-types";
 
 import { BalhehBand } from "./band";
+import { BalhehDownload } from "./download";
 import { BalhehFaq } from "./faq";
 import { BalhehFeatures } from "./features";
 import { BalhehHero } from "./hero";
@@ -23,6 +24,7 @@ export function BalhehPage({ content }: { content: BalhehContent }) {
       <BalhehManage content={content.manage} />
       <BalhehRoles content={content.roles} />
       <BalhehStart content={content.start} />
+      <BalhehDownload content={content.download} />
       <BalhehFaq content={content.faq} />
       <BalhehBand content={content.band} />
     </>

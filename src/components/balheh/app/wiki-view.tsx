@@ -307,7 +307,7 @@ function Draft({ t, draft }: { t: BalhehAppCopy["wiki"]; draft: WikiDraft }) {
           />
         </div>
       ))}
-      {draft.rel && <Related label={t.rel} task="TASK-415" className="bh-pop" />}
+      {draft.rel && <Related label={t.rel} task={t.task} className="bh-pop" />}
       <Commands />
     </>
   );

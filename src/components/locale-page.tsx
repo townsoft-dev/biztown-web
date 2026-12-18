@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import type { BalhehContent } from "@/content/balheh-types";
 import { CONTACT as CONTACT_EN } from "@/content/en/contact";
 import { BALHEH as BALHEH_EN } from "@/content/en/balheh";
+import { BALHEH as BALHEH_KO } from "@/content/ko/balheh";
 import { CHINCHU as CHINCHU_EN } from "@/content/en/chinchu";
 import { HOME as HOME_EN } from "@/content/en/home";
 import { NHALO as NHALO_EN } from "@/content/en/nhalo";
@@ -26,7 +27,7 @@ import {
   SUPPORT as SUPPORT_VI,
   SUPPORT_PRODUCTS as SUPPORT_PRODUCTS_VI,
 } from "@/content/vi/support";
-import type { Locale, PageKey } from "@/i18n/config";
+import { siteLocale, type BalhehLocale, type Locale, type PageKey } from "@/i18n/config";
 import { buildStructuredData, type FaqItem } from "@/lib/structured-data";
 
 import { SupportPage } from "@/components/support/support-page";
@@ -57,9 +58,10 @@ function HtmlContent({ dir, locale }: { dir: string; locale: Locale }) {
 }
 
 const NHALO: Record<Locale, NhaloContent> = { vi: NHALO_VI, en: NHALO_EN };
-const BALHEH: Record<Locale, BalhehContent> = { vi: BALHEH_VI, en: BALHEH_EN };
+const BALHEH: Record<BalhehLocale, BalhehContent> = { vi: BALHEH_VI, en: BALHEH_EN, ko: BALHEH_KO };
 
-const CONTENT: Record<PageKey, Record<Locale, () => ReactNode>> = {
+/** Nội dung các trang chỉ có tiếng Việt và tiếng Anh; Balheh (có thêm tiếng Hàn) dựng riêng. */
+const CONTENT: Record<Exclude<PageKey, "balheh">, Record<Locale, () => ReactNode>> = {
   home: {
     vi: () => <HomePage content={HOME_VI} locale="vi" />,
     en: () => <HomePage content={HOME_EN} locale="en" />,
@@ -104,10 +106,6 @@ const CONTENT: Record<PageKey, Record<Locale, () => ReactNode>> = {
     vi: () => <NhaloPage content={NHALO_VI} locale="vi" />,
     en: () => <NhaloPage content={NHALO_EN} locale="en" />,
   },
-  balheh: {
-    vi: () => <BalhehPage content={BALHEH_VI} />,
-    en: () => <BalhehPage content={BALHEH_EN} />,
-  },
   chinchu: {
     vi: () => <ChinchuPage content={CHINCHU_VI} locale="vi" />,
     en: () => <ChinchuPage content={CHINCHU_EN} locale="en" />,
@@ -128,11 +126,13 @@ const NHALO_PAGES = new Set<PageKey>([
 ]);
 
 /** Một trang hoàn chỉnh (khung + nội dung) theo ngôn ngữ. File page.tsx chỉ gọi component này. */
-export function LocalePage({ locale, page }: { locale: Locale; page: PageKey }) {
+export function LocalePage({ locale, page }: { locale: BalhehLocale; page: PageKey }) {
+  // `ko` chỉ có route cho trang Balheh; phần còn lại dùng ngôn ngữ chung của site.
+  const base = siteLocale(locale);
   // Trang sản phẩm NhàLo, Balheh có thanh điều hướng và chân trang riêng theo design (Chinchu chỉ
   // có chân trang riêng); các trang
   // con của NhàLo (chính sách, xoá tài khoản) dùng chung header/footer với trang NhàLo.
-  const nhalo = NHALO_PAGES.has(page) ? NHALO[locale] : null;
+  const nhalo = NHALO_PAGES.has(page) ? NHALO[base] : null;
   const balheh = page === "balheh" ? BALHEH[locale] : null;
 
   // Câu hỏi thường gặp chỉ có ở chính trang sản phẩm, không có ở các trang con của NhàLo.
@@ -150,23 +150,27 @@ export function LocalePage({ locale, page }: { locale: Locale; page: PageKey }) 
       locale={locale}
       page={page}
       header={
-        (nhalo && <NhaloHeader locale={locale} content={nhalo.header} page={page} />) ||
+        (nhalo && <NhaloHeader locale={base} content={nhalo.header} page={page} />) ||
         (balheh && <BalhehHeader locale={locale} content={balheh.header} />)
       }
       footer={
-        (nhalo && <NhaloFooter locale={locale} content={nhalo.footer} page={page} />) ||
+        (nhalo && <NhaloFooter locale={base} content={nhalo.footer} page={page} />) ||
         (balheh && <BalhehFooter locale={locale} content={balheh.footer} />) ||
         // Phải ra null (không phải false) khi không khớp: SiteShell dùng `??` để rơi về
         // chân trang BizTown.
         (page === "chinchu" ? (
           <ChinchuFooter
-            locale={locale}
+            locale={base}
             content={(locale === "vi" ? CHINCHU_VI : CHINCHU_EN).footer}
           />
         ) : null)
       }
     >
-      {CONTENT[page][locale]()}
+      {balheh ? (
+        <BalhehPage content={balheh} />
+      ) : (
+        CONTENT[page as Exclude<PageKey, "balheh">][base]()
+      )}
       <JsonLd data={buildStructuredData({ locale, page, faq })} />
     </SiteShell>
   );

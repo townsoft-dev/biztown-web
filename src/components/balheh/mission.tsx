@@ -10,10 +10,10 @@ import {
 } from "react";
 
 import { Reveal } from "@/components/home/reveal";
-import type { BalhehMissionContent, CardStatus, ScatteredTool } from "@/content/balheh-types";
+import type { BalhehMissionContent, ScatteredTool } from "@/content/balheh-types";
 import { cn } from "@/lib/utils";
 
-import { BxIcon, Status } from "./app/app-ui";
+import { BxIcon, Status, type BoardStatus } from "./app/app-ui";
 import { bxInter } from "./app/app-ui";
 import { BalhehSection, BalhehSectionHead } from "./parts";
 
@@ -316,7 +316,7 @@ function Mess({ tools, sticky }: { tools: ScatteredTool[]; sticky: string }) {
 }
 
 /** Bảng trong dự án Brandsite (Figma: bx-bcard): ảnh bìa, tên, % hoàn thành, trạng thái. */
-const BOARDS: { name: string; done: number; status: CardStatus; cover: string }[] = [
+const BOARDS: { name: string; done: number; status: BoardStatus; cover: string }[] = [
   {
     name: "Front-end Board",
     done: 80,

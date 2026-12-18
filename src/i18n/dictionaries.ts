@@ -1,7 +1,7 @@
 import type { AppMarkKind } from "@/components/ui/app-mark";
 import type { ProductStatus } from "@/components/ui/status-badge";
 
-import type { HomeSection, Locale, PageKey } from "./config";
+import type { BalhehLocale, HomeSection, PageKey } from "./config";
 
 /**
  * Đích của một liên kết ở thanh điều hướng/chân trang: một section của trang chủ, một trang,
@@ -373,14 +373,39 @@ const en: Dictionary = {
     "BizTown™, NhàLo™ and Chinchu™ are trademarks of Townsoft Vina Co., Ltd., with applications for registration filed at the Intellectual Property Office of Viet Nam.",
 };
 
-const DICTIONARIES: Record<Locale, Dictionary> = { vi, en };
+/**
+ * Tiếng Hàn chỉ có ở trang Balheh: lấy bản tiếng Anh, dịch những chữ trang Balheh hiện ra
+ * (khung trang, nút sáng/tối, ngôn ngữ, metadata của Balheh). Phần còn lại của site không có
+ * trang tiếng Hàn nên giữ tiếng Anh.
+ */
+const ko: Dictionary = {
+  ...en,
+  skipToContent: "본문으로 건너뛰기",
+  navLabel: "주 메뉴",
+  localeSwitcherLabel: "언어",
+  themeToggle: "라이트/다크 모드 전환",
+  menuToggle: "메뉴 열기/닫기",
+  backToTop: "맨 위로",
+  homeLabel: "BizTown — 홈",
+  meta: {
+    ...en.meta,
+    balheh: {
+      title: "Balheh — 업무 보드, 팀 채팅, 문서 위키를 하나로",
+      description:
+        "칸반 보드로 업무를 배정하고, 채널에서 대화하고, 위키에 문서를 정리하세요. 모두 하나의 프로젝트 안에서. 무료, Google·Microsoft 로그인, 설치 불필요.",
+    },
+  },
+};
 
-export function getDictionary(locale: Locale) {
+const DICTIONARIES: Record<BalhehLocale, Dictionary> = { vi, en, ko };
+
+export function getDictionary(locale: BalhehLocale) {
   return DICTIONARIES[locale];
 }
 
 /** Tên hiển thị của từng ngôn ngữ, viết bằng chính ngôn ngữ đó. */
-export const LOCALE_NAMES: Record<Locale, string> = {
+export const LOCALE_NAMES: Record<BalhehLocale, string> = {
   vi: "Tiếng Việt",
   en: "English",
+  ko: "한국어",
 };

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { type Locale, type PageKey } from "@/i18n/config";
+import { siteLocale, type BalhehLocale, type PageKey } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 import { BackToTop } from "./site/back-to-top";
@@ -23,7 +23,8 @@ const FULL_PAGES = new Set<PageKey>([
 ]);
 
 type SiteShellProps = {
-  locale: Locale;
+  /** `ko` chỉ có ở trang Balheh, trang này luôn truyền header/footer riêng. */
+  locale: BalhehLocale;
   /** Trang hiện tại: tạo link chuyển ngôn ngữ cùng trang và chọn kiểu khung nội dung. */
   page: PageKey;
   /** Header/footer riêng thay cho bản chung của BizTown (trang sản phẩm NhàLo, Balheh). */
@@ -49,7 +50,7 @@ export function SiteShell({ locale, page, header, footer, children }: SiteShellP
         {dict.skipToContent}
       </a>
 
-      {header ?? <SiteHeader locale={locale} page={page} />}
+      {header ?? <SiteHeader locale={siteLocale(locale)} page={page} />}
 
       {FULL_PAGES.has(page) ? (
         <main id={MAIN_ID}>{children}</main>
@@ -68,7 +69,7 @@ export function SiteShell({ locale, page, header, footer, children }: SiteShellP
         </div>
       )}
 
-      {footer ?? <SiteFooter locale={locale} />}
+      {footer ?? <SiteFooter locale={siteLocale(locale)} />}
       <BackToTop label={dict.backToTop} />
     </>
   );

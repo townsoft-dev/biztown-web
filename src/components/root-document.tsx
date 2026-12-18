@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 import { Analytics } from "@/components/analytics";
 import { siteConfig } from "@/config/site";
-import type { Locale } from "@/i18n/config";
+import type { BalhehLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 import "@/app/globals.css";
@@ -27,7 +27,7 @@ export const rootViewport: Viewport = {
   themeColor: siteConfig.themeColor,
 };
 
-export function rootMetadata(locale: Locale): Metadata {
+export function rootMetadata(locale: BalhehLocale): Metadata {
   const dict = getDictionary(locale);
   return {
     metadataBase: new URL(siteConfig.url),
@@ -52,7 +52,7 @@ export function rootMetadata(locale: Locale): Metadata {
 }
 
 /** Khung <html>/<body> dùng chung cho root layout của từng ngôn ngữ. */
-export function RootDocument({ locale, children }: { locale: Locale; children: ReactNode }) {
+export function RootDocument({ locale, children }: { locale: BalhehLocale; children: ReactNode }) {
   return (
     // data-theme do THEME_INIT_SCRIPT đặt trước khi React hydrate.
     // data-scroll-behavior="smooth": Next tạm tắt cuộn mượt (globals.css) khi chuyển trang để
