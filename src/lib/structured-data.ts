@@ -72,6 +72,7 @@ function website(locale: BalhehLocale): JsonLdObject {
 
 /** Ứng dụng NhàLo / Balheh. Cả hai đang miễn phí nên khai Offer giá 0. */
 const storeUrls = [siteConfig.nhaloStores.ios.url, siteConfig.nhaloStores.android.url];
+const balhehStoreUrls = [siteConfig.balhehStores.ios.url, siteConfig.balhehStores.android.url];
 
 function softwareApplication(locale: BalhehLocale, page: "nhalo" | "balheh"): JsonLdObject {
   const dict = getDictionary(locale);
@@ -86,7 +87,8 @@ function softwareApplication(locale: BalhehLocale, page: "nhalo" | "balheh"): Js
     description,
     url: absoluteUrl(locale, page),
     applicationCategory: "BusinessApplication",
-    operatingSystem: page === "nhalo" ? "iOS, Android" : "Web",
+    // Balheh: thêm "Windows, macOS, Linux" khi có link tải app máy tính (HUONG-DAN-WEBSITE.md mục 5).
+    operatingSystem: page === "nhalo" ? "iOS, Android" : "Web, iOS, Android",
     inLanguage: locale,
     offers: {
       "@type": "Offer",
@@ -102,7 +104,11 @@ function softwareApplication(locale: BalhehLocale, page: "nhalo" | "balheh"): Js
           installUrl: storeUrls,
           sameAs: storeUrls,
         }
-      : {}),
+      : {
+          downloadUrl: balhehStoreUrls,
+          installUrl: [siteConfig.balhehAppUrl, ...balhehStoreUrls],
+          sameAs: balhehStoreUrls,
+        }),
     publisher: { "@id": ORG_ID },
   };
   // Cố ý KHÔNG khai aggregateRating: Google yêu cầu điểm đánh giá phải hiển thị ngay trên

@@ -4,9 +4,8 @@ import type { BalhehContent } from "@/content/balheh-types";
 export const BALHEH: BalhehContent = {
   header: {
     menu: [
+      { label: "Values", to: "values" },
       { label: "Features", to: "features" },
-      { label: "Mission", to: "mission" },
-      { label: "Management", to: "manage" },
       { label: "Permissions", to: "roles" },
       { label: "Get started", to: "start" },
       { label: "Get the app", to: "download" },
@@ -19,22 +18,51 @@ export const BALHEH: BalhehContent = {
     biztownLabel: "BizTown — home",
   },
   hero: {
-    title: { lead: "Your whole team, working ", kw: "in one project" },
-    lead: "Assign work on Boards, talk in Channels and keep docs in the Wiki. All three live in one place and link to each other.",
+    title: { lead: "Manage in ", kw: "one “touch”" },
+    lead: "A project management tool that brings your team’s tasks, chat, docs, calendar and video meetings into one place.",
     cta: "Get it free",
     consult: "Get advice",
-    note: "Use it on the web or the iOS and Android apps · Sign in with email, Google or Microsoft",
-    chaptersLabel: "Balheh demo",
-    pauseLabel: "Pause",
-    playLabel: "Play",
-    chapters: ["Task boards", "Team chat", "Doc wiki", "Track progress"],
+    // Desktop apps hidden until there is a download link.
+    note: [
+      "Free for now",
+      "Works in your browser, nothing to install",
+      "Apps for iPhone and Android",
+    ],
+    imageAlt: "A hand touching a blue rounded square, with the squares around it connecting",
   },
-  strip: {
-    label: "Replaces three disconnected tools",
-    items: ["A task app", "A group chat", "A docs folder"],
+  tools: {
+    title: "Five tools, one project",
+    items: ["Tasks", "Chat", "Docs", "Calendar", "Video meetings"],
+    note: "One member list and one set of permissions for all of them.",
+    imageAlt: "Five tool tiles set on one shared base",
+  },
+  values: {
+    tag: "Values",
+    items: [
+      {
+        title: "Lean management, refined operations",
+        text: "Open the dashboard to see progress, overdue tasks and upcoming meetings. Every task card shows who owns it, the due date and the priority.",
+        imageAlt:
+          "Project dashboard: 128 tasks, 73 completed (57%), 8 overdue, progress by board and upcoming deadlines",
+      },
+      {
+        title: "Save time, simplify the process",
+        text: "Turn messages into tasks, start a meeting right in the channel, attach docs to cards. Nobody has to copy information from one app to another.",
+        imageAlt:
+          "The menu on a chat message, with Create a Task selected to turn the message into a task on a card",
+      },
+      {
+        title: "All-for-one and One-for-all",
+        text: "Every tool in one project. One project for the whole team, from managers to outside partners.",
+      },
+    ],
+    allForOne: "All-for-one",
+    oneForAll: "One-for-all",
+    graphicAlt:
+      "Five tools (Tasks, Chat, Docs, Calendar, Video meetings) and four roles (Owner, Manager, Member, Guest) in one project",
   },
   features: {
-    tag: "How Balheh works",
+    tag: "Features",
     title: { lead: "From assigning work to done,", kw: "without leaving the project" },
     lead: "Pick a step to see where Balheh helps your team.",
     tabs: ["Assign", "Discuss", "Document", "Connect"],
@@ -168,7 +196,7 @@ export const BALHEH: BalhehContent = {
   more: {
     tag: "Explore more",
     title: { lead: "The screens ", kw: "nobody talks about", tail: ", used every day" },
-    lead: "Analysis, notifications, recent activity, project settings, linked docs and video meetings.",
+    lead: "Analytics, notifications, recent activity, project settings and linked docs.",
     prevLabel: "Previous screen",
     nextLabel: "Next screen",
     tabs: [
@@ -222,16 +250,6 @@ export const BALHEH: BalhehContent = {
           "Keep attachments and external links",
         ],
       },
-      {
-        screen: "meet",
-        label: "Video meetings",
-        title: "Video meetings from a channel, thread or calendar event",
-        points: [
-          "Start now or schedule; only the people you pick can join",
-          "Share your screen, raise your hand, blur or change your background",
-          "Hosts can mute, remove people or end the meeting for all",
-        ],
-      },
     ],
     shots: {
       projectDesc:
@@ -240,37 +258,54 @@ export const BALHEH: BalhehContent = {
       meeting: "Sprint review",
     },
   },
+  meeting: {
+    tag: "Video meetings",
+    title: { lead: "Chatting? Start a meeting ", kw: "without sending a link somewhere else" },
+    lead: "Open a meeting room from a channel, a thread or a calendar event, and choose exactly who can join. Inside: screen sharing, chat, raise hand and virtual backgrounds.",
+    imageAlt:
+      "A video meeting called Sprint review with four people and a toolbar for microphone, camera, screen sharing, raise hand and chat",
+  },
   mission: {
     tag: "Mission",
     title: { lead: "Why we built Balheh", kw: "" },
-    lead: "A team works best when everyone sees the same picture: what’s being done, who’s doing it and where the documents are.",
     mission: {
       label: "Mission",
-      text: "Bring a team’s tasks, conversations and documents into one place, so nobody hunts for information across three apps.",
+      text: "Bring the team’s work, conversations and docs into one place, so nobody has to hunt for information across different apps.",
     },
     vision: {
       label: "Vision",
-      text: "Become the shared workspace small and medium teams reach for first: easy from day one, no training needed.",
+      text: "Become the familiar shared workspace for small and mid-sized teams: easy from day one, no training needed.",
     },
     goals: {
       label: "Goals",
       items: [
-        "One project instead of three disconnected tools",
-        "New members understand the work on day one",
-        "Every decision stays linked to its tasks and documents",
+        "One project instead of many scattered tools.",
+        "New members understand the work on their first day.",
+        "Every decision is linked to its tasks and docs.",
       ],
     },
-    compare: {
-      before: "Before",
-      after: "With Balheh",
-      hint: "Drag the slider to compare",
-      tools: [
-        { name: "Task app", rows: ["Fix the homepage", "Send the client a demo"] },
-        { name: "Group chat", rows: ["Where’s the latest file?", "Who’s on this one?"] },
-        { name: "Docs folder", rows: ["quote-final-v3.docx", "quote-final-v4.docx"] },
-      ],
-      sticky: "Ask again who’s doing the product photos!",
-    },
+    imageAlt: "Work tools scattered apart, each in its own place",
+  },
+  audience: {
+    tag: "Who it’s for",
+    title: { lead: "Which teams is Balheh ", kw: "for?" },
+    items: [
+      {
+        title: "Agencies and marketing",
+        text: "One project per client; invite clients to see just their own board.",
+        imageAlt: "Illustration of an agency team talking around a desk",
+      },
+      {
+        title: "Software and design",
+        text: "Break work into checklists, set difficulty and priority, and discuss it in the card’s thread.",
+        imageAlt: "Illustration of a software and design team at work",
+      },
+      {
+        title: "Operations and admin",
+        text: "Keep processes on the wiki and link them straight to the tasks that need doing.",
+        imageAlt: "Illustration of an operations and admin team at work",
+      },
+    ],
   },
   manage: {
     tag: "Management",
@@ -278,36 +313,36 @@ export const BALHEH: BalhehContent = {
     cards: [
       {
         title: "Track progress",
-        desc: "A personal dashboard for your work today, a project dashboard for progress by board, and analysis for managers.",
+        desc: "A personal dashboard for your work today and a project dashboard for progress by board.",
         link: { label: "Start for free", to: "download" },
       },
       {
         title: "Calendar and notifications",
-        desc: "Personal, company and project events, with an optional video meeting. Notifications in the app, in the browser and by email; you choose whether email comes instantly, in batches or not at all.",
+        desc: "Personal, company and project events. Notifications in the app, in the browser and by email; you choose whether email comes instantly, in batches or not at all.",
         link: { label: "See how to start", to: "start" },
       },
       {
-        title: "Account security",
-        desc: "Two-factor authentication, sign-in with Google or Microsoft, and a list of sessions you can sign out of.",
-        link: { label: "Security FAQ", to: "faq" },
+        title: "Team workload & pace",
+        desc: "See how many tasks each person holds, how many are done, how many are overdue and how hard they are. A chart of created, completed and overdue tasks over time shows whether the team is speeding up or slowing down.",
+        link: { label: "See the analysis screen", to: "more" },
       },
     ],
   },
   roles: {
-    tag: "Permissions",
+    tag: "Permissions and security",
     title: { lead: "Invite the right people ", kw: "with the right access" },
     lead: "Four ready-made roles for every project. Project owners can create custom roles based on any of them.",
-    invites: [
-      {
-        strong: "Invite by email",
-        rest: ", even people without an account. Their access is ready when they sign up.",
-      },
-      { strong: "Invite links", rest: " with a role built in, for a whole group at once." },
-      {
-        strong: "Invite to a single board, channel or page",
-        rest: " for outside partners, as a Guest.",
-      },
-    ],
+    imageAlt: "Project member list with Owner, Manager, Member and Guest roles",
+    security: {
+      title: "Account security",
+      items: [
+        "Two-factor authentication with an authenticator app",
+        "Sign in with Google or Microsoft",
+        "See your sign-in sessions and sign out unknown devices",
+      ],
+      imageAlt:
+        "Turning on two-factor authentication: scan the QR code with an authenticator app, then enter the six-digit code",
+    },
     matrix: {
       title: "Access by role",
       featureLabel: "Feature",
@@ -364,7 +399,7 @@ export const BALHEH: BalhehContent = {
   start: {
     tag: "Get started",
     title: { lead: "Up and running ", kw: "in minutes" },
-    lead: "Nothing to install: Balheh runs right in your browser. On your phone, get the iOS or Android app.",
+    cta: "Create a project for free",
     steps: [
       {
         title: "Sign up with email",
@@ -372,42 +407,24 @@ export const BALHEH: BalhehContent = {
       },
       {
         title: "Create a project",
-        desc: "Name it and choose its visibility. The Main chat channel and Main wiki folder are ready.",
+        desc: "Name it and choose its visibility. A Main chat channel and a Main wiki folder are ready.",
       },
-      {
-        title: "Invite your team",
-        desc: "Invite by email or link. Members join every board, the wiki and the Main channel automatically.",
-      },
-      {
-        title: "Get to work",
-        desc: "Create boards and cards, talk in channels, write docs — all in the same project.",
-      },
+      { title: "Invite members", desc: "Invite by email or link." },
+      { title: "Get to work", desc: "Create boards and cards, talk in channels, write docs." },
     ],
-    cta: "Create your first project",
   },
+  // The "Desktop" card (Windows, macOS, Linux) is hidden until there is a download link.
   download: {
-    tag: "Try it",
-    title: { lead: "Use Balheh ", kw: "on the web and on your phone" },
-    lead: "Open balheh.com to start right in your browser, or get the Balheh app for iPhone and Android. One account works in both.",
+    label: "Get the app",
     web: {
-      title: "Try it on the web",
-      desc: "Nothing to install. Sign up with email, Google or Microsoft and create your first project.",
-      points: [
-        "Boards, chat, wiki, calendar and dashboards",
-        "Invite your team by email or link",
-        "Free to use",
-      ],
-      cta: "Try it at balheh.com",
+      title: "Use it on the web",
+      desc: "Nothing to install. Open balheh.com, sign up and create your first project.",
+      cta: "Get it free",
       host: "balheh.com",
     },
     mobile: {
-      title: "Get the mobile app",
-      desc: "Keep up with work and reply to your team wherever you are. Pick up on your phone right where you left off on your computer.",
-      points: [
-        "See what’s due and update cards on the go",
-        "Chat, reply in threads, turn messages into tasks",
-        "Get push notifications for new work",
-      ],
+      title: "Phone",
+      desc: "See what’s due, reply to teammates and get notified when there’s new work.",
       store: { prefix: "Get Balheh on", lang: "en" },
     },
   },
@@ -416,58 +433,78 @@ export const BALHEH: BalhehContent = {
     title: { lead: "Frequently asked ", kw: "questions" },
     items: [
       {
-        q: "How is Balheh different from using separate task, chat and docs apps?",
-        a: "All three live in the same project and link to each other: messages become tasks, cards open their threads, wiki pages attach to cards. You manage one member list and one set of permissions for all three.",
+        q: "Does Balheh cost anything?",
+        a: "Balheh is free during its early stage. Paid plans are in development.",
+      },
+      {
+        q: "How is Balheh different from using separate apps for tasks, chat and docs?",
+        a: "Everything lives in the same project and links together: messages become tasks, cards open their own thread, wiki pages attach to cards. You manage one member list and one set of permissions.",
       },
       {
         q: "Which devices can I use Balheh on?",
-        a: "Balheh runs in your web browser at balheh.com with nothing to install. On your phone, get the Balheh app from the App Store (iPhone) or Google Play (Android) and sign in with the same account.",
+        a: "Use it right in your browser at balheh.com, with nothing to install. If you prefer an app, Balheh has apps for iPhone and Android. They all share one account.",
       },
       {
         q: "Can I invite outside partners to a project?",
-        a: "Yes. Invite them as Guests: they see only the boards, channels or pages you invite them to, with view-only access.",
+        a: "Yes. Invite them as Guests: they only see the boards, channels or pages they are invited to, and they can only view.",
       },
       {
-        q: "What if the person I invite doesn’t have an account?",
-        a: "Invite them by email anyway. They get a sign-up link, and once they register, all the access you gave them is ready.",
+        q: "What if the person I invite doesn’t have an account yet?",
+        a: "Invite them by email anyway. They get an email with a sign-up link, and once they sign up, everything they were invited to is ready.",
       },
       {
-        q: "How are our data and accounts protected?",
-        a: "Every account can turn on two-factor authentication with an authenticator app, sign in with Google or Microsoft, and review sessions to sign out unknown devices. Changing your password signs out other sessions. Inside a project, each person sees only what their role allows.",
+        q: "How are my data and account protected?",
+        a: "Every account can turn on two-factor authentication, see its sign-in sessions and sign out unknown devices. When you change your password, your other sessions are signed out. Inside a project, each person sees only what their role allows.",
       },
       {
         q: "Can we hold video meetings in Balheh?",
-        a: "Yes. Start a meeting right in a channel or thread, or add one to a calendar event. Only the people you pick can join, and the room has screen sharing, raise hand, chat and backgrounds.",
+        a: "Yes. Start a meeting right in a channel or thread, or attach a video meeting to a calendar event. Only the people you choose can join the room.",
       },
       {
-        q: "Can people outside the project view it without an account?",
-        a: "Yes, for public projects. Turn on the public link in the project’s share dialog: anyone with the link can view the project’s boards and wiki, read-only, without signing in.",
+        q: "Can people outside see a project without an account?",
+        a: "Yes, for projects set to public. Anyone with the link can view the project’s boards and wiki, view only, without signing in.",
       },
       {
-        q: "What happens when an employee leaves?",
-        a: "The project owner or a Manager removes them from the project, and they lose access to every board, chat channel and wiki page in it right away. If the person leaving owns the project, transfer ownership to someone else before they go.",
+        q: "What happens when someone leaves the company?",
+        a: "The project owner or a manager removes them from the project, and they immediately lose access to every board, chat channel and wiki page. If the person leaving is the project owner, transfer ownership before they go.",
       },
     ],
   },
   band: {
-    tag: "Start with Balheh",
-    title: { lead: "Bring your whole team into ", kw: "one project", tail: " today." },
+    title: {
+      lead: "Bring the whole team into one project. It takes ",
+      kw: "one “touch”",
+      tail: ".",
+    },
     cta: "Get it free",
-    consult: "Want help setting up? Leave your phone number or email:",
+    consult:
+      "Want help setting up? Leave your phone number or email and Balheh will get in touch to help your team create its first project.",
     inputLabel: "Phone number or email",
     submit: "Get advice",
+    form: {
+      sending: "Sending…",
+      sent: "Thanks, we got it. Balheh will contact you soon.",
+      invalid: "Please enter a valid phone number or email.",
+      failed: "That didn’t go through. Please try again in a few minutes or call +84 24 7300 7889.",
+    },
   },
   footer: {
-    tagline: "Task boards, team chat and a doc wiki in one project. Built by Townsoft Vina.",
-    taxCode: "Tax code: 0109151007",
-    address: "6, Lane 7 Le Duc Tho, Tu Liem, Hanoi",
+    tagline:
+      "Tasks, chat, docs, calendar and video meetings in one project. Built by Townsoft Vina.",
+    company: [
+      "Townsoft Vina Co., Ltd.",
+      "Tax code 0109151007",
+      "6, Lane 7 Le Duc Tho, Tu Liem, Hanoi",
+    ],
+    hotline: { label: "Hotline", value: "+84 24 7300 7889" },
+    email: { label: "Email", value: "biztownofficial@townsoftvina.com" },
+    // Links with `to: null` have no destination yet and are hidden.
     columns: [
       {
         title: "Product",
         links: [
+          { label: "Values", to: { section: "values" } },
           { label: "Features", to: { section: "features" } },
-          { label: "Mission", to: { section: "mission" } },
-          { label: "Management", to: { section: "manage" } },
           { label: "Permissions", to: { section: "roles" } },
           { label: "Get started", to: { section: "start" } },
           { label: "Get the app", to: { section: "download" } },
@@ -480,7 +517,6 @@ export const BALHEH: BalhehContent = {
         links: [
           { label: "FAQ", to: { section: "faq" } },
           { label: "User guides", to: null },
-          { label: "Contact", to: { section: "contact" } },
           { label: "Report a bug", to: null },
           { label: "Contact BizTown", to: { page: "contact" } },
         ],
@@ -513,7 +549,7 @@ export const BALHEH: BalhehContent = {
           col: 0,
           labels: [{ text: "Content", tone: "purple" }],
           title: "Balheh page copy",
-          progress: 40,
+          progress: 38,
           status: "Active",
           checks: "3/8",
           comments: 4,

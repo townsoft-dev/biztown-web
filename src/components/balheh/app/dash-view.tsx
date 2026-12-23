@@ -17,13 +17,13 @@ const PROGRESS = [
   { name: "Front-end Board", tasks: "19/48", pct: 40, color: "#f5b301" },
   { name: "Back-end Board", tasks: "18/27", pct: 67, color: "#3b82f6" },
   { name: "Mobile Board", tasks: "32/32", pct: 100, color: "#1f8a4c" },
-  { name: "QA & Testing", tasks: "4/21", pct: 15, color: "#ef4444" },
+  { name: "QA & Testing", tasks: "4/21", pct: 19, color: "#ef4444" },
 ];
 
 const MEMO_BG = { yellow: "bg-[#fdf8c8]", green: "bg-[#e9f7ee]", blue: "bg-[#e6f0fd]" };
 const MEMO_COLORS = ["#fdf8c8", "#fef3c7", "#e6f0fd", "#fde0e0", "#e9f7ee"];
 
-/** Vòng tròn 76% hoàn thành (Figma: Task distribution). */
+/** Vòng tròn 57% hoàn thành (73/128) (Figma: Task distribution). */
 const DONUT_R = 46;
 const DONUT_C = 2 * Math.PI * DONUT_R;
 
@@ -168,7 +168,7 @@ export function DashView({
                   fill="none"
                   stroke="#34a853"
                   strokeWidth="16"
-                  strokeDasharray={`${((DONUT_C * 76) / 100).toFixed(1)} ${DONUT_C.toFixed(1)}`}
+                  strokeDasharray={`${((DONUT_C * 57) / 100).toFixed(1)} ${DONUT_C.toFixed(1)}`}
                   transform="rotate(-90 55 55)"
                 />
                 <text
@@ -179,7 +179,7 @@ export function DashView({
                   fontWeight="700"
                   fill="#1d1f24"
                 >
-                  76%
+                  57%
                 </text>
                 <text x="55" y="68" textAnchor="middle" fontSize="8.5" fill="#6b7280">
                   Completed
@@ -188,11 +188,11 @@ export function DashView({
               <div className="flex justify-center gap-2.5 text-[10px]">
                 <span className="inline-flex items-center gap-1">
                   <i className="size-[7px] rounded-full bg-[#34a853]" />
-                  Complete <b className="text-[11px]">120</b>
+                  Complete <b className="text-[11px]">73</b>
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <i className="size-[7px] rounded-full bg-[#e48b88]" />
-                  Incomplete <b className="text-[11px]">37</b>
+                  Incomplete <b className="text-[11px]">55</b>
                 </span>
               </div>
             </div>
@@ -200,8 +200,8 @@ export function DashView({
               <div className="mb-2 grid grid-cols-3 gap-1.5">
                 {(
                   [
-                    ["Total Task", "157", "4 Boards", "text-[#2563eb]", ""],
-                    ["Completed", "120", "+14 this week", "text-[#16a34a]", ""],
+                    ["Total Task", "128", "4 Boards", "text-[#2563eb]", ""],
+                    ["Completed", "73", "+14 this week", "text-[#16a34a]", ""],
                     ["Overdue", "8", "2 Critical", "text-[#dc2626]", "text-[#dc2626]"],
                   ] as const
                 ).map(([label, value, note, noteTone, valueTone]) => (

@@ -1,5 +1,3 @@
-import type { CSSProperties } from "react";
-
 import { LocaleSwitcher } from "@/components/site/site-header";
 import { siteConfig } from "@/config/site";
 import type { BalhehContent, BalhehLink } from "@/content/balheh-types";
@@ -7,17 +5,7 @@ import { BALHEH_SECTIONS, localizedPath, type BalhehLocale } from "@/i18n/config
 import { getDictionary } from "@/i18n/dictionaries";
 
 import { BalhehLockup } from "./balheh-header";
-
-/** Icon nét một màu, tô theo màu chữ để đổi theo theme. */
-function MaskIcon({ src, size }: { src: string; size: number }) {
-  return (
-    <span
-      aria-hidden="true"
-      className="bt-icon"
-      style={{ width: size, height: size, "--icon": `url(${src})` } as CSSProperties}
-    />
-  );
-}
+import { LineIcon } from "./line-icons";
 
 function resolveBalhehHref(locale: BalhehLocale, to: BalhehLink) {
   if (!to) return null;
@@ -29,8 +17,9 @@ function resolveBalhehHref(locale: BalhehLocale, to: BalhehLink) {
 }
 
 /**
- * Chân trang Balheh (Figma: Footer · Balheh): logo, mô tả, MST, địa chỉ, 4 cột link, bản quyền,
- * ghi nhận nhãn hiệu App Store / Google Play (trang có nút tải app).
+ * Chân trang Balheh (HUONG-DAN-WEBSITE.md 4.14): logo, mô tả, công ty · MST · địa chỉ, hotline,
+ * email, các cột link (link chưa có đích bị ẩn), bản quyền, ghi nhận nhãn hiệu App Store /
+ * Google Play (trang có nút tải app).
  */
 export function BalhehFooter({
   locale,
@@ -52,21 +41,24 @@ export function BalhehFooter({
             <p className="max-w-[280px] text-[14px] leading-[22.4px] text-ink-muted">
               {content.tagline}
             </p>
-            <div className="flex flex-col text-[14px] leading-[22.4px] text-ink-muted">
-              <p className="flex items-center gap-1">
-                <MaskIcon src="/images/nhalo/icon-building.svg" size={18.4} />
-                {content.taxCode}
-              </p>
-              <p className="flex items-center gap-[3px]">
-                <MaskIcon src="/images/nhalo/icon-map-pin.svg" size={16.4} />
-                {content.address}
+            <div className="flex flex-col gap-1 text-[14px] leading-[22.4px] text-ink-muted">
+              <p className="flex items-start gap-1.5">
+                <LineIcon name="building" size={17} className="mt-[3px] shrink-0" />
+                <span>{content.company.join(" · ")}</span>
               </p>
               <a
                 href={`tel:${siteConfig.hotline.tel}`}
-                className="flex items-center gap-[3px] whitespace-nowrap underline-offset-2 hover:text-ink hover:underline"
+                className="flex min-h-11 items-center gap-1.5 whitespace-nowrap underline-offset-2 hover:text-ink hover:underline md:min-h-0"
               >
-                <MaskIcon src="/images/nhalo/icon-phone.svg" size={16.4} />
-                Hotline: {siteConfig.hotline.display}
+                <LineIcon name="call" size={16} className="shrink-0" />
+                {content.hotline.label} {content.hotline.value}
+              </a>
+              <a
+                href={`mailto:${content.email.value}`}
+                className="flex min-h-11 items-center gap-1.5 break-all underline-offset-2 hover:text-ink hover:underline md:min-h-0"
+              >
+                <LineIcon name="mail" size={16} className="shrink-0" />
+                {content.email.label} {content.email.value}
               </a>
             </div>
           </div>
@@ -79,22 +71,20 @@ export function BalhehFooter({
               </p>
               <ul aria-label={column.title} className="flex flex-col gap-1.5">
                 {column.links.map((link) => {
+                  // Link chưa có đích thì ẩn hẳn, không để chữ không bấm được (4.14).
                   const href = resolveBalhehHref(locale, link.to);
+                  if (!href) return null;
                   const external = !!link.to && "app" in link.to;
                   return (
                     <li key={link.label} className="text-[15px] leading-6 text-ink-muted">
-                      {href ? (
-                        <a
-                          href={href}
-                          target={external ? "_blank" : undefined}
-                          rel={external ? "noopener" : undefined}
-                          className="underline-offset-2 hover:text-ink hover:underline"
-                        >
-                          {link.label}
-                        </a>
-                      ) : (
-                        link.label
-                      )}
+                      <a
+                        href={href}
+                        target={external ? "_blank" : undefined}
+                        rel={external ? "noopener" : undefined}
+                        className="inline-flex min-h-11 items-center underline-offset-2 hover:text-ink hover:underline md:min-h-0"
+                      >
+                        {link.label}
+                      </a>
                     </li>
                   );
                 })}

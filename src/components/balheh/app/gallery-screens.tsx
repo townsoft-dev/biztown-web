@@ -184,9 +184,9 @@ const KPI: { icon: GIconName | "users"; label: string; value: string; tone: stri
 
 const HEALTH = [
   { label: "Active", pct: 20, color: "#f5b81c" },
-  { label: "Completed", pct: 65, color: "#34c97e" },
-  { label: "Pending", pct: 15, color: "#7c8cf8" },
-  { label: "Cancel", pct: 15, color: "#f0435f" },
+  { label: "Completed", pct: 60, color: "#34c97e" },
+  { label: "Pending", pct: 20, color: "#7c8cf8" },
+  { label: "Cancel", pct: 0, color: "#f0435f" },
 ];
 const PIE_R = 38;
 const PIE_C = 2 * Math.PI * PIE_R;
@@ -240,8 +240,8 @@ const MEMBERS: {
     name: "Nguyen Ngoc Tot",
     role: "Front-end Developer",
     tasks: "22/24",
-    pct: 30,
-    bar: "#f5b301",
+    pct: 92,
+    bar: "#2f5d1e",
     diff: [8, 4, 12],
     overdue: 0,
     tone: "blue",
@@ -251,8 +251,8 @@ const MEMBERS: {
     name: "Nguyen Duy Ha",
     role: "Front-end Developer",
     tasks: "31/37",
-    pct: 23,
-    bar: "#f5b301",
+    pct: 84,
+    bar: "#2f5d1e",
     diff: [23, 8, 6],
     overdue: 5,
     tone: "purple",
@@ -262,9 +262,9 @@ const MEMBERS: {
     name: "Nguyen Huu Nam",
     role: "Backend Developer",
     tasks: "14/22",
-    pct: 0,
-    bar: "#f5b301",
-    diff: [8, 4, 12],
+    pct: 64,
+    bar: "#2f5d1e",
+    diff: [8, 4, 10],
     overdue: 3,
     tone: "green",
     initials: "NA",

@@ -81,10 +81,14 @@ export type NhaloSection = keyof typeof NHALO_SECTIONS;
 /** Các section của trang Balheh có thể trỏ tới (id dùng chung cho mọi ngôn ngữ). */
 export const BALHEH_SECTIONS = {
   top: "dau-trang",
+  tools: "cong-cu",
+  values: "gia-tri",
   features: "tinh-nang",
-  more: "kham-pha",
+  meeting: "hop-video",
   mission: "su-menh",
+  audience: "danh-cho-ai",
   manage: "quan-ly",
+  more: "kham-pha",
   roles: "phan-quyen",
   start: "huong-dan",
   download: "tai-ung-dung",

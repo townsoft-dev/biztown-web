@@ -55,7 +55,7 @@ export function LinkStage({
                 className={cn(
                   "grid grid-cols-[44px_1fr] gap-x-4 rounded-[24px] bg-card p-[18px] transition-[border-color,box-shadow] duration-300",
                   isNext
-                    ? "border-2 border-accent shadow-[0_18px_18px_rgba(166,95,0,0.12)]"
+                    ? "border-2 border-accent shadow-[0_18px_18px_rgba(10,108,255,0.12)]"
                     : "border border-line p-[19px]",
                 )}
               >

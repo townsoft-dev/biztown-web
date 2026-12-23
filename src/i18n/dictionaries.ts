@@ -106,9 +106,9 @@ const vi = {
         "Ghi điện nước, tạo hoá đơn và gửi cho cả dãy trọ kèm mã QR chuyển khoản, ngay trên điện thoại. Miễn phí, người thuê không cần cài app.",
     },
     balheh: {
-      title: "Balheh — Công cụ quản lý dự án, chat nhóm và wiki",
+      title: "Balheh – Quản trị một chạm – Quản lý dự án, chat nhóm, wiki",
       description:
-        "Giao việc trên bảng Kanban, trao đổi theo kênh và lưu tài liệu wiki trong cùng một dự án. Đăng nhập bằng Google hoặc Microsoft, không cần cài.",
+        "Giao việc, chat, tài liệu, lịch và họp video trong cùng một dự án. Dùng ngay trên web, không cần cài đặt. Hiện miễn phí trong giai đoạn đầu.",
     },
     chinchu: {
       title: "Chinchu — Tìm phòng cho thuê chính chủ, 0đ môi giới",
@@ -280,9 +280,9 @@ const en: Dictionary = {
         "Record utility readings, create invoices for a whole building and send them to tenants with a bank-transfer QR code, from your phone. Tenants need no app.",
     },
     balheh: {
-      title: "Balheh — Project boards, team chat and a document wiki",
+      title: "Balheh – Manage in one touch – Project management, team chat, wiki",
       description:
-        "Assign work on Kanban boards, talk in channels and keep documents in a wiki, all in one project. Free to use, sign in with Google or Microsoft, no install.",
+        "Tasks, chat, docs, calendar and video meetings in one project. Works in your browser, nothing to install. Free during the early stage.",
     },
     chinchu: {
       title: "Chinchu — Find owner-listed rentals, zero brokerage fee",
@@ -390,9 +390,9 @@ const ko: Dictionary = {
   meta: {
     ...en.meta,
     balheh: {
-      title: "Balheh — 업무 보드, 팀 채팅, 문서 위키를 하나로",
+      title: "Balheh – 한 번의 터치로 관리 – 프로젝트 관리, 팀 채팅, 위키",
       description:
-        "칸반 보드로 업무를 배정하고, 채널에서 대화하고, 위키에 문서를 정리하세요. 모두 하나의 프로젝트 안에서. 무료, Google·Microsoft 로그인, 설치 불필요.",
+        "업무, 채팅, 문서, 일정, 화상 회의를 하나의 프로젝트에서. 웹에서 바로 사용, 설치 필요 없음. 초기 단계 동안 무료.",
     },
   },
 };

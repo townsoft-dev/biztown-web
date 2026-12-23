@@ -326,7 +326,7 @@ function SideFull({ view, hover }: { view: SideView; hover: string | null }) {
           </div>
         ))}
         <p className="mt-2 text-center text-[9.5px] text-[#30343c]">
-          Power by{" "}
+          Powered by{" "}
           <b className="font-extrabold tracking-[0.02em] text-[#c8102e] italic">TOWNSOFT</b>
         </p>
       </div>

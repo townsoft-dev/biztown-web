@@ -167,7 +167,7 @@ export function LocalePage({ locale, page }: { locale: BalhehLocale; page: PageK
       }
     >
       {balheh ? (
-        <BalhehPage content={balheh} />
+        <BalhehPage content={balheh} locale={locale} />
       ) : (
         CONTENT[page as Exclude<PageKey, "balheh">][base]()
       )}

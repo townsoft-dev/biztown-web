@@ -15,8 +15,9 @@ const NEEDS = {
 } as const;
 
 /**
- * Khối "BizTown tư vấn miễn phí" cuối trang chủ: khách chọn nhu cầu, để lại số điện thoại hoặc
- * email → gửi email cho đội BizTown (cùng hộp thư với form Liên hệ). Kiểm tra đầu vào dùng
+ * Khối "BizTown tư vấn miễn phí" cuối trang chủ và khối đăng ký cuối trang /balheh/ (source
+ * "balheh"): khách để lại số điện thoại hoặc email → gửi email cho đội BizTown (cùng hộp thư với
+ * form Liên hệ). Kiểm tra đầu vào dùng
  * chung với form NhàLo (src/lib/nhalo-lead.ts). Không lưu database, không ghi log nội dung.
  *
  * Response: 200 { ok: true } · 400 { error: "required" | "invalid" } · 413 · 429 · 503.
@@ -43,11 +44,17 @@ export async function POST(request: Request) {
   // Bot điền ô bẫy: trả về như thành công để bot không biết mà thử cách khác.
   if (values.website) return Response.json({ ok: true });
 
-  const rawNeed = (body as Record<string, unknown>).need;
+  const record = body as Record<string, unknown>;
+  const rawNeed = record.need;
   const need = typeof rawNeed === "string" && rawNeed in NEEDS ? rawNeed : "other";
+  // Khối cuối trang /balheh/ gửi source "balheh": cùng hộp thư, tiêu đề và nội dung ghi Balheh.
+  const balheh = record.source === "balheh";
+  const where = balheh
+    ? "trang Balheh biztown.vn/balheh (khối đăng ký cuối trang)"
+    : "trang chủ biztown.vn (khối Liên hệ cuối trang)";
   const rows: [string, string][] = [
     [values.kind === "phone" ? "Số điện thoại" : "Email", values.contact],
-    ["Nhu cầu", NEEDS[need as keyof typeof NEEDS]],
+    ["Nhu cầu", balheh ? "Hướng dẫn thiết lập Balheh" : NEEDS[need as keyof typeof NEEDS]],
     ["Ngôn ngữ trang", values.locale === "en" ? "English" : "Tiếng Việt"],
   ];
 
@@ -55,14 +62,14 @@ export async function POST(request: Request) {
     await sendMail({
       replyTo:
         values.kind === "email" ? { name: values.contact, address: values.contact } : undefined,
-      subject: `[BizTown] Khách cần tư vấn: ${values.contact}`,
+      subject: `[${balheh ? "Balheh" : "BizTown"}] Khách cần tư vấn: ${values.contact}`,
       text: [
-        "Khách để lại liên hệ ở trang chủ biztown.vn (khối Liên hệ cuối trang).",
+        `Khách để lại liên hệ ở ${where}.`,
         ...rows.map(([label, value]) => `${label}: ${value}`),
       ].join("\n"),
       html: [
-        "<h2>Khách cần tư vấn BizTown</h2>",
-        "<p>Để lại liên hệ ở trang chủ biztown.vn (khối Liên hệ cuối trang).</p>",
+        `<h2>Khách cần tư vấn ${balheh ? "Balheh" : "BizTown"}</h2>`,
+        `<p>Để lại liên hệ ở ${escapeHtml(where)}.</p>`,
         ...rows.map(([label, value]) => `<p>${label}: <b>${escapeHtml(value)}</b></p>`),
       ].join("\n"),
     });

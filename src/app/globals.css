@@ -1121,3 +1121,78 @@
     translate: -50% 2px;
   }
 }
+
+/*
+ * Trang Balheh dùng chung hệ thiết kế với trang chủ BizTown (font, cỡ chữ, màu chữ, nền, thẻ,
+ * nút, nền tối); chỉ màu nhấn đổi sang xanh Balheh thay cam BizTown. Biến --bh-* (nền đầu trang,
+ * chân trang, bóng cửa sổ app) lấy giá trị chung ở :root. Chữ xanh nhỏ dùng #0A62EB (5.3:1 trên
+ * nền trắng) vì #0A6CFF chỉ đạt 4.2:1 trên nền xanh nhạt.
+ */
+[data-brand="balheh"] {
+  --accent: #0a6cff;
+  --accent-text: #0a62eb;
+  --accent-tint: #eaf3ff;
+  --on-accent: #ffffff;
+  --kw-from: #0a6cff;
+  --kw-to: #1e90ff;
+  --nav-ring: rgba(10, 108, 255, 0.22);
+  --bh-purple: #7b4dff;
+  --bh-purple-tint: #e9e2ff;
+  --bh-tile: #eaf3ff;
+  --bh-dark: #23305e;
+}
+
+:root[data-theme="dark"] [data-brand="balheh"] {
+  --accent-text: #6db6ff;
+  --accent-tint: rgba(10, 108, 255, 0.18);
+  --kw-from: #6db6ff;
+  --kw-to: #a9d3ff;
+  --bh-tile: rgba(10, 108, 255, 0.18);
+  --bh-purple-tint: rgba(123, 77, 255, 0.2);
+  --bh-dark: #1d2340;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-brand="balheh"] {
+    --accent-text: #6db6ff;
+    --accent-tint: rgba(10, 108, 255, 0.18);
+    --kw-from: #6db6ff;
+    --kw-to: #a9d3ff;
+    --bh-tile: rgba(10, 108, 255, 0.18);
+    --bh-purple-tint: rgba(123, 77, 255, 0.2);
+    --bh-dark: #1d2340;
+  }
+}
+
+[data-brand="balheh"] {
+  /* Vạch tô dưới cụm nhấn giống trang chủ, đổi sang xanh. */
+  .bt-mark {
+    background-image: linear-gradient(
+      to top,
+      transparent 0.11em,
+      rgba(10, 108, 255, 0.22) 0.11em,
+      rgba(10, 108, 255, 0.22) 0.43em,
+      transparent 0.43em
+    );
+  }
+
+  .bt-btn-primary:hover {
+    box-shadow: 0 10px 20px rgba(10, 108, 255, 0.3);
+  }
+}
+
+/* Vạch tiến độ dưới giá trị đang mở (value-tabs.tsx): chạy hết bề ngang trong AUTO_MS. */
+.bh-value-progress {
+  width: 100%;
+  transform-origin: left;
+  animation: bh-value-progress linear both;
+}
+
+@keyframes bh-value-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

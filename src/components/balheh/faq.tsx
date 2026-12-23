@@ -14,10 +14,7 @@ const ICON_CLOSE = { "--icon": "url(/images/balheh/icon-close.svg)" } as CSSProp
  */
 export function BalhehFaq({ content }: { content: BalhehFaqContent }) {
   return (
-    <BalhehSection
-      id="faq"
-      className="bg-[radial-gradient(693px_455px_at_68%_55%,rgba(120,185,255,0.38),transparent)] max-md:py-16 dark:bg-[radial-gradient(693px_455px_at_68%_55%,rgba(120,185,255,0.1),transparent)]"
-    >
+    <BalhehSection id="faq" className="max-md:py-16">
       <BalhehSectionHead tag={content.tag} title={content.title} />
 
       <Reveal className="mx-auto mt-10 flex max-w-[960px] flex-col gap-3">

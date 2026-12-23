@@ -1,50 +1,92 @@
 "use client";
 
 import Image from "next/image";
-import { useId } from "react";
+import { useId, useState, type FormEvent } from "react";
 
 import { Reveal } from "@/components/home/reveal";
 import { siteConfig } from "@/config/site";
 import type { BalhehBandContent } from "@/content/balheh-types";
+import { siteLocale, type BalhehLocale } from "@/i18n/config";
+import { validateLead } from "@/lib/nhalo-lead";
+import { cn } from "@/lib/utils";
 
 import { BalhehSection } from "./parts";
 
+type Status = "idle" | "sending" | "sent" | "invalid" | "failed";
+
 /**
- * Khối kêu gọi cuối trang (Figma: Section · Bắt đầu với Balheh · Closing band) — nút "Nhận tư
- * vấn" trên trang cuộn tới đây. Thẻ luôn tối (navy) ở cả Day và Night như Figma. Nút "Dùng miễn
- * phí" mở balheh.com ở tab mới. Ô nhập chỉ là giao diện như trang chủ — chưa nối API /api/leads,
- * bấm gửi không làm gì.
+ * Khối đăng ký cuối trang (HUONG-DAN-WEBSITE.md 4.13): nền đen, logo trắng, bo góc lớn. Nút
+ * "Dùng miễn phí" mở balheh.com; nút "Nhận tư vấn" ở đầu trang cuộn tới đây. Ô nhập gửi về
+ * /api/biztown-lead với source "balheh" (cùng hộp thư BizTown, tiêu đề email ghi Balheh).
  */
-export function BalhehBand({ content }: { content: BalhehBandContent }) {
+export function BalhehBand({
+  content,
+  locale,
+}: {
+  content: BalhehBandContent;
+  locale: BalhehLocale;
+}) {
   const inputId = useId();
+  const messageId = useId();
+  const [value, setValue] = useState("");
+  const [website, setWebsite] = useState("");
+  const [status, setStatus] = useState<Status>("idle");
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === "sending") return;
+    const payload = {
+      contact: value,
+      source: "balheh",
+      locale: siteLocale(locale),
+      website,
+      campaign: "",
+    };
+    if (validateLead(payload).error) return setStatus("invalid");
+
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/biztown-lead/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (response.ok) {
+        setStatus("sent");
+        setValue("");
+        (window as { gtag?: (...args: unknown[]) => void }).gtag?.("event", "generate_lead", {
+          lead_source: "balheh",
+        });
+        return;
+      }
+      setStatus(response.status === 400 ? "invalid" : "failed");
+    } catch {
+      setStatus("failed");
+    }
+  }
+
+  const message = status === "idle" ? null : content.form[status];
+  const isError = status === "invalid" || status === "failed";
 
   return (
     <BalhehSection id="contact">
-      <Reveal className="relative mx-auto flex max-w-[1344px] items-center gap-12 overflow-hidden rounded-[40px] bg-[radial-gradient(600px_400px_at_22%_60%,rgba(16,138,255,0.27),transparent_65%),linear-gradient(160deg,#141c38_0%,#23305e_100%)] p-16 max-lg:flex-col max-lg:gap-6 max-md:rounded-[28px] max-md:p-8">
-        {/* Logo Balheh lớn kèm quầng sáng (Figma: Band logo). */}
+      <Reveal className="relative mx-auto flex max-w-[1344px] items-center gap-12 overflow-hidden rounded-[40px] bg-[radial-gradient(607px_348px_at_250px_300px,rgba(10,108,255,0.38),transparent),radial-gradient(500px_300px_at_100%_0%,rgba(91,124,255,0.25),transparent),linear-gradient(90deg,#141c38_0%,#23305e_100%)] p-16 max-lg:flex-col max-lg:items-start max-lg:gap-8 max-md:rounded-[28px] max-md:p-8 max-sm:p-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-size-[64px_64px]"
+        />
         <Image
-          src="/images/balheh/band-logo.svg"
-          alt=""
-          width={495.494}
-          height={300}
-          className="h-[300px] w-[495.494px] shrink-0 max-lg:h-[200px] max-lg:w-[330px] max-sm:h-auto max-sm:w-full max-sm:max-w-[330px]"
+          src="/images/balheh/balheh-ngang-trang.svg"
+          alt="Balheh"
+          width={340}
+          height={100}
+          className="relative h-auto w-[340px] shrink-0 max-lg:w-[220px]"
         />
 
-        <div className="flex min-w-0 flex-1 flex-col items-start">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 py-[7px] pr-4 pl-[7px] text-[14px] leading-[22.4px] font-medium whitespace-nowrap text-slate-200">
-            <Image
-              src="/images/balheh/tag-dot-dark.svg"
-              alt=""
-              width={22}
-              height={22}
-              className="size-[22px]"
-            />
-            {content.tag}
-          </span>
-
-          <h2 className="mt-[18px] max-w-[672px] text-[52px] leading-[57.2px] font-semibold tracking-[-1.56px] text-balance text-white max-sm:text-[34px] max-sm:leading-10 max-sm:tracking-[-1px]">
+        <div className="relative flex min-w-0 flex-1 flex-col items-start">
+          <h2 className="max-w-[640px] text-[46px] leading-[1.15] font-semibold tracking-[-1.4px] text-balance text-white max-sm:text-[32px] max-sm:leading-10 max-sm:tracking-[-1px]">
             {content.title.lead}
-            <span className="bg-[linear-gradient(90deg,#ffc46b,#ef9f27)] [box-decoration-break:clone] bg-clip-text text-transparent">
+            <span className="bg-[linear-gradient(90deg,#6db6ff,#a9d3ff)] [box-decoration-break:clone] bg-clip-text text-transparent">
               {content.title.kw}
             </span>
             {content.title.tail}
@@ -54,15 +96,18 @@ export function BalhehBand({ content }: { content: BalhehBandContent }) {
             href={siteConfig.balhehAppUrl}
             target="_blank"
             rel="noopener"
-            className="bt-btn bt-btn-primary mt-4"
+            className="bt-btn bt-btn-primary mt-6"
           >
             {content.cta}
           </a>
 
-          <p className="mt-6 text-[15px] leading-6 text-slate-200">{content.consult}</p>
+          <p className="mt-8 max-w-[560px] text-[16px] leading-[1.6] text-pretty text-white/80">
+            {content.consult}
+          </p>
           <form
-            onSubmit={(event) => event.preventDefault()}
-            className="mt-3 flex w-full max-w-[540px] items-center gap-2 rounded-full border border-white bg-white py-[5px] pr-[5px] pl-[22px] focus-within:shadow-[0_0_0_3px_#ef9f27] max-sm:flex-wrap max-sm:rounded-3xl max-sm:p-2"
+            noValidate
+            onSubmit={onSubmit}
+            className="mt-3 flex w-full max-w-[540px] items-center gap-2 rounded-full border border-white bg-white py-[5px] pr-[5px] pl-[22px] focus-within:shadow-[0_0_0_3px_#6db6ff] max-sm:flex-wrap max-sm:rounded-3xl max-sm:p-2"
           >
             <label htmlFor={inputId} className="sr-only">
               {content.inputLabel}
@@ -71,17 +116,47 @@ export function BalhehBand({ content }: { content: BalhehBandContent }) {
               id={inputId}
               type="text"
               inputMode="email"
-              autoComplete="on"
+              autoComplete="email"
+              value={value}
+              onChange={(event) => {
+                setValue(event.target.value);
+                if (status !== "sending") setStatus("idle");
+              }}
               placeholder={content.inputLabel}
-              className="min-w-0 flex-1 bg-transparent text-[16px] text-navy outline-none placeholder:text-app-faint max-sm:px-3 max-sm:py-2.5"
+              aria-invalid={status === "invalid"}
+              aria-describedby={message ? messageId : undefined}
+              className="min-w-0 flex-1 bg-transparent text-[16px] text-[#1c1c1c] outline-none placeholder:text-[#6b7186] max-sm:px-3 max-sm:py-2.5"
+            />
+            {/* Bẫy bot: người thật không thấy, không điền. */}
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={website}
+              onChange={(event) => setWebsite(event.target.value)}
+              className="absolute -left-[9999px] size-px opacity-0"
             />
             <button
               type="submit"
-              className="flex h-[46px] items-center justify-center rounded-full bg-navy-950 px-7 text-[14px] font-semibold whitespace-nowrap text-white transition-colors hover:bg-navy max-sm:w-full"
+              disabled={status === "sending"}
+              className="flex min-h-[46px] items-center justify-center rounded-full bg-[#0a6cff] px-7 text-[15px] font-semibold whitespace-nowrap text-white transition-colors hover:bg-[#0a5fe6] disabled:opacity-70 max-sm:w-full"
             >
               {content.submit}
             </button>
           </form>
+          <p
+            id={messageId}
+            role="status"
+            aria-live="polite"
+            className={cn(
+              "mt-3 min-h-6 text-[15px] leading-6",
+              isError ? "text-[#ffb4b4]" : "text-[#9fe3b8]",
+            )}
+          >
+            {message}
+          </p>
         </div>
       </Reveal>
     </BalhehSection>

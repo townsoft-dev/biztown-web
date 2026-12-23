@@ -2,46 +2,61 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 import { Reveal } from "@/components/home/reveal";
-import type { Avatar, BalhehStartContent } from "@/content/balheh-types";
 import { siteConfig } from "@/config/site";
+import type { Avatar, BalhehStartContent } from "@/content/balheh-types";
 import { cn } from "@/lib/utils";
 
 import { Av } from "./app/app-ui";
 import { bxInter, MockField, MockPanel, RoleBadge, type RoleTone } from "./app/mock-parts";
 import { BalhehSection, BalhehSectionHead } from "./parts";
+import { ScaledFrame } from "./scaled-frame";
 
-/** "Vào việc trong vài phút" — 4 bước, mỗi bước một màn Balheh thu nhỏ (Figma: Section · Hướng dẫn). */
+/**
+ * "Vào việc trong vài phút" (HUONG-DAN-WEBSITE.md 4.11) — 4 bước, mỗi bước một màn Balheh thu nhỏ
+ * và số bước nối bằng vạch, nút "Tạo dự án miễn phí" (balheh.com) bên dưới; các thẻ tải ứng dụng (download.tsx) nằm ngay sau, cùng bề rộng.
+ */
 export function BalhehStart({ content }: { content: BalhehStartContent }) {
   return (
-    <BalhehSection
-      id="start"
-      className="bg-[radial-gradient(200px_340px_at_21%_60%,rgba(120,185,255,0.3),transparent),radial-gradient(445px_263px_at_78%_26%,rgba(120,185,255,0.38),transparent)] dark:bg-[radial-gradient(200px_340px_at_21%_60%,rgba(120,185,255,0.1),transparent),radial-gradient(445px_263px_at_78%_26%,rgba(120,185,255,0.12),transparent)]"
-    >
+    <BalhehSection id="start" className="pb-8 max-sm:pb-6">
       <BalhehSectionHead tag={content.tag} title={content.title} lead={content.lead} />
 
-      <Reveal className="mt-10 flex flex-col items-center gap-10">
-        <ol className="relative grid w-full gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Vạch tiến trình nối tâm 4 số bước (chỉ khi 4 bước nằm một hàng). */}
-          <span
-            aria-hidden="true"
-            className="absolute top-[252.5px] right-[calc((100%-60px)/8)] left-[calc((100%-60px)/8)] h-[3px] bg-[linear-gradient(90deg,#ef9f27,rgba(246,176,79,0.75)_55%,#e4e7f0)] max-lg:hidden dark:bg-[linear-gradient(90deg,#ef9f27,rgba(246,176,79,0.75)_55%,rgba(255,255,255,0.12))]"
-          />
+      {/* Bốn bước: màn Balheh thu nhỏ (cùng khung 240 × 176) ở trên, số bước nối bằng vạch,
+          tên và mô tả căn giữa bên dưới. Vạch gắn theo từng số (đi từ số này sang số sau) nên
+          luôn khớp dù hình đổi cỡ; chỉ hiện khi bốn bước nằm một hàng. */}
+      <Reveal className="mt-10">
+        <ol className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {content.steps.map((step, index) => {
             const first = index === 0;
+            const last = index === content.steps.length - 1;
             return (
-              <li key={step.title} className="relative flex flex-col items-center px-2 text-center">
-                <MockPanel className="flex h-[212px] w-full items-center justify-center overflow-hidden rounded-[20px] px-[27px]">
-                  {STEP_THUMBS[index]}
+              <li key={step.title} className="flex flex-col items-center px-2 text-center">
+                <MockPanel className="flex h-[212px] w-full items-center justify-center overflow-hidden rounded-[20px] px-5">
+                  <div className="w-full max-w-[240px]">
+                    <ScaledFrame width={THUMB_W} height={THUMB_H} label={step.title}>
+                      {STEP_THUMBS[index]}
+                    </ScaledFrame>
+                  </div>
                 </MockPanel>
-                <span
-                  className={cn(
-                    "mt-[18px] flex size-12 items-center justify-center rounded-full text-[17px] leading-[27.2px] font-bold",
-                    first
-                      ? "bg-accent text-on-accent shadow-[0_0_0_8px_rgba(239,159,39,0.18)]"
-                      : "border-2 border-line bg-card text-ink",
+                <span className="relative mt-[18px] flex w-full justify-center">
+                  {!last && (
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "absolute top-1/2 left-1/2 h-[3px] w-[calc(100%+20px+16px)] -translate-y-1/2 max-lg:hidden",
+                        SEGMENTS[index],
+                      )}
+                    />
                   )}
-                >
-                  {index + 1}
+                  <span
+                    className={cn(
+                      "relative flex size-12 items-center justify-center rounded-full text-[17px] leading-[27.2px] font-bold",
+                      first
+                        ? "bg-accent text-on-accent shadow-[0_0_0_8px_rgba(10,108,255,0.16)]"
+                        : "border-2 border-line bg-card text-ink",
+                    )}
+                  >
+                    {index + 1}
+                  </span>
                 </span>
                 <span className="mt-[18px] text-[20px] leading-8 font-semibold tracking-[-0.01em] text-ink">
                   {step.title}
@@ -53,27 +68,40 @@ export function BalhehStart({ content }: { content: BalhehStartContent }) {
             );
           })}
         </ol>
-        <a
-          href={siteConfig.balhehAppUrl}
-          target="_blank"
-          rel="noopener"
-          className="bt-btn bt-btn-primary"
-        >
-          {content.cta}
-        </a>
+        <div className="mt-10 flex justify-center">
+          <a
+            href={siteConfig.balhehAppUrl}
+            target="_blank"
+            rel="noopener"
+            className="bt-btn bt-btn-primary"
+          >
+            {content.cta}
+          </a>
+        </div>
       </Reveal>
     </BalhehSection>
   );
 }
 
-/** Hộp màn hình Balheh trong ảnh bước (file mẫu: .fl .thumb > .bx). */
+/** Vạch nối giữa các số bước: đậm dần nhạt từ bước 1 sang bước 4. */
+const SEGMENTS = [
+  "bg-accent",
+  "bg-[linear-gradient(90deg,var(--accent),rgba(30,144,255,0.55))]",
+  "bg-[linear-gradient(90deg,rgba(30,144,255,0.55),var(--line))]",
+];
+
+/** Khung chung của bốn màn bước (khổ gốc, thu nhỏ bằng ScaledFrame). */
+const THUMB_W = 240;
+const THUMB_H = 176;
+
+/** Hộp màn hình Balheh trong ảnh bước (file mẫu: .fl .thumb > .bx): cùng cỡ ở cả bốn bước. */
 function ThumbBox({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div
       aria-hidden="true"
       className={cn(
         bxInter.className,
-        "flex w-full max-w-[250px] flex-col rounded-[10px] bg-white px-3 py-2.5 text-left text-[10px] text-[#1d1f24] shadow-[0_12px_28px_rgba(35,48,94,0.12),inset_0_0_0_1px_#e5e7eb]",
+        "flex h-[176px] w-[240px] flex-col justify-center rounded-[10px] bg-white px-3 py-2.5 text-left text-[10px] text-[#1d1f24] shadow-[0_12px_28px_rgba(35,48,94,0.12),inset_0_0_0_1px_#e5e7eb]",
         className,
       )}
     >
@@ -167,24 +195,24 @@ function InviteThumb() {
 }
 
 const BOARD_COLS = [
-  { title: "To do", bg: "bg-[#fdf0d0]", cards: 2 },
+  { title: "To do", bg: "bg-[#fdf0d0]", cards: 3 },
   { title: "In Progress", bg: "bg-[#e6edf9]", cards: 2 },
-  { title: "Done", bg: "bg-[#ece0fb]", cards: 1 },
+  { title: "Done", bg: "bg-[#ece0fb]", cards: 2 },
 ];
 
 /** Bước 4 — bảng công việc 3 cột (file mẫu: .th-board). */
 function BoardThumb() {
   return (
-    <ThumbBox className="grid grid-cols-3 items-start gap-[5px]">
+    <ThumbBox className="grid grid-cols-3 items-stretch gap-[5px]">
       {BOARD_COLS.map((col) => (
-        <span key={col.title} className={cn("grid gap-1 rounded-[6px] p-[5px]", col.bg)}>
+        <span key={col.title} className={cn("flex flex-col gap-1 rounded-[6px] p-[5px]", col.bg)}>
           <b className="truncate rounded-[3px] bg-white px-1 py-0.5 text-[8.5px] leading-[11.9px]">
             {col.title}
           </b>
           {Array.from({ length: col.cards }, (_, index) => (
             <i
               key={index}
-              className="h-6 rounded-[4px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
+              className="h-[30px] rounded-[4px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
             />
           ))}
         </span>

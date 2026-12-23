@@ -143,7 +143,7 @@ export function CardDetailShot({ t }: { t: BalhehFeaturesContent["card"] }) {
                   High ▾
                 </em>
               </GridCell>
-              <GridCell label="DIFFCULTY">
+              <GridCell label="DIFFICULTY">
                 <em className="rounded-full bg-[#23305e] px-2 py-0.5 text-[10px] font-semibold text-white not-italic">
                   Complex ▾
                 </em>
@@ -289,9 +289,9 @@ function Checklist({
         <b className="flex-1">{name}</b>
         <span>5/12</span>
         <span className="h-1 w-[70px] overflow-hidden rounded bg-[#e5e7eb]">
-          <i className="block h-full w-[49%] bg-[#f5b301]" />
+          <i className="block h-full w-[42%] bg-[#f5b301]" />
         </span>
-        <b className="text-[#d49b00]">49%</b>
+        <b className="text-[#d49b00]">42%</b>
         <BxIcon name="down" size={13} />
       </div>
       {items.map((item) => (

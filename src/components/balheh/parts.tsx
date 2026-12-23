@@ -43,7 +43,7 @@ export function BalhehSectionHead({
   );
 }
 
-/** Khung một section của trang Balheh: id để menu nhảy tới, lề trên/dưới 72px như Figma. */
+/** Khung một section của trang Balheh: id để menu nhảy tới, lề trên/dưới 48px (điện thoại 36px). */
 export function BalhehSection({
   id,
   children,
@@ -54,8 +54,16 @@ export function BalhehSection({
   className?: string;
 }) {
   return (
-    <section id={BALHEH_SECTIONS[id]} className={cn("py-[72px]", className)}>
+    <section id={BALHEH_SECTIONS[id]} className={cn("py-12 max-sm:py-9", className)}>
       <div className="bt-wrap">{children}</div>
     </section>
   );
 }
+
+/** Khung thẻ lớn kiểu trang chủ / NhàLo (viền màu nhấn nhạt, nền nhấn mờ dần xuống). */
+export const BALHEH_PANEL =
+  "rounded-[32px] border border-[rgba(10,108,255,0.22)] bg-[linear-gradient(180deg,var(--accent-tint),var(--card)_85%)] p-10 max-md:p-6 max-sm:rounded-[24px] max-sm:p-5 dark:border-[var(--nl-panel-ring)] dark:bg-[linear-gradient(180deg,var(--accent-tint),transparent_85%)]";
+
+/** Tiêu đề trong khung thẻ (cỡ tiêu đề thẻ ở trang chủ, nhỏ hơn tiêu đề section). */
+export const BALHEH_PANEL_TITLE =
+  "text-[40px] leading-[1.15] font-semibold tracking-[-1.2px] text-balance text-ink max-[1200px]:text-[34px] max-sm:text-[28px] max-sm:tracking-[-0.8px]";

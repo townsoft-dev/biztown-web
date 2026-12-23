@@ -1,12 +1,11 @@
 import type { BalhehContent } from "@/content/balheh-types";
 
-/** Trang Balheh — tiếng Việt (Figma "Balheh · Homepage · VI · 1440"). */
+/** Trang Balheh — tiếng Việt, theo HUONG-DAN-WEBSITE.md (23/12/2026) mục 4. */
 export const BALHEH: BalhehContent = {
   header: {
     menu: [
-      { label: "Tính năng chính", to: "features" },
-      { label: "Sứ mệnh", to: "mission" },
-      { label: "Quản lý", to: "manage" },
+      { label: "Giá trị", to: "values" },
+      { label: "Tính năng", to: "features" },
       { label: "Phân quyền", to: "roles" },
       { label: "Hướng dẫn", to: "start" },
       { label: "Tải ứng dụng", to: "download" },
@@ -19,22 +18,51 @@ export const BALHEH: BalhehContent = {
     biztownLabel: "BizTown — trang chủ",
   },
   hero: {
-    title: { lead: "Cả đội làm việc ", kw: "trong một dự án" },
-    lead: "Giao việc trên Board, trao đổi trong Channels và lưu tài liệu trên Wiki. Ba thứ ở cùng một nơi và liên kết với nhau.",
+    title: { lead: "Quản trị ", kw: "một “chạm”" },
+    lead: "Công cụ quản lý dự án gom giao việc, chat, tài liệu, lịch và họp video của cả đội về một nơi.",
     cta: "Dùng miễn phí",
     consult: "Nhận tư vấn",
-    note: "Dùng ngay trên web hoặc app iOS, Android · Đăng nhập bằng email, Google hoặc Microsoft",
-    chaptersLabel: "Demo Balheh",
-    pauseLabel: "Tạm dừng",
-    playLabel: "Phát tiếp",
-    chapters: ["Bảng công việc", "Chat nhóm", "Wiki tài liệu", "Theo dõi tiến độ"],
+    // Tạm ẩn "máy tính" đến khi có link tải app Windows, macOS, Linux.
+    note: [
+      "Hiện miễn phí",
+      "Dùng ngay trên web, không cần cài đặt",
+      "Có app cho iPhone và Android",
+    ],
+    imageAlt: "Bàn tay chạm vào một ô vuông màu xanh, các ô xung quanh kết nối theo",
   },
-  strip: {
-    label: "Thay cho ba công cụ rời rạc",
-    items: ["Ứng dụng giao việc", "Nhóm chat", "Thư mục tài liệu"],
+  tools: {
+    title: "Năm công cụ, một dự án",
+    items: ["Giao việc", "Chat", "Tài liệu", "Lịch", "Họp video"],
+    note: "Dùng chung một danh sách thành viên và một bộ quyền.",
+    imageAlt: "Năm ô công cụ ghép trên cùng một nền",
+  },
+  values: {
+    tag: "Giá trị",
+    items: [
+      {
+        title: "Quản lý tinh gọn, vận hành tinh tế",
+        text: "Mở dashboard là thấy tiến độ, việc quá hạn và cuộc họp sắp tới. Mỗi thẻ việc ghi rõ ai làm, hạn chót và mức ưu tiên.",
+        imageAlt:
+          "Dashboard dự án: 128 việc, hoàn thành 73 (57%), quá hạn 8, tiến độ của từng bảng và hạn chót sắp tới",
+      },
+      {
+        title: "Tối ưu thời gian, tối giản quy trình",
+        text: "Biến tin nhắn thành việc, mở họp ngay trong kênh, gắn tài liệu vào thẻ. Cả đội không phải chép thông tin từ ứng dụng này sang ứng dụng khác.",
+        imageAlt:
+          "Menu trên một tin nhắn trong kênh chat, chọn Create a Task để biến tin nhắn thành việc trên thẻ",
+      },
+      {
+        title: "All-for-one và One-for-all",
+        text: "Mọi công cụ về một dự án. Một dự án cho cả đội, từ người quản lý đến đối tác bên ngoài.",
+      },
+    ],
+    allForOne: "All-for-one",
+    oneForAll: "One-for-all",
+    graphicAlt:
+      "Năm công cụ Giao việc, Chat, Tài liệu, Lịch, Họp video và bốn vai trò Chủ dự án, Quản lý, Thành viên, Khách trong cùng một dự án",
   },
   features: {
-    tag: "Cách Balheh hoạt động",
+    tag: "Tính năng",
     title: { lead: "Từ giao việc đến hoàn thành,", kw: "không rời dự án" },
     lead: "Chọn từng bước để xem Balheh giúp đội của bạn ở đâu.",
     tabs: ["Giao việc", "Trao đổi", "Lưu tài liệu", "Kết nối"],
@@ -168,7 +196,7 @@ export const BALHEH: BalhehContent = {
   more: {
     tag: "Khám phá thêm",
     title: { lead: "Những màn hình ", kw: "ít ai kể đến", tail: ", nhưng dùng mỗi ngày" },
-    lead: "Phân tích, thông báo, hoạt động gần đây, cài đặt dự án, liên kết tài liệu và họp video.",
+    lead: "Phân tích, thông báo, hoạt động gần đây, cài đặt dự án và liên kết tài liệu.",
     prevLabel: "Màn hình trước",
     nextLabel: "Màn hình sau",
     tabs: [
@@ -222,16 +250,6 @@ export const BALHEH: BalhehContent = {
           "Lưu tệp đính kèm và liên kết ngoài",
         ],
       },
-      {
-        screen: "meet",
-        label: "Họp video",
-        title: "Họp video ngay từ kênh, thread hoặc lịch",
-        points: [
-          "Họp ngay hoặc hẹn giờ, chỉ người được chọn vào được",
-          "Chia sẻ màn hình, giơ tay, làm mờ hoặc đổi nền",
-          "Chủ phòng tắt mic, mời ra hoặc kết thúc cho cả phòng",
-        ],
-      },
     ],
     shots: {
       projectDesc:
@@ -240,13 +258,19 @@ export const BALHEH: BalhehContent = {
       meeting: "Họp review sprint",
     },
   },
+  meeting: {
+    tag: "Họp video",
+    title: { lead: "Đang chat thì mở họp, ", kw: "không cần gửi link sang nơi khác" },
+    lead: "Mở phòng họp từ kênh, thread hoặc sự kiện trên lịch, và chọn đúng người được vào. Trong phòng có chia sẻ màn hình, chat, giơ tay và nền ảo.",
+    imageAlt:
+      "Phòng họp video Họp review sprint có bốn người, thanh công cụ micro, camera, chia sẻ màn hình, giơ tay và chat",
+  },
   mission: {
     tag: "Sứ mệnh",
     title: { lead: "Tại sao Balheh ra đời?", kw: "" },
-    lead: "Một đội làm việc tốt khi ai cũng thấy cùng một bức tranh: việc gì đang làm, ai đang làm và tài liệu nằm ở đâu.",
     mission: {
       label: "Sứ mệnh",
-      text: "Đưa công việc, trao đổi và tài liệu của cả đội về một nơi, để không ai phải đi tìm thông tin ở ba ứng dụng khác nhau.",
+      text: "Đưa công việc, trao đổi và tài liệu của cả đội về một nơi, để không ai phải đi tìm thông tin ở nhiều ứng dụng khác nhau.",
     },
     vision: {
       label: "Tầm nhìn",
@@ -255,22 +279,33 @@ export const BALHEH: BalhehContent = {
     goals: {
       label: "Mục tiêu",
       items: [
-        "Một dự án thay cho ba công cụ rời rạc",
-        "Người mới vào dự án nắm được việc ngay ngày đầu",
-        "Mọi quyết định đều gắn với việc và tài liệu liên quan",
+        "Một dự án thay cho nhiều công cụ rời rạc.",
+        "Người mới vào dự án nắm được việc ngay ngày đầu.",
+        "Mọi quyết định đều gắn với việc và tài liệu liên quan.",
       ],
     },
-    compare: {
-      before: "Trước đây",
-      after: "Với Balheh",
-      hint: "Kéo thanh trượt để so sánh",
-      tools: [
-        { name: "Ứng dụng giao việc", rows: ["Sửa trang chủ", "Gửi khách bản demo"] },
-        { name: "Nhóm chat", rows: ["File mới nhất ở đâu nhỉ?", "Ai đang làm phần này?"] },
-        { name: "Thư mục tài liệu", rows: ["bao-gia-final-v3.docx", "bao-gia-final-v4.docx"] },
-      ],
-      sticky: "Nhớ hỏi lại ai nhận việc ảnh sản phẩm!",
-    },
+    imageAlt: "Các công cụ làm việc nằm rời rạc, mỗi thứ một nơi",
+  },
+  audience: {
+    tag: "Dành cho ai",
+    title: { lead: "Balheh dành cho ", kw: "đội nào?" },
+    items: [
+      {
+        title: "Agency và marketing",
+        text: "Mỗi khách hàng một dự án, mời khách vào xem đúng bảng của họ.",
+        imageAlt: "Ảnh minh hoạ một đội agency đang trao đổi quanh bàn làm việc",
+      },
+      {
+        title: "Phần mềm và thiết kế",
+        text: "Chia nhỏ việc theo checklist, đặt độ khó và mức ưu tiên, trao đổi ngay trong thread của thẻ.",
+        imageAlt: "Ảnh minh hoạ một đội phần mềm và thiết kế đang làm việc",
+      },
+      {
+        title: "Vận hành và hành chính",
+        text: "Để quy trình trên wiki, gắn thẳng vào việc cần làm.",
+        imageAlt: "Ảnh minh hoạ một đội vận hành và hành chính đang làm việc",
+      },
+    ],
   },
   manage: {
     tag: "Quản lý",
@@ -278,36 +313,35 @@ export const BALHEH: BalhehContent = {
     cards: [
       {
         title: "Theo dõi tiến độ",
-        desc: "Dashboard cá nhân cho việc của bạn hôm nay, dashboard dự án cho tiến độ từng bảng, và phần phân tích cho người quản lý.",
+        desc: "Dashboard cá nhân cho việc của bạn hôm nay, dashboard dự án cho tiến độ từng bảng.",
         link: { label: "Bắt đầu miễn phí", to: "download" },
       },
       {
         title: "Lịch và thông báo",
-        desc: "Sự kiện cá nhân, công ty và dự án, có thể kèm họp video. Thông báo trong ứng dụng, trên trình duyệt và qua email; email nhận ngay, theo đợt hay tắt là do bạn chọn.",
+        desc: "Sự kiện cá nhân, công ty và dự án. Thông báo trong ứng dụng, trên trình duyệt và qua email; email nhận ngay, theo đợt hay tắt là do bạn chọn.",
         link: { label: "Xem cách bắt đầu", to: "start" },
       },
       {
-        title: "Bảo mật tài khoản",
-        desc: "Xác thực hai lớp, đăng nhập bằng Google hoặc Microsoft, xem và đăng xuất các phiên đăng nhập.",
-        link: { label: "Hỏi đáp về bảo mật", to: "faq" },
+        title: "Khối lượng & nhịp độ đội",
+        desc: "Xem mỗi người đang giữ bao nhiêu việc, đã xong bao nhiêu, quá hạn bao nhiêu và độ khó ra sao. Biểu đồ việc tạo mới, hoàn thành, quá hạn theo thời gian cho thấy đội đang tăng tốc hay chậm lại.",
+        link: { label: "Xem màn hình phân tích", to: "more" },
       },
     ],
   },
   roles: {
-    tag: "Phân quyền",
+    tag: "Phân quyền và bảo mật",
     title: { lead: "Mời đúng người, ", kw: "cho đúng quyền" },
     lead: "Bốn vai trò có sẵn cho mỗi dự án. Chủ dự án có thể tạo thêm vai trò riêng dựa trên vai trò gốc.",
-    invites: [
-      {
-        strong: "Mời bằng email",
-        rest: ", kể cả người chưa có tài khoản. Họ đăng ký xong là có sẵn quyền.",
-      },
-      { strong: "Liên kết mời", rest: " kèm sẵn vai trò, gửi cho cả nhóm cùng lúc." },
-      {
-        strong: "Mời vào từng bảng, kênh hoặc trang",
-        rest: " cho đối tác bên ngoài với vai trò Khách.",
-      },
-    ],
+    imageAlt: "Danh sách thành viên dự án với vai trò Owner, Manager, Member và Guest",
+    security: {
+      title: "Bảo mật tài khoản",
+      items: [
+        "Xác thực hai lớp bằng ứng dụng xác thực",
+        "Đăng nhập bằng Google hoặc Microsoft",
+        "Xem các phiên đăng nhập, đăng xuất thiết bị lạ",
+      ],
+      imageAlt: "Bật xác thực hai lớp: quét mã QR bằng ứng dụng xác thực rồi nhập mã sáu số",
+    },
     matrix: {
       title: "Quyền theo từng vai trò",
       featureLabel: "Tính năng",
@@ -369,7 +403,7 @@ export const BALHEH: BalhehContent = {
   start: {
     tag: "Hướng dẫn",
     title: { lead: "Vào việc ", kw: "trong vài phút" },
-    lead: "Dùng ngay trên trình duyệt, không cần cài đặt. Muốn dùng trên điện thoại thì tải app iOS hoặc Android.",
+    cta: "Tạo dự án miễn phí",
     steps: [
       {
         title: "Đăng ký bằng email",
@@ -379,40 +413,25 @@ export const BALHEH: BalhehContent = {
         title: "Tạo dự án",
         desc: "Đặt tên, chọn chế độ hiển thị. Kênh chat Main và thư mục wiki Main có sẵn.",
       },
-      {
-        title: "Mời thành viên",
-        desc: "Mời bằng email hoặc liên kết. Thành viên tự vào mọi bảng, wiki và kênh Main.",
-      },
+      { title: "Mời thành viên", desc: "Mời bằng email hoặc liên kết." },
       {
         title: "Bắt tay vào việc",
-        desc: "Tạo bảng và thẻ, trao đổi trong kênh, viết tài liệu. Mọi thứ trong cùng dự án.",
+        desc: "Tạo bảng và thẻ, trao đổi trong kênh, viết tài liệu.",
       },
     ],
-    cta: "Tạo dự án đầu tiên",
   },
+  // Thẻ "Máy tính" (Windows, macOS, Linux) tạm ẩn đến khi có link tải.
   download: {
-    tag: "Dùng thử",
-    title: { lead: "Dùng Balheh ", kw: "trên web và điện thoại" },
-    lead: "Mở balheh.com để dùng ngay trên trình duyệt, hoặc tải app Balheh cho iPhone và Android. Một tài khoản dùng được ở cả hai nơi.",
+    label: "Tải ứng dụng",
     web: {
-      title: "Dùng thử trên web",
-      desc: "Không cần cài đặt. Đăng ký bằng email, Google hoặc Microsoft rồi tạo dự án đầu tiên.",
-      points: [
-        "Đủ bảng công việc, chat, wiki, lịch và dashboard",
-        "Mời cả đội bằng email hoặc liên kết",
-        "Dùng miễn phí",
-      ],
-      cta: "Dùng thử trên balheh.com",
+      title: "Dùng ngay trên web",
+      desc: "Không cần cài đặt. Mở balheh.com, đăng ký rồi tạo dự án đầu tiên.",
+      cta: "Dùng miễn phí",
       host: "balheh.com",
     },
     mobile: {
-      title: "Tải ứng dụng di động",
-      desc: "Theo dõi việc và trả lời đồng đội mọi lúc, mọi nơi. Đang làm dở trên máy tính, mở điện thoại là làm tiếp được ngay.",
-      points: [
-        "Xem việc đến hạn, cập nhật thẻ ngay trên điện thoại",
-        "Nhắn tin, trả lời thread, tạo việc từ tin nhắn",
-        "Nhận thông báo đẩy khi có việc mới",
-      ],
+      title: "Điện thoại",
+      desc: "Xem việc đến hạn, trả lời đồng đội và nhận thông báo khi có việc mới.",
       store: { prefix: "Tải Balheh trên", lang: "vi" },
     },
   },
@@ -421,12 +440,17 @@ export const BALHEH: BalhehContent = {
     title: { lead: "Câu hỏi ", kw: "thường gặp" },
     items: [
       {
-        q: "Balheh khác gì so với dùng riêng ứng dụng giao việc, chat và tài liệu?",
-        a: "Ba thứ nằm trong cùng một dự án và liên kết với nhau: tin nhắn thành đầu việc, thẻ mở thẳng thread, trang wiki gắn vào thẻ. Bạn chỉ quản lý một danh sách thành viên và một bộ quyền cho cả ba.",
+        q: "Balheh có mất phí không?",
+        a: "Hiện Balheh miễn phí trong giai đoạn đầu. Gói trả phí đang được phát triển.",
       },
       {
+        q: "Balheh khác gì so với dùng riêng ứng dụng giao việc, chat và tài liệu?",
+        a: "Mọi thứ nằm trong cùng một dự án và liên kết với nhau: tin nhắn thành đầu việc, thẻ mở thẳng thread, trang wiki gắn vào thẻ. Bạn chỉ quản lý một danh sách thành viên và một bộ quyền.",
+      },
+      {
+        // Tạm bỏ Windows, macOS, Linux đến khi có link tải app máy tính.
         q: "Tôi dùng Balheh trên thiết bị nào?",
-        a: "Balheh chạy trên trình duyệt web tại balheh.com, không cần cài đặt. Trên điện thoại, tải app Balheh từ App Store (iPhone) hoặc Google Play (Android) và đăng nhập bằng cùng tài khoản.",
+        a: "Bạn dùng ngay trên trình duyệt tại balheh.com, không cần cài đặt. Nếu muốn dùng ứng dụng, Balheh có bản cho iPhone và Android. Tất cả dùng chung một tài khoản.",
       },
       {
         q: "Có mời đối tác bên ngoài vào dự án được không?",
@@ -438,42 +462,54 @@ export const BALHEH: BalhehContent = {
       },
       {
         q: "Dữ liệu và tài khoản được bảo vệ thế nào?",
-        a: "Mỗi tài khoản có thể bật xác thực hai lớp bằng ứng dụng xác thực, đăng nhập bằng Google hoặc Microsoft, và xem các phiên đăng nhập để đăng xuất thiết bị lạ. Khi đổi mật khẩu, các phiên khác tự đăng xuất. Trong dự án, mỗi người chỉ thấy nội dung đúng với vai trò của mình.",
+        a: "Mỗi tài khoản có thể bật xác thực hai lớp, xem các phiên đăng nhập và đăng xuất thiết bị lạ. Khi đổi mật khẩu, các phiên khác tự đăng xuất. Trong dự án, mỗi người chỉ thấy nội dung đúng với vai trò của mình.",
       },
       {
         q: "Có họp video trong Balheh được không?",
-        a: "Được. Mở họp ngay trong kênh hoặc thread, hoặc gắn họp video vào sự kiện trên lịch. Chỉ những người được chọn mới vào được phòng; trong phòng có chia sẻ màn hình, giơ tay, chat và đổi nền.",
+        a: "Được. Mở họp ngay trong kênh hoặc thread, hoặc gắn họp video vào sự kiện trên lịch. Chỉ những người được chọn mới vào được phòng.",
       },
       {
         q: "Có chia sẻ dự án cho người ngoài xem mà không cần tài khoản không?",
-        a: "Có, với dự án ở chế độ công khai. Bật link công khai trong hộp chia sẻ dự án: ai có link đều xem được bảng và wiki của dự án, chỉ xem, không cần đăng nhập.",
+        a: "Có, với dự án ở chế độ công khai. Ai có link đều xem được bảng và wiki của dự án, chỉ xem, không cần đăng nhập.",
       },
       {
         q: "Khi nhân viên nghỉ việc thì sao?",
-        a: "Chủ dự án hoặc Quản lý xoá người đó khỏi dự án. Họ mất quyền vào mọi bảng, kênh chat và trang wiki của dự án ngay lập tức. Nếu người nghỉ là chủ dự án, hãy chuyển quyền sở hữu cho người khác trước khi họ rời đi.",
+        a: "Chủ dự án hoặc Quản lý xoá người đó khỏi dự án, họ mất quyền vào mọi bảng, kênh chat và trang wiki ngay lập tức. Nếu người nghỉ là chủ dự án, hãy chuyển quyền sở hữu trước khi họ rời đi.",
       },
     ],
   },
   band: {
-    tag: "Bắt đầu với Balheh",
-    title: { lead: "Đưa cả đội về ", kw: "một dự án", tail: " ngay hôm nay." },
+    title: { lead: "Đưa cả đội về một dự án. Chỉ cần ", kw: "một “chạm”", tail: "." },
     cta: "Dùng miễn phí",
-    consult: "Cần hướng dẫn thiết lập? Để lại số điện thoại hoặc email:",
+    consult:
+      "Cần hướng dẫn thiết lập? Để lại số điện thoại hoặc email, Balheh sẽ liên hệ để giúp đội của bạn tạo dự án đầu tiên.",
     inputLabel: "Số điện thoại hoặc email",
     submit: "Nhận tư vấn",
+    form: {
+      sending: "Đang gửi…",
+      sent: "Đã nhận thông tin. Balheh sẽ liên hệ với bạn sớm.",
+      invalid: "Vui lòng nhập số điện thoại hoặc email hợp lệ.",
+      failed: "Chưa gửi được. Bạn thử lại sau ít phút hoặc gọi 024 7300 7889.",
+    },
   },
   footer: {
     tagline:
-      "Bảng công việc, chat nhóm và wiki tài liệu trong một dự án. Phát triển bởi Townsoft Vina.",
-    taxCode: "MST: 0109151007",
-    address: "6, Ngõ 7 Lê Đức Thọ, Từ Liêm, Hà Nội",
+      "Giao việc, chat, tài liệu, lịch và họp video trong một dự án. Phát triển bởi Townsoft Vina.",
+    company: [
+      "Công ty TNHH Townsoft Vina",
+      "MST 0109151007",
+      "6, Ngõ 7 Lê Đức Thọ, Từ Liêm, Hà Nội",
+    ],
+    hotline: { label: "Hotline", value: "024 7300 7889" },
+    email: { label: "Email", value: "biztownofficial@townsoftvina.com" },
+    // Link `to: null` chưa có đích nên bị ẩn; điền link khi có (Hướng dẫn sử dụng, Báo lỗi,
+    // Điều khoản sử dụng, Bảo vệ dữ liệu).
     columns: [
       {
         title: "Sản phẩm",
         links: [
-          { label: "Tính năng chính", to: { section: "features" } },
-          { label: "Sứ mệnh", to: { section: "mission" } },
-          { label: "Quản lý", to: { section: "manage" } },
+          { label: "Giá trị", to: { section: "values" } },
+          { label: "Tính năng", to: { section: "features" } },
           { label: "Phân quyền", to: { section: "roles" } },
           { label: "Hướng dẫn", to: { section: "start" } },
           { label: "Tải ứng dụng", to: { section: "download" } },
@@ -486,7 +522,6 @@ export const BALHEH: BalhehContent = {
         links: [
           { label: "Hỏi đáp", to: { section: "faq" } },
           { label: "Hướng dẫn sử dụng", to: null },
-          { label: "Liên hệ", to: { section: "contact" } },
           { label: "Báo lỗi", to: null },
           { label: "Liên hệ BizTown", to: { page: "contact" } },
         ],
@@ -519,7 +554,7 @@ export const BALHEH: BalhehContent = {
           col: 0,
           labels: [{ text: "Content", tone: "purple" }],
           title: "Nội dung trang Balheh",
-          progress: 40,
+          progress: 38,
           status: "Active",
           checks: "3/8",
           comments: 4,

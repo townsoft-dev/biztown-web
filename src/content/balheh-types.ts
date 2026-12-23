@@ -3,8 +3,8 @@ import type { BalhehSection, PageKey } from "@/i18n/config";
 import type { StoreBadge } from "./nhalo-types";
 
 /**
- * Nội dung trang Balheh theo ngôn ngữ (src/content/<locale>/balheh.ts). Cấu trúc bám các section
- * trong Figma "Balheh · Homepage · VI · 1440"; component ở src/components/balheh/ chỉ lo hiển thị.
+ * Nội dung trang Balheh theo ngôn ngữ (src/content/<locale>/balheh.ts). Thứ tự và câu chữ theo
+ * HUONG-DAN-WEBSITE.md (23/12/2026), mục 4; component ở src/components/balheh/ chỉ lo hiển thị.
  */
 
 /**
@@ -27,22 +27,24 @@ export type BalhehContent = {
     cta: string;
     biztownLabel: string;
   };
+  /** Đầu trang (4.2): chữ bên trái, hình 01-mot-cham bên phải. */
   hero: {
     title: KwTitle;
     lead: string;
     cta: string;
     consult: string;
-    note: string;
-    chaptersLabel: string;
-    pauseLabel: string;
-    playLabel: string;
-    chapters: [string, string, string, string];
+    /** Dòng nhỏ dưới nút: các ý ngăn bằng dấu "·". */
+    note: string[];
+    imageAlt: string;
   };
-  strip: { label: string; items: [string, string, string] };
+  tools: BalhehToolsContent;
+  values: BalhehValuesContent;
   features: BalhehFeaturesContent;
-  more: BalhehMoreContent;
+  meeting: BalhehMeetingContent;
   mission: BalhehMissionContent;
+  audience: BalhehAudienceContent;
   manage: BalhehManageContent;
+  more: BalhehMoreContent;
   roles: BalhehRolesContent;
   start: BalhehStartContent;
   download: BalhehDownloadContent;
@@ -50,8 +52,11 @@ export type BalhehContent = {
   band: BalhehBandContent;
   footer: {
     tagline: string;
-    taxCode: string;
-    address: string;
+    /** Tên công ty, MST, địa chỉ: mỗi phần một mục, nối bằng dấu "·". */
+    company: string[];
+    hotline: { label: string; value: string };
+    email: { label: string; value: string };
+    /** Link chưa có đích (`to: null`) bị ẩn, không hiện chữ không bấm được. */
     columns: { title: string; links: { label: string; to: BalhehLink }[] }[];
     copyright: string;
     /** Ghi nhận nhãn hiệu cho nút store chính hãng (theo hướng dẫn của Apple / Google). */
@@ -157,6 +162,49 @@ export type BalhehAppCopy = {
   };
 };
 
+/** "Năm công cụ, một dự án" (4.3): năm ô biểu tượng + hình 03-gom-ve-mot. */
+export type BalhehToolsContent = {
+  title: string;
+  /** Thứ tự: Giao việc, Chat, Tài liệu, Lịch, Họp video. */
+  items: [string, string, string, string, string];
+  note: string;
+  imageAlt: string;
+};
+
+/** Một giá trị trong khối "Ba giá trị" (4.4). */
+export type BalhehValue = { title: string; text: string; imageAlt?: string };
+
+/**
+ * "Ba giá trị" (4.4): ba phần xen kẽ hình và chữ. Giá trị thứ ba dùng hình tự dựng: năm ô công
+ * cụ (lấy từ `tools.items`) màu xanh và bốn ô vai trò (lấy từ `roles.matrix.roles`) màu tím.
+ */
+export type BalhehValuesContent = {
+  tag: string;
+  items: [BalhehValue, BalhehValue, BalhehValue];
+  /** Nhãn hai hàng ô trong hình tự dựng của giá trị thứ ba. */
+  allForOne: string;
+  oneForAll: string;
+  /** Mô tả hình tự dựng cho trình đọc màn hình. */
+  graphicAlt: string;
+};
+
+/** "Họp video" (4.6): nền đen, hình app-hop-video lớn. */
+export type BalhehMeetingContent = {
+  tag: string;
+  title: KwTitle;
+  lead: string;
+  imageAlt: string;
+};
+
+/** "Balheh dành cho đội nào?" (4.8): ba thẻ ảnh lớn. */
+export type BalhehAudienceContent = {
+  tag: string;
+  title: KwTitle;
+  items: [BalhehAudience, BalhehAudience, BalhehAudience];
+};
+
+export type BalhehAudience = { title: string; text: string; imageAlt: string };
+
 /**
  * Section "Cách Balheh hoạt động" (Figma: How it works / Flow): 4 bước Giao việc → Trao đổi →
  * Lưu tài liệu → Kết nối. Ba bước đầu là một màn hình Balheh có chú thích; bước cuối là bản thử
@@ -257,29 +305,16 @@ export type BalhehMoreContent = {
 };
 
 /**
- * "Tại sao Balheh ra đời?" (Figma: Section · Sứ mệnh): ba thẻ sứ mệnh / tầm nhìn / mục tiêu và
- * khung so sánh trước–sau có thanh kéo. Bên "trước" là ba cửa sổ công cụ rời rạc + tờ giấy nhớ;
- * bên "sau" là khối dashboard Balheh (chữ giao diện tiếng Anh như sản phẩm thật).
+ * "Tại sao Balheh ra đời?" (4.7): hình 02-roi-rac một bên, sứ mệnh / tầm nhìn / mục tiêu một bên.
  */
 export type BalhehMissionContent = {
   tag: string;
   title: KwTitle;
-  lead: string;
   mission: { label: string; text: string };
   vision: { label: string; text: string };
   goals: { label: string; items: [string, string, string] };
-  compare: {
-    before: string;
-    after: string;
-    /** Chú thích dưới khung, cũng là nhãn của thanh kéo cho trình đọc màn hình. */
-    hint: string;
-    /** Ba cửa sổ công cụ rời rạc: tên + hai dòng nội dung. */
-    tools: [ScatteredTool, ScatteredTool, ScatteredTool];
-    sticky: string;
-  };
+  imageAlt: string;
 };
-
-export type ScatteredTool = { name: string; rows: [string, string] };
 
 /**
  * "Mọi thứ để đội chạy đều mỗi ngày" (Figma: Section · Quản lý): ba thẻ, mỗi thẻ một hình minh
@@ -307,13 +342,14 @@ export type BalhehRoleHead = { name: string; app?: string };
 
 type Four<T> = [T, T, T, T];
 
-/** Section "Phân quyền" (Figma: Section · Phân quyền). */
+/** Section "Phân quyền" (4.10): hình app-thanh-vien + bảng quyền (điện thoại: 4 thẻ). */
 export type BalhehRolesContent = {
   tag: string;
   title: KwTitle;
   lead: string;
-  /** Các cách mời dưới hộp thoại Create Project: phần in đậm + phần còn lại của câu. */
-  invites: { strong: string; rest: string }[];
+  imageAlt: string;
+  /** Dải "Bảo mật tài khoản" dưới bảng quyền: ba ý + hình bật xác thực hai lớp. */
+  security: { title: string; items: [string, string, string]; imageAlt: string };
   matrix: {
     title: string;
     /** Tên cột đầu (tính năng) — chỉ cho trình đọc màn hình. */
@@ -324,28 +360,28 @@ export type BalhehRolesContent = {
   };
 };
 
-/** Section "Hướng dẫn" — 4 bước bắt đầu (Figma: Section · Hướng dẫn). */
+/** Section "Hướng dẫn" (4.11) — 4 bước bắt đầu, ngay sau là các thẻ tải ứng dụng. */
 export type BalhehStartContent = {
   tag: string;
   title: KwTitle;
-  lead: string;
+  lead?: string;
   /** Thứ tự: đăng ký, tạo dự án, mời thành viên, bắt tay vào việc (mỗi bước một ảnh ứng dụng). */
   steps: [BalhehStartStep, BalhehStartStep, BalhehStartStep, BalhehStartStep];
+  /** Nút dưới bốn bước, mở balheh.com. */
   cta: string;
 };
 
 export type BalhehStartStep = { title: string; desc: string };
 
 /**
- * Section "Dùng thử / Tải ứng dụng": thẻ bản web (nút mở balheh.com) và thẻ app di động (nút
- * App Store, Google Play). Link nằm ở siteConfig.balhehAppUrl / balhehStores.
+ * Thẻ tải ứng dụng (4.11): bản web (nút mở balheh.com) và app điện thoại (App Store, Google
+ * Play). Link ở siteConfig.balhehAppUrl / balhehStores. Thẻ máy tính tạm ẩn đến khi có link tải.
  */
 export type BalhehDownloadContent = {
-  tag: string;
-  title: KwTitle;
-  lead: string;
-  web: { title: string; desc: string; points: string[]; cta: string; host: string };
-  mobile: { title: string; desc: string; points: string[]; store: StoreBadge };
+  /** Tiêu đề nhóm thẻ, chỉ cho trình đọc màn hình (khối Hướng dẫn đã có tiêu đề hiển thị). */
+  label: string;
+  web: { title: string; desc: string; cta: string; host: string };
+  mobile: { title: string; desc: string; store: StoreBadge };
 };
 
 /** Section Hỏi đáp của trang Balheh (Figma: Section · Hỏi đáp). Câu đầu tiên mở sẵn. */
@@ -356,15 +392,16 @@ export type BalhehFaqContent = {
 };
 
 /**
- * Khối kêu gọi cuối trang Balheh (Figma: Section · Bắt đầu với Balheh). `cta` mở ứng dụng Balheh
- * (balheh.com) ở tab mới; nút "Nhận tư vấn" trên trang cuộn tới đây. `inputLabel` vừa là nhãn ẩn
- * vừa là placeholder.
+ * Khối đăng ký cuối trang (4.13). `cta` mở balheh.com ở tab mới; nút "Nhận tư vấn" trên trang
+ * cuộn tới đây. Ô nhập gửi về /api/biztown-lead (cùng hộp thư BizTown, tiêu đề ghi Balheh).
+ * `inputLabel` vừa là nhãn ẩn vừa là placeholder.
  */
 export type BalhehBandContent = {
-  tag: string;
   title: KwTitle;
   cta: string;
   consult: string;
   inputLabel: string;
   submit: string;
+  /** Thông báo sau khi gửi. */
+  form: { sending: string; sent: string; invalid: string; failed: string };
 };

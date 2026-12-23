@@ -117,11 +117,7 @@ export function BalhehFeatures({
   }
 
   return (
-    <BalhehSection
-      id="features"
-      // Quầng xanh giữa section (Figma: Frame 1000000829 — radial 720×553, 38%).
-      className="bg-[radial-gradient(720px_553px_at_50%_50%,rgba(120,185,255,0.38),transparent)] dark:bg-[radial-gradient(720px_553px_at_50%_50%,rgba(120,185,255,0.1),transparent)]"
-    >
+    <BalhehSection id="features">
       <Reveal className="mx-auto flex max-w-[920px] flex-col items-center gap-[18px] text-center">
         <TagChip label={content.tag} />
         <h2 className="bt-h2 text-balance text-ink">
@@ -168,7 +164,7 @@ export function BalhehFeatures({
                 <span
                   className={cn(
                     "flex size-12 items-center justify-center rounded-full text-[17px] leading-none font-bold transition-[background-color,color,box-shadow] duration-300 max-md:size-10 max-md:text-[15px]",
-                    selected && "bg-accent text-on-accent shadow-[0_0_0_8px_rgba(239,159,39,0.18)]",
+                    selected && "bg-accent text-on-accent shadow-[0_0_0_8px_rgba(10,108,255,0.16)]",
                     done && "bg-ink text-page",
                     !selected && !done && "border-2 border-line bg-page text-ink-muted",
                   )}

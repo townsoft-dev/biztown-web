@@ -8,13 +8,19 @@ import { Av } from "./app/app-ui";
 import {
   bxInter,
   CheckDot,
-  MockField,
   MockPanel,
   ROLE_TONES,
   RoleBadge,
   type RoleTone,
 } from "./app/mock-parts";
-import { BalhehSection, BalhehSectionHead } from "./parts";
+import { IconTile } from "./line-icons";
+import { TwoFactorArt } from "./manage";
+import { BALHEH_PANEL, BalhehSection, BalhehSectionHead } from "./parts";
+
+/**
+ * "Mời đúng người, cho đúng quyền" (HUONG-DAN-WEBSITE.md 4.10): màn Project Members dựng bằng
+ * HTML và bảng quyền theo vai trò; trên điện thoại bảng đổi thành bốn thẻ.
+ */
 
 /*
  * Dữ liệu mẫu trong ảnh ứng dụng: giao diện Balheh để tiếng Anh như sản phẩm thật, tên người
@@ -104,29 +110,14 @@ export function BalhehRoles({ content }: { content: BalhehRolesContent }) {
   const { matrix } = content;
 
   return (
-    <BalhehSection
-      id="roles"
-      className="bg-[radial-gradient(432px_350px_at_100%_0%,rgba(120,185,255,0.34),transparent)] dark:bg-[radial-gradient(432px_350px_at_100%_0%,rgba(120,185,255,0.12),transparent)]"
-    >
+    <BalhehSection id="roles">
       <BalhehSectionHead tag={content.tag} title={content.title} lead={content.lead} />
 
-      <Reveal className="mt-10 grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,894fr)_minmax(0,430fr)]">
+      <Reveal className="mx-auto mt-10 max-w-[1000px]">
         <MockPanel className="rounded-[24px] p-3 sm:p-5">
-          <MembersMock />
-        </MockPanel>
-        <MockPanel className="rounded-[24px] p-3 sm:p-5">
-          <CreateProjectMock />
-          <ul className="mt-[15px] flex flex-col gap-2 px-1 sm:px-0">
-            {content.invites.map((invite) => (
-              <li key={invite.strong} className="flex items-start gap-2.5">
-                <CheckDot className="mt-0.5" />
-                <span className="text-[14.5px] leading-[23.2px] text-ink-muted">
-                  <b className="font-semibold text-ink">{invite.strong}</b>
-                  {invite.rest}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <div role="img" aria-label={content.imageAlt}>
+            <MembersMock />
+          </div>
         </MockPanel>
       </Reveal>
 
@@ -137,10 +128,10 @@ export function BalhehRoles({ content }: { content: BalhehRolesContent }) {
         >
           {matrix.title}
         </h3>
-        <div className="mt-3.5 overflow-x-auto rounded-[24px] border border-line bg-card shadow-[0_1px_2px_rgba(35,48,94,0.06)]">
+        <div className="mt-3.5 overflow-x-auto rounded-[24px] border border-line bg-card max-md:hidden">
           <table
             aria-labelledby="balheh-roles-matrix"
-            className={cn(bxInter.className, "w-full min-w-[880px] border-collapse text-left")}
+            className="w-full min-w-[880px] border-collapse text-left"
           >
             <colgroup>
               <col className="w-[20%]" />
@@ -193,9 +184,65 @@ export function BalhehRoles({ content }: { content: BalhehRolesContent }) {
           </table>
         </div>
       </Reveal>
+
+      {/* Điện thoại: bảng đổi thành bốn thẻ, mỗi vai trò một thẻ (4.10). */}
+      <ul className="mt-3.5 flex flex-col gap-3 md:hidden">
+        {matrix.roles.map((role, roleIndex) => (
+          <li key={role.name} className="rounded-[24px] border border-line bg-card p-5">
+            <div className="flex items-center gap-2">
+              <RoleBadge
+                tone={ROLE_TONES[roleIndex]}
+                className="px-3 py-1 text-[13px] leading-[19.2px]"
+              >
+                {role.name}
+              </RoleBadge>
+              {role.app && <span className="text-[13px] text-ink-muted">{role.app}</span>}
+            </div>
+            <dl className="mt-3 flex flex-col divide-y divide-line">
+              {matrix.rows.map((row) => (
+                <div key={row.label} className="grid grid-cols-[120px_1fr] gap-3 py-2.5">
+                  <dt className="text-[15px] leading-6 font-semibold text-ink">{row.label}</dt>
+                  <dd>
+                    <Permission cell={row.cells[roleIndex]!} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
+
+      {/* Bảo mật tài khoản: ba ý bên trái, hình bật xác thực hai lớp (dựng bằng HTML) bên phải. */}
+      <Reveal
+        className={cn(
+          "mt-9 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-12",
+          BALHEH_PANEL,
+        )}
+      >
+        <div>
+          <h3 className="text-[28px] leading-[1.25] font-semibold tracking-[-0.6px] text-ink max-sm:text-[24px]">
+            {content.security.title}
+          </h3>
+          <ul className="mt-5 flex flex-col gap-4">
+            {content.security.items.map((item, index) => (
+              <li key={item} className="flex items-center gap-3.5">
+                <IconTile name={SECURITY_ICONS[index] ?? "shield"} size={44} />
+                <span className="text-[17px] leading-[1.5] text-pretty text-ink max-sm:text-[16px]">
+                  {item}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div role="img" aria-label={content.security.imageAlt} className="flex justify-center">
+          <TwoFactorArt />
+        </div>
+      </Reveal>
     </BalhehSection>
   );
 }
+
+const SECURITY_ICONS = ["shield", "user", "monitor"] as const;
 
 function Permission({ cell }: { cell: BalhehPermissionCell }) {
   if (cell.level === "full") {
@@ -328,90 +375,5 @@ function MockButton({
       <Image src={icon} alt="" width={iconWidth} height={12} />
       {children}
     </span>
-  );
-}
-
-/** Hộp thoại Create Project + chia sẻ dự án (file mẫu: .m-dlg). */
-function CreateProjectMock() {
-  const label = "mb-[3px] block text-[11px] leading-[15.4px] font-medium text-[#1d1f24]";
-
-  return (
-    <div
-      aria-hidden="true"
-      className={cn(
-        bxInter.className,
-        "rounded-[12px] bg-white px-4 pt-[17px] pb-4 text-left text-[#1d1f24] shadow-[0_12px_28px_rgba(35,48,94,0.1),inset_0_0_0_1px_#e5e7eb]",
-      )}
-    >
-      <b className="mb-[7px] block text-center text-[14px] leading-[19.6px]">Create Project</b>
-
-      <span className={label}>
-        Project title<i className="text-[#dc2626] not-italic">*</i>
-      </span>
-      <MockField>Brandsite</MockField>
-
-      <div className="mt-2 grid grid-cols-2 gap-2">
-        <div className="min-w-0">
-          <span className={label}>Owner</span>
-          <MockField>Nguyen Thuy Huong</MockField>
-        </div>
-        <div className="min-w-0">
-          <span className={label}>Visibility</span>
-          <MockField select>Private</MockField>
-        </div>
-      </div>
-
-      <div className="mt-2 flex items-baseline justify-between">
-        <span className={label}>Share Project</span>
-        <small className="text-[9.5px] leading-[13.3px]">2 members</small>
-      </div>
-      <div className="grid grid-cols-[minmax(0,1fr)_80px_auto] items-center gap-[5px]">
-        <span className="flex h-7 min-w-0 items-center truncate border-b border-[#eef0f6] px-[9px] text-[10.5px] font-semibold text-[#6b7280]">
-          minh@company.com
-        </span>
-        <MockField select className="h-[38px]">
-          Member
-        </MockField>
-        <b className="flex h-[38px] items-center rounded-[6px] bg-[#2556c5] px-2.5 text-[10.5px] text-white">
-          Add
-        </b>
-      </div>
-
-      <Invitee initials="HU" avatar="orange" name="Nguyen Thuy Huong" sub="huong@company.com">
-        Owner
-      </Invitee>
-      <Invitee initials="MI" avatar="purple" name="Minh" sub="minh@company.com · Pending">
-        Member
-      </Invitee>
-
-      <b className="mx-auto mt-[11px] block w-max rounded-[6px] bg-[#2556c5] px-3.5 py-[7px] text-[11px] leading-[15.4px] text-white">
-        Create Project
-      </b>
-    </div>
-  );
-}
-
-function Invitee({
-  initials,
-  avatar,
-  name,
-  sub,
-  children,
-}: {
-  initials: string;
-  avatar: Avatar;
-  name: string;
-  sub: string;
-  children: string;
-}) {
-  return (
-    <div className="mt-2 grid grid-cols-[28px_minmax(0,1fr)_80px] items-center gap-2">
-      <Av tone={avatar} text={initials} size={28} ring={false} />
-      <span className="min-w-0">
-        <b className="block truncate text-[11px] leading-[15.4px]">{name}</b>
-        <small className="block truncate text-[9.5px] leading-[13.3px] text-[#6b7280]">{sub}</small>
-      </span>
-      <MockField select>{children}</MockField>
-    </div>
   );
 }

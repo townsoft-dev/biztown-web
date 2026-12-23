@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 import { siteLocale, type BalhehLocale, type PageKey } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -41,8 +41,11 @@ type SiteShellProps = {
 export function SiteShell({ locale, page, header, footer, children }: SiteShellProps) {
   const dict = getDictionary(locale);
 
+  // Trang Balheh dùng nhận diện riêng (xanh Balheh): biến màu đặt trong khung data-brand.
+  const Brand = page === "balheh" ? BalhehBrand : Fragment;
+
   return (
-    <>
+    <Brand>
       <a
         href={`#${MAIN_ID}`}
         className="fixed top-3 left-3 z-[60] -translate-y-24 rounded-full bg-accent px-4 py-3 font-semibold text-on-accent focus:translate-y-0"
@@ -71,6 +74,10 @@ export function SiteShell({ locale, page, header, footer, children }: SiteShellP
 
       {footer ?? <SiteFooter locale={siteLocale(locale)} />}
       <BackToTop label={dict.backToTop} />
-    </>
+    </Brand>
   );
+}
+
+function BalhehBrand({ children }: { children: ReactNode }) {
+  return <div data-brand="balheh">{children}</div>;
 }
