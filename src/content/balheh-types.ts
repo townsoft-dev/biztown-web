@@ -37,6 +37,10 @@ export type BalhehContent = {
     note: string[];
     imageAlt: string;
   };
+  /** "Phim" đầu trang: màn ghim khi cuộn, chương 0 là đầu trang (hero), bốn chương một ngày làm việc. */
+  film: BalhehFilmContent;
+  /** Khối "Bấm thử": biến một tin nhắn thành việc. */
+  tryIt: BalhehTryContent;
   tools: BalhehToolsContent;
   values: BalhehValuesContent;
   features: BalhehFeaturesContent;
@@ -404,4 +408,52 @@ export type BalhehBandContent = {
   submit: string;
   /** Thông báo sau khi gửi. */
   form: { sending: string; sent: string; invalid: string; failed: string };
+};
+
+/** Thẻ kính nổi trên hình hạt sáng: tên + một dòng phụ. */
+export type BalhehFilmChip = { title: string; sub: string };
+
+/** Một chương của phim đầu trang (sau chương 0 là đầu trang). */
+export type BalhehFilmChapter = {
+  /** Nhãn trên thanh chương, vd "09:00 Giao việc". */
+  label: string;
+  /** Dòng nhỏ kiểu chữ máy phía trên tiêu đề. */
+  eyebrow: string;
+  /** Tiêu đề, "\n" là xuống dòng. */
+  title: string;
+  desc: string;
+  /** Thẻ nhật ký có giờ. */
+  log: { time: string; text: string }[];
+  chips: [BalhehFilmChip, BalhehFilmChip];
+  /** Mô tả hình hạt sáng cho trình đọc màn hình. */
+  shapeAlt: string;
+};
+
+export type BalhehFilmContent = {
+  /** Dòng nhỏ trên slogan ở chương 0. */
+  eyebrow: string;
+  /** Nhãn chương 0 trên thanh chương. */
+  label: string;
+  chips: [BalhehFilmChip, BalhehFilmChip];
+  shapeAlt: string;
+  /** Nhãn cạnh đồng hồ. */
+  clockLabel: string;
+  chapters: [BalhehFilmChapter, BalhehFilmChapter, BalhehFilmChapter, BalhehFilmChapter];
+};
+
+export type BalhehTryContent = {
+  tag: string;
+  title: KwTitle;
+  lead: string;
+  channel: string;
+  inputLabel: string;
+  create: string;
+  samples: [string, string, string];
+  /** Nhãn ba ô: tin nhắn, Balheh xử lý, thẻ trên bảng. */
+  columns: [string, string, string];
+  author: string;
+  steps: [string, string, string];
+  empty: string;
+  cardStatus: string;
+  cardMeta: string;
 };

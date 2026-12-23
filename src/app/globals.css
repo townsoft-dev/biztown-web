@@ -1196,3 +1196,87 @@
     transform: scaleX(1);
   }
 }
+
+/*
+ * Nút neon ở màn đầu phim Balheh (film.tsx): phát sáng xanh, một vệt sáng chạy vòng quanh viền.
+ * ::before là vòng viền 2px (gradient nón xoay), chỉ lộ phần viền nhờ mask nên không che chữ.
+ */
+@property --bh-neon-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.bh-neon {
+  position: relative;
+  box-shadow:
+    0 0 10px rgba(30, 144, 255, 0.9),
+    0 0 28px rgba(10, 108, 255, 0.6),
+    0 0 60px rgba(123, 77, 255, 0.35);
+  animation: bh-neon-breathe 2.4s ease-in-out infinite;
+}
+
+.bh-neon::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  padding: 3px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--bh-neon-a),
+    rgba(109, 182, 255, 0.15) 0deg 200deg,
+    #6db6ff 260deg,
+    #ffffff 300deg,
+    #a98bff 335deg,
+    rgba(109, 182, 255, 0.15) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: bh-neon-spin 2.6s linear infinite;
+}
+
+@keyframes bh-neon-spin {
+  to {
+    --bh-neon-a: 360deg;
+  }
+}
+
+@keyframes bh-neon-breathe {
+  50% {
+    box-shadow:
+      0 0 14px rgba(30, 144, 255, 1),
+      0 0 40px rgba(10, 108, 255, 0.75),
+      0 0 80px rgba(123, 77, 255, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bh-neon,
+  .bh-neon::before {
+    animation: none;
+  }
+}
+
+/*
+ * Thanh cuộn của trang: mảnh (thin), không rãnh, tự ẩn. Chỉ tô màu khi đang cuộn (class
+ * "is-scrolling" do script trong <head> đặt, xem root-document.tsx), ngừng cuộn 0,9 giây thì ẩn.
+ * Dùng scrollbar-width/color chuẩn: Chrome không vẽ lại ::-webkit-scrollbar khi class đổi.
+ * Chỉ áp cho thanh cuộn chính; vùng cuộn bên trong (bảng, dải màn hình) giữ thanh cuộn thường.
+ */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+html.is-scrolling {
+  scrollbar-color: rgba(128, 138, 168, 0.6) transparent;
+}
+
+/* scrollbar-color được kế thừa: trả vùng cuộn bên trong về mặc định. */
+body {
+  scrollbar-color: auto;
+}

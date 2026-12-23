@@ -30,6 +30,98 @@ export const BALHEH: BalhehContent = {
     ],
     imageAlt: "A hand touching a blue rounded square, with the squares around it connecting",
   },
+  film: {
+    eyebrow: "tasks · chat · docs · calendar · video meetings",
+    label: "One touch",
+    chips: [
+      { title: "Tasks", sub: "a new card from a message" },
+      { title: "Sprint review", sub: "opened right in the channel" },
+    ],
+    shapeAlt: "A blue square with a check mark, ripples spreading out",
+    clockLabel: "one working day",
+    chapters: [
+      {
+        label: "09:00 Tasks",
+        eyebrow: "09:00 · tasks",
+        title: "Every task fits\nin one card",
+        desc: "Assignee, due date, priority, checklist and comments all live in the card.",
+        log: [
+          { time: "09:02", text: "Minh assigns “Add the permissions table” to Huong, due Friday" },
+          { time: "09:05", text: "Huong splits the card into 3 checklist items" },
+        ],
+        chips: [
+          { title: "Add the permissions table", sub: "High · Huong · due Friday" },
+          { title: "Checklist", sub: "split into 3 small tasks" },
+        ],
+        shapeAlt: "A three-column task board",
+      },
+      {
+        label: "10:30 Meeting",
+        eyebrow: "10:30 · chat and video",
+        title: "Chatting? Start\na meeting right there",
+        desc: "Open a meeting from a channel, a thread or a calendar event. No link to send anywhere else.",
+        log: [
+          { time: "10:28", text: "Huong: Everyone, join the sprint review" },
+          { time: "10:30", text: "The meeting opens in the channel, with screen sharing" },
+        ],
+        chips: [
+          { title: "Sprint review", sub: "Huong, A Ram, Quan, Tinh" },
+          { title: "Screen sharing", sub: "Huong is presenting" },
+        ],
+        shapeAlt: "A chat bubble",
+      },
+      {
+        label: "14:00 Docs",
+        eyebrow: "14:00 · docs",
+        title: "Docs sit right\nnext to the work",
+        desc: "Attach a wiki page to a card. Whoever opens the card sees what to read, no searching.",
+        log: [
+          { time: "14:10", text: "Wiki page “Permissions table” attached to the card" },
+          { time: "14:12", text: "A message in the channel becomes a new task" },
+        ],
+        chips: [
+          { title: "Permissions table", sub: "wiki page attached to the card" },
+          { title: "Message → task", sub: "#mobile-board" },
+        ],
+        shapeAlt: "A document page",
+      },
+      {
+        label: "17:00 Progress",
+        eyebrow: "17:00 · progress",
+        title: "End of day, open it\nand see progress",
+        desc: "The project dashboard shows what is done, what is overdue and how each board is going.",
+        log: [{ time: "17:00", text: "128 tasks · 73 done (57%) · 8 overdue" }],
+        chips: [
+          { title: "57% done", sub: "73 / 128 tasks" },
+          { title: "8 overdue", sub: "right on the dashboard" },
+        ],
+        shapeAlt: "A rising progress chart",
+      },
+    ],
+  },
+  tryIt: {
+    tag: "Try it",
+    title: { lead: "Turn a message ", kw: "into a task" },
+    lead: "Edit the message below and press Create task. The new card links back to the original message.",
+    channel: "#mobile-board",
+    inputLabel: "Message in the channel",
+    create: "Create task",
+    samples: [
+      "Add the permissions table to the Balheh page before Friday.",
+      "Send the login screen design to the mobile team.",
+      "Prepare the agenda for Monday's sprint review.",
+    ],
+    columns: ["message in the channel", "balheh handles it", "card on the board"],
+    author: "Minh",
+    steps: [
+      "Create a task on the board",
+      "Link back to the original message",
+      "Notify the assignee",
+    ],
+    empty: "No card yet. Press Create task.",
+    cardStatus: "To do",
+    cardMeta: "from #mobile-board · Minh",
+  },
   tools: {
     title: "Five tools, one project",
     items: ["Tasks", "Chat", "Docs", "Calendar", "Video meetings"],

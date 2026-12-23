@@ -6,7 +6,7 @@ import { BalhehBand } from "./band";
 import { BalhehDownload } from "./download";
 import { BalhehFaq } from "./faq";
 import { BalhehFeatures } from "./features";
-import { BalhehHero } from "./hero";
+import { BalhehFilm } from "./film";
 import { BalhehManage } from "./manage";
 import { BalhehMeeting } from "./meeting";
 import { BalhehMission } from "./mission";
@@ -14,13 +14,18 @@ import { BalhehMore } from "./more";
 import { BalhehRoles } from "./roles";
 import { BalhehStart } from "./start";
 import { BalhehTools } from "./tools";
+import { BalhehTry } from "./try-message";
 import { BalhehValues } from "./values";
 
-/** Trang sản phẩm Balheh, thứ tự khối theo HUONG-DAN-WEBSITE.md (23/12/2026) mục 4. */
+/**
+ * Trang sản phẩm Balheh, thứ tự khối theo HUONG-DAN-WEBSITE.md (23/12/2026) mục 4. Đầu trang là
+ * "phim" kể chuyện khi cuộn (film.tsx), ngay sau là khối "Bấm thử" (try-message.tsx).
+ */
 export function BalhehPage({ content, locale }: { content: BalhehContent; locale: BalhehLocale }) {
   return (
     <>
-      <BalhehHero content={content.hero} />
+      <BalhehFilm hero={content.hero} film={content.film} />
+      <BalhehTry content={content.tryIt} />
       <BalhehTools content={content.tools} />
       <BalhehValues
         content={content.values}

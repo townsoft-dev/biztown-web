@@ -19,9 +19,10 @@ const lexend = Lexend({
 /**
  * Chạy đồng bộ trong <head> trước khi trang hiện, nên viết inline:
  * - thêm class "js" để hiệu ứng hiện dần khi cuộn chỉ ẩn nội dung khi có JS;
- * - đặt data-theme để không nháy màu: lấy lựa chọn đã lưu, nếu chưa có thì theo hệ điều hành.
+ * - đặt data-theme để không nháy màu: lấy lựa chọn đã lưu, nếu chưa có thì theo hệ điều hành;
+ * - thêm class "is-scrolling" khi đang cuộn (bỏ sau 900ms) để thanh cuộn trang tự ẩn (globals.css).
  */
-const THEME_INIT_SCRIPT = `document.documentElement.classList.add("js");try{var t=localStorage.getItem("bt-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}`;
+const THEME_INIT_SCRIPT = `document.documentElement.classList.add("js");try{var t=localStorage.getItem("bt-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}(function(){var h=document.documentElement,s;addEventListener("scroll",function(){h.classList.add("is-scrolling");clearTimeout(s);s=setTimeout(function(){h.classList.remove("is-scrolling")},900)},{passive:true})})();`;
 
 export const rootViewport: Viewport = {
   themeColor: siteConfig.themeColor,
