@@ -10,6 +10,16 @@ export const NHALO_RELEASES: NhaloReleasesContent = {
   upcoming: "Coming soon",
   releases: [
     {
+      version: "0.1.4",
+      date: "2026-12-24",
+      title: "Record next month's readings on any day",
+      points: [
+        "Record next month's electricity and water readings on any day of the month — no need to wait until the 25th.",
+        "Editing a room shows all fixed fees (Wi-Fi, trash, parking…).",
+        "Rooms with their own prices can edit, add or remove fees right there, with no more duplicated fees.",
+      ],
+    },
+    {
       version: "0.1.3",
       date: "2026-12-12",
       title: "Catch up on readings at once, invoices show old → new readings",

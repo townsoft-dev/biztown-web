@@ -10,6 +10,16 @@ export const NHALO_RELEASES: NhaloReleasesContent = {
   upcoming: "Sắp ra mắt",
   releases: [
     {
+      version: "0.1.4",
+      date: "2026-12-24",
+      title: "Ghi chỉ số tháng sau ngày nào cũng được",
+      points: [
+        "Kỳ tháng sau ghi được chỉ số điện nước vào bất kỳ ngày nào trong tháng, không cần chờ tới ngày 25 — hợp với nhà chốt số sớm.",
+        "Sửa phòng hiện đủ các khoản phí cố định (wifi, rác, gửi xe…).",
+        "Phòng tính giá riêng sửa, thêm, xoá phí ngay khi sửa phòng, không còn bị lặp phí.",
+      ],
+    },
+    {
       version: "0.1.3",
       date: "2026-12-12",
       title: "Ghi bù chỉ số một lượt, hoá đơn rõ số cũ → số mới",
