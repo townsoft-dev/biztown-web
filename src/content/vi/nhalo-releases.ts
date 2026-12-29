@@ -10,6 +10,18 @@ export const NHALO_RELEASES: NhaloReleasesContent = {
   upcoming: "Sắp ra mắt",
   releases: [
     {
+      version: "0.1.5",
+      date: "2026-12-29",
+      title: "Gửi hoá đơn tháng sau sớm, có video hướng dẫn ngay trong app",
+      points: [
+        "Ghi xong chỉ số là tạo và gửi được hoá đơn tháng sau, không phải chờ tới ngày 1. Hạn thanh toán vẫn theo hợp đồng.",
+        "Tạo & gửi một hoá đơn: chọn gửi qua Zalo, Email hoặc tự gửi.",
+        "Video hướng dẫn ngay trong app: bấm nút ? ở màn đăng nhập, thêm nhà, phòng, cho thuê và Thu tiền.",
+        "Nhắc ghi chỉ số và gửi hoá đơn theo hạn thanh toán của từng nhà; các nhà cùng hạn gom vào một thông báo.",
+        "Tiện ích chung của nhà có sẵn ở phòng tạo sau; sửa tiện ích nhà thì phòng chưa sửa riêng cũng cập nhật theo.",
+      ],
+    },
+    {
       version: "0.1.4",
       date: "2026-12-24",
       title: "Ghi chỉ số tháng sau ngày nào cũng được",

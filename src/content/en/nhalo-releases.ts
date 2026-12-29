@@ -10,6 +10,18 @@ export const NHALO_RELEASES: NhaloReleasesContent = {
   upcoming: "Coming soon",
   releases: [
     {
+      version: "0.1.5",
+      date: "2026-12-29",
+      title: "Send next month's invoices early, with video guides in the app",
+      points: [
+        "Create and send next month's invoices as soon as the readings are in — no need to wait for the 1st. Due dates still follow the contract.",
+        "Creating one invoice: choose to send it by Zalo, Email or yourself.",
+        "In-app video guides: tap ? on the sign-in, add property, room, rent out and Collect screens.",
+        "Reminders to record readings and send invoices follow each property's payment due day; properties with the same due day share one notification.",
+        "A property's shared amenities are pre-selected for new rooms; editing them also updates rooms that haven't been changed on their own.",
+      ],
+    },
+    {
       version: "0.1.4",
       date: "2026-12-24",
       title: "Record next month's readings on any day",
