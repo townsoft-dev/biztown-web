@@ -594,7 +594,6 @@ export const BALHEH: BalhehContent = {
           { label: "권한", to: { section: "roles" } },
           { label: "시작하기", to: { section: "start" } },
           { label: "앱 다운로드", to: { section: "download" } },
-          { label: "NhàLo — 임대 관리 (영문)", to: { page: "nhalo" } },
           { label: "BizTown 전체 제품 (영문)", to: { page: "home" } },
         ],
       },

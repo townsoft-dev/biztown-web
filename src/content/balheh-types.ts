@@ -56,7 +56,7 @@ export type BalhehContent = {
   band: BalhehBandContent;
   footer: {
     tagline: string;
-    /** Tên công ty, MST, địa chỉ: mỗi phần một mục, nối bằng dấu "·". */
+    /** Tên công ty, MST, địa chỉ: mỗi phần một mục, hiện mỗi mục một dòng. */
     company: string[];
     hotline: { label: string; value: string };
     email: { label: string; value: string };

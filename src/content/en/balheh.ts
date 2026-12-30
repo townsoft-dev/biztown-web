@@ -600,7 +600,6 @@ export const BALHEH: BalhehContent = {
           { label: "Permissions", to: { section: "roles" } },
           { label: "Get started", to: { section: "start" } },
           { label: "Get the app", to: { section: "download" } },
-          { label: "NhàLo — rental management", to: { page: "nhalo" } },
           { label: "All BizTown products", to: { page: "home" } },
         ],
       },

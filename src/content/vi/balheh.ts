@@ -601,7 +601,6 @@ export const BALHEH: BalhehContent = {
           { label: "Phân quyền", to: { section: "roles" } },
           { label: "Hướng dẫn", to: { section: "start" } },
           { label: "Tải ứng dụng", to: { section: "download" } },
-          { label: "NhàLo — quản lý nhà trọ", to: { page: "nhalo" } },
           { label: "Tất cả sản phẩm BizTown", to: { page: "home" } },
         ],
       },
