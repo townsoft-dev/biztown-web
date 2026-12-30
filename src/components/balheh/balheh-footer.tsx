@@ -44,7 +44,12 @@ export function BalhehFooter({
             <div className="flex flex-col gap-1 text-[14px] leading-[22.4px] text-ink-muted">
               <p className="flex items-start gap-1.5">
                 <LineIcon name="building" size={17} className="mt-[3px] shrink-0" />
-                <span>{content.company.join(" · ")}</span>
+                {/* Tên công ty, MST, địa chỉ: mỗi phần một dòng. */}
+                <span className="flex flex-col">
+                  {content.company.map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
+                </span>
               </p>
               <a
                 href={`tel:${siteConfig.hotline.tel}`}
